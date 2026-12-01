@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "doc": "Mecha Roguelike v0.1 VFX colours. Hex sRGB. Player concepts A/B/C, enemies, hit feedback. Strips in this folder: rows follow the order given in strips.*.rows.",
+  "player": {
+    "A": {
+      "muzzle_flash": [
+        "#FFF4CF",
+        "#FFA733",
+        "#FF5A1F"
+      ],
+      "bullet": {
+        "main": "#FF8A1F",
+        "core": "#FFD27A"
+      },
+      "jet_flame": [
+        "#FFF4CF",
+        "#FFA733",
+        "#FF5A1F"
+      ],
+      "landing_ring": [
+        "#FFE2A8",
+        "#FFA733",
+        "#8A5A2A"
+      ],
+      "ground_ring": {
+        "color": "#3EF2FF",
+        "alpha": 0.35
+      },
+      "outline": "#120F0A"
+    },
+    "B": {
+      "muzzle_flash": [
+        "#EAFBFF",
+        "#5FD4FF",
+        "#2B7BFF"
+      ],
+      "bullet": {
+        "main": "#3EF2FF",
+        "core": "#D8FFFF"
+      },
+      "jet_flame": [
+        "#EAFBFF",
+        "#5FD4FF",
+        "#2B7BFF"
+      ],
+      "landing_ring": [
+        "#EAFBFF",
+        "#5FD4FF",
+        "#2A5BD0"
+      ],
+      "ground_ring": {
+        "color": "#3EF2FF",
+        "alpha": 0.35
+      },
+      "outline": "#141A2A"
+    },
+    "C": {
+      "muzzle_flash": [
+        "#FFB3F1",
+        "#FF2BD6",
+        "#7A1CFF"
+      ],
+      "bullet": {
+        "main": "#FF2BD6",
+        "core": "#FFA6F0"
+      },
+      "jet_flame": [
+        "#F7DDFF",
+        "#C04BFF",
+        "#7A1CFF"
+      ],
+      "landing_ring": [
+        "#FFB3F1",
+        "#C04BFF",
+        "#3A1240"
+      ],
+      "ground_ring": {
+        "color": "#3EF2FF",
+        "alpha": 0.35
+      },
+      "outline": "#3A1240"
+    },
+    "ids": {
+      "A": "industrial_a",
+      "B": "vanguard_b",
+      "C": "cyber_c"
+    }
+  },
+  "enemy": {
+    "ground_ring": {
+      "color": "#FF3B3B",
+      "alpha": 0.35
+    },
+    "telegraph": {
+      "color": "#FF3B3B",
+      "blink_hz": 12,
+      "ripper_windup_s": 0.25,
+      "bastion_windup_s": 0.5,
+      "note": "swap sensor_glow -> red: use *_telegraph.png strips or tint emissive pixels"
+    },
+    "sensor_glow": "#9BFF3A",
+    "bullet": {
+      "core": "#FFFFFF",
+      "main": "#FF3B7A",
+      "trail": "#B0123F",
+      "heavy_main": "#FF7A28",
+      "note": "magenta-red, never cyan/orange/blue used by players"
+    },
+    "muzzle_flash": [
+      "#FFFFFF",
+      "#9BFF3A",
+      "#4F8F1A"
+    ],
+    "ripper": {
+      "primary": "#B8402F",
+      "secondary": "#4A2A22",
+      "accent": "#D8CFC0",
+      "sensor_glow": "#9BFF3A"
+    },
+    "bastion": {
+      "primary": "#5F6B3A",
+      "secondary": "#2E3320",
+      "accent": "#B0662E",
+      "metal": "#7F8576",
+      "sensor_glow": "#9BFF3A"
+    }
+  },
+  "hit_feedback": {
+    "flash_white": {
+      "color": "#FFFFFF",
+      "frames": 2,
+      "ms": 33,
+      "method": "stack.flash canvas (source-in white) — already in src/assets.js"
+    },
+    "flash_red": {
+      "color": "#FF3B3B",
+      "frames": 1,
+      "ms": 17,
+      "after_white": true
+    },
+    "crit_flash": {
+      "color": "#FFE36B",
+      "frames": 3
+    },
+    "shield_hit": {
+      "color": "#9FE8FF"
+    },
+    "screen_shake_px": {
+      "light": 2,
+      "medium": 5,
+      "heavy": 10
+    }
+  },
+  "explosion": {
+    "fire": [
+      "#FFF4CF",
+      "#FFC14A",
+      "#FF7A28",
+      "#C2361C"
+    ],
+    "smoke": [
+      "#7A766C",
+      "#5A5650",
+      "#3A3833"
+    ],
+    "debris_mech": [
+      "#3A3F48",
+      "#5B6472",
+      "#2A2D33"
+    ],
+    "debris_ripper": [
+      "#B8402F",
+      "#4A2A22",
+      "#D8CFC0"
+    ],
+    "debris_bastion": [
+      "#5F6B3A",
+      "#2E3320",
+      "#B0662E"
+    ],
+    "shock_ring": "#FFAA50"
+  },
+  "environment": {
+    "cover_low": [
+      "#6B7280",
+      "#5E6573",
+      "#4FB3BF",
+      "#A68A3E"
+    ],
+    "pillar_tall": [
+      "#3B4250",
+      "#252A35",
+      "#59606E",
+      "#DDEBFF"
+    ],
+    "rule": "env saturation <= 35%, no emissive except pillar lamp"
+  },
+  "strips": {
+    "jetpack_flame_strip.png": {
+      "frame_w": 16,
+      "frame_h": 32,
+      "frames": 4,
+      "rows": [
+        "A",
+        "B",
+        "C"
+      ],
+      "fps": 16,
+      "anchor": [
+        8,
+        0
+      ],
+      "note": "flame points +Y (down); rotate to nozzle direction"
+    },
+    "landing_ring_strip.png": {
+      "frame_w": 64,
+      "frame_h": 64,
+      "frames": 5,
+      "rows": [
+        "A",
+        "B",
+        "C"
+      ],
+      "fps": 15,
+      "anchor": [
+        32,
+        32
+      ],
+      "note": "top-down circle; draw with ctx.scale(1, cam.squash)"
+    },
+    "muzzle_flash_strip.png": {
+      "frame_w": 16,
+      "frame_h": 16,
+      "frames": 3,
+      "rows": [
+        "A",
+        "B",
+        "C",
+        "enemy"
+      ],
+      "fps": 30,
+      "anchor": [
+        0,
+        8
+      ],
+      "note": "points +X; place anchor on muzzle, rotate by aim"
+    }
+  }
+}

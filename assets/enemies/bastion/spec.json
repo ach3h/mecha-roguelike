@@ -1,0 +1,135 @@
+{
+  "id": "bastion",
+  "role": "ranged turret walker (engine slot: ENEMIES.sniper)",
+  "name_zh": "远程炮台型 · 堡垒",
+  "generator": "assets/scripts/v01_world_assets.py",
+  "slice": {
+    "width": 32,
+    "height": 32,
+    "layout": "horizontal strip, layer 0 leftmost",
+    "facing": "+X (deg 0)",
+    "pivot": [
+      16,
+      16
+    ],
+    "alpha": "0/255 only"
+  },
+  "base": {
+    "file": "base_slices.png",
+    "layers": 10,
+    "rotates_with": "move direction"
+  },
+  "turret": {
+    "file": "turret_slices.png",
+    "telegraph_file": "turret_slices_telegraph.png",
+    "layers": 18,
+    "rotates_with": "aim / target"
+  },
+  "turretZOffset": 10,
+  "total_layers": 28,
+  "points": {
+    "muzzle_L": {
+      "part": "turret",
+      "x": 32,
+      "y": 11,
+      "z": 3.5
+    },
+    "muzzle_R": {
+      "part": "turret",
+      "x": 32,
+      "y": 21,
+      "z": 3.5
+    },
+    "scope": {
+      "part": "turret",
+      "x": 21,
+      "y": 16,
+      "z": 12.5
+    },
+    "exhaust": [
+      {
+        "part": "base",
+        "x": 4,
+        "y": 13,
+        "z": 4.5
+      },
+      {
+        "part": "base",
+        "x": 4,
+        "y": 18,
+        "z": 4.5
+      }
+    ]
+  },
+  "points_note": "pixel-edge coords in slice space; turret z is relative to turretZOffset",
+  "engine": {
+    "recommended_scale": 0.75,
+    "mountZ": 7.5,
+    "world_diameter": 24.0,
+    "world_height": 21.0,
+    "muzzles": [
+      [
+        12.0,
+        -3.75,
+        2.625
+      ],
+      [
+        12.0,
+        3.75,
+        2.625
+      ]
+    ],
+    "muzzle_world_height_on_ground": 10.125
+  },
+  "palette": {
+    "primary": {
+      "emissive": false,
+      "rim": "#99A473",
+      "hi": "#7C8A4C",
+      "base": "#5F6B3A",
+      "shade": "#3A3F2B",
+      "dark": "#292C24"
+    },
+    "secondary": {
+      "emissive": false,
+      "rim": "#808274",
+      "hi": "#5C5F4D",
+      "base": "#2E3320",
+      "shade": "#1F211D",
+      "dark": "#18191B"
+    },
+    "frame": {
+      "emissive": false,
+      "rim": "#75766E",
+      "hi": "#4E4F45",
+      "base": "#1C1F16",
+      "shade": "#151617",
+      "dark": "#121217"
+    },
+    "accent": {
+      "emissive": false,
+      "rim": "#DA9F6C",
+      "hi": "#D08443",
+      "base": "#B0662E",
+      "shade": "#653D24",
+      "dark": "#442A20"
+    },
+    "metal": {
+      "emissive": false,
+      "rim": "#B1B4A8",
+      "hi": "#9B9F90",
+      "base": "#7F8576",
+      "shade": "#4B4D4B",
+      "dark": "#333438"
+    },
+    "sensor_glow": {
+      "emissive": true,
+      "rim": "#E6FFC2",
+      "hi": "#E6FFC2",
+      "base": "#9BFF3A",
+      "shade": "#9BFF3A",
+      "dark": "#74BF2C"
+    }
+  },
+  "outline_color": "#1C200E"
+}

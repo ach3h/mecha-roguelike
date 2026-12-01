@@ -1,0 +1,174 @@
+{
+ "version": 1,
+ "_doc": "src 为 null 时使用程序化回退切片；美术放入 PNG 后把 src 改成相对本文件的路径（如 art/player_legs.png）即可。坐标单位 = 世界单位（默认 1 切片像素 = 1 单位）。",
+ "stacks": {
+  "player_legs": {
+   "src": "reference/player_legs.png",
+   "procedural": "player_legs",
+   "sliceWidth": 28,
+   "sliceHeight": 28,
+   "sliceCount": 11,
+   "frames": 4,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 1,
+   "facingDeg": 0
+  },
+  "player_torso": {
+   "src": "reference/player_torso.png",
+   "procedural": "player_torso",
+   "sliceWidth": 34,
+   "sliceHeight": 34,
+   "sliceCount": 13,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 1,
+   "facingDeg": 0,
+   "mountZ": 9,
+   "muzzles": [
+    [
+     15,
+     -10.5,
+     3
+    ],
+    [
+     15,
+     9.5,
+     3
+    ]
+   ]
+  },
+  "scout": {
+   "src": "reference/scout.png",
+   "procedural": "scout",
+   "sliceWidth": 22,
+   "sliceHeight": 22,
+   "sliceCount": 8,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 1,
+   "facingDeg": 0,
+   "mountZ": 0
+  },
+  "sniper_base": {
+   "src": "reference/sniper_base.png",
+   "procedural": "sniper_base",
+   "sliceWidth": 26,
+   "sliceHeight": 26,
+   "sliceCount": 8,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 1,
+   "facingDeg": 0
+  },
+  "sniper_turret": {
+   "src": "reference/sniper_turret.png",
+   "procedural": "sniper_turret",
+   "sliceWidth": 34,
+   "sliceHeight": 34,
+   "sliceCount": 9,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 1,
+   "facingDeg": 0,
+   "mountZ": 7,
+   "muzzles": [
+    [
+     16,
+     0,
+     3.5
+    ]
+   ]
+  },
+  "heavy_legs": {
+   "src": "reference/heavy_legs.png",
+   "procedural": "heavy_legs",
+   "sliceWidth": 36,
+   "sliceHeight": 36,
+   "sliceCount": 13,
+   "frames": 4,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 1,
+   "facingDeg": 0
+  },
+  "heavy_torso": {
+   "src": "reference/heavy_torso.png",
+   "procedural": "heavy_torso",
+   "sliceWidth": 42,
+   "sliceHeight": 42,
+   "sliceCount": 16,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 1,
+   "facingDeg": 0,
+   "mountZ": 11,
+   "muzzles": [
+    [
+     19,
+     -15.5,
+     6
+    ],
+    [
+     19,
+     15.5,
+     6
+    ]
+   ]
+  }
+ },
+ "obstacles": {
+  "sandbag": {
+   "src": null,
+   "sliceWidth": 32,
+   "sliceHeight": 16,
+   "sliceCount": 16,
+   "layout": "horizontal",
+   "order": "bottom-up"
+  },
+  "crate": {
+   "src": null,
+   "sliceWidth": 22,
+   "sliceHeight": 22,
+   "sliceCount": 22,
+   "layout": "horizontal",
+   "order": "bottom-up"
+  },
+  "container": {
+   "src": null,
+   "sliceWidth": 40,
+   "sliceHeight": 84,
+   "sliceCount": 34,
+   "layout": "horizontal",
+   "order": "bottom-up"
+  },
+  "pillar": {
+   "src": null,
+   "sliceWidth": 24,
+   "sliceHeight": 24,
+   "sliceCount": 32,
+   "layout": "horizontal",
+   "order": "bottom-up"
+  },
+  "wall": {
+   "src": null,
+   "sliceWidth": 48,
+   "sliceHeight": 16,
+   "sliceCount": 26,
+   "layout": "horizontal",
+   "order": "bottom-up"
+  }
+ }
+}

@@ -1,0 +1,425 @@
+{
+ "version": 1,
+ "_doc": "v0.1 全美术版：stacks/obstacles 的 src 均为 机甲-美术 ART_SPEC §8 交付路径（相对本文件）；telegraphSrc = 攻击前摇红闪切片；obstacles.*.vertical = d>w 时用的南北向切片；vfx = 特效条 + 配色（skins.*.vfxRow 选 A/B/C 行）。src 为 null 或加载失败时回退程序化切片。坐标单位 = 本 MVP 世界单位（≈ mvp_spec 的 0.5u）。",
+ "stacks": {
+  "player_legs": {
+   "src": null,
+   "procedural": "player_legs",
+   "sliceWidth": 28,
+   "sliceHeight": 28,
+   "sliceCount": 11,
+   "frames": 4,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 1,
+   "facingDeg": 0
+  },
+  "player_torso": {
+   "src": null,
+   "procedural": "player_torso",
+   "sliceWidth": 34,
+   "sliceHeight": 34,
+   "sliceCount": 13,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 1,
+   "facingDeg": 0,
+   "mountZ": 9,
+   "muzzles": [
+    [
+     15,
+     -10.5,
+     3
+    ],
+    [
+     15,
+     9.5,
+     3
+    ]
+   ]
+  },
+  "heavy_legs": {
+   "src": null,
+   "procedural": "heavy_legs",
+   "sliceWidth": 36,
+   "sliceHeight": 36,
+   "sliceCount": 13,
+   "frames": 4,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 1,
+   "facingDeg": 0,
+   "_doc": "重甲精英（第 3 波起），美术暂无规范，程序化"
+  },
+  "heavy_torso": {
+   "src": null,
+   "procedural": "heavy_torso",
+   "sliceWidth": 42,
+   "sliceHeight": 42,
+   "sliceCount": 16,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 1,
+   "facingDeg": 0,
+   "mountZ": 11,
+   "muzzles": [
+    [
+     19,
+     -15.5,
+     6
+    ],
+    [
+     19,
+     15.5,
+     6
+    ]
+   ],
+   "_doc": "重甲精英（第 3 波起），美术暂无规范，程序化"
+  },
+  "ripper": {
+   "src": "enemies/ripper/slices.png",
+   "procedural": "ripper",
+   "sliceWidth": 24,
+   "sliceHeight": 24,
+   "sliceCount": 16,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.75,
+   "facingDeg": 0,
+   "pivot": [
+    12,
+    12
+   ],
+   "mountZ": 0,
+   "muzzles": [
+    [
+     9,
+     0,
+     3.75
+    ]
+   ],
+   "_doc": "ART_SPEC §8 Ripper 24×24×16，scale 0.75；bite (24,12,z5)；前摇 0.25s 按 12Hz 切换 telegraph 条",
+   "telegraphSrc": "enemies/ripper/slices_telegraph.png"
+  },
+  "bastion_base": {
+   "src": "enemies/bastion/base_slices.png",
+   "procedural": "bastion_base",
+   "sliceWidth": 32,
+   "sliceHeight": 32,
+   "sliceCount": 10,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.75,
+   "facingDeg": 0,
+   "pivot": [
+    16,
+    16
+   ]
+  },
+  "bastion_turret": {
+   "src": "enemies/bastion/turret_slices.png",
+   "procedural": "bastion_turret",
+   "sliceWidth": 32,
+   "sliceHeight": 32,
+   "sliceCount": 18,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.75,
+   "facingDeg": 0,
+   "pivot": [
+    16,
+    16
+   ],
+   "mountZ": 7.5,
+   "muzzles": [
+    [
+     12,
+     -3.75,
+     2.625
+    ],
+    [
+     12,
+     3.75,
+     2.625
+    ]
+   ],
+   "_doc": "ART_SPEC §8 Bastion 炮塔 32×32×18，turretZOffset 10 → mountZ 7.5；炮口 (32,11)/(32,21) z3.5",
+   "telegraphSrc": "enemies/bastion/turret_slices_telegraph.png"
+  }
+ },
+ "obstacles": {
+  "sandbag": {
+   "src": "obstacles/cover_low/module_32_slices.png",
+   "sliceWidth": 32,
+   "sliceHeight": 24,
+   "sliceCount": 24,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "vertical": {
+    "src": "obstacles/cover_low/slices_v.png",
+    "sliceWidth": 24,
+    "sliceHeight": 160,
+    "sliceCount": 24
+   },
+   "_doc": "ART_SPEC §8 cover_low 32 模块；d > w 时用 vertical（slices_v.png）避免拉扁"
+  },
+  "crate": {
+   "src": null,
+   "sliceWidth": 22,
+   "sliceHeight": 22,
+   "sliceCount": 22,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "_doc": "美术 v0.1 未交付，程序化切片"
+  },
+  "container": {
+   "src": null,
+   "sliceWidth": 40,
+   "sliceHeight": 84,
+   "sliceCount": 34,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "_doc": "美术 v0.1 未交付，程序化切片"
+  },
+  "pillar": {
+   "src": "obstacles/pillar_tall/slices.png",
+   "sliceWidth": 64,
+   "sliceHeight": 64,
+   "sliceCount": 128,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 0.5,
+   "_doc": "ART_SPEC §8 pillar_tall 64×64×128；layerHeight 0.5 → h64 画满 128 层"
+  },
+  "wall": {
+   "src": "obstacles/cover_low/slices.png",
+   "sliceWidth": 160,
+   "sliceHeight": 24,
+   "sliceCount": 24,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "vertical": {
+    "src": "obstacles/cover_low/slices_v.png",
+    "sliceWidth": 24,
+    "sliceHeight": 160,
+    "sliceCount": 24
+   },
+   "_doc": "ART_SPEC §8 cover_low 160 长段（东西向）/ slices_v（南北向）"
+  }
+ },
+ "defaultSkin": "vanguard_b",
+ "skins": {
+  "industrial_a": {
+   "name": "A 重装工业 BULWARK-A",
+   "_doc": "机甲-美术 concept_a_industrial/spec.json：48×48 切片、+x 朝向、bottom-up 横条；scale 0.5 = 本 MVP 世界尺度（策划 spec 的 1u ≈ 本 MVP 0.5 单位）",
+   "stacks": {
+    "player_legs": {
+     "src": "mecha/concept_a_industrial/lower_slices.png",
+     "sliceWidth": 48,
+     "sliceHeight": 48,
+     "sliceCount": 20,
+     "frames": 1,
+     "layout": "horizontal",
+     "order": "bottom-up",
+     "layerHeight": 1,
+     "scale": 0.5,
+     "facingDeg": 0,
+     "pivot": [
+      24,
+      24
+     ]
+    },
+    "player_torso": {
+     "src": "mecha/concept_a_industrial/upper_slices.png",
+     "sliceWidth": 48,
+     "sliceHeight": 48,
+     "sliceCount": 22,
+     "frames": 1,
+     "layout": "horizontal",
+     "order": "bottom-up",
+     "layerHeight": 1,
+     "scale": 0.5,
+     "facingDeg": 0,
+     "pivot": [
+      24,
+      24
+     ],
+     "mountZ": 10.0,
+     "muzzles": [
+      [
+       11.5,
+       7.5,
+       2.75
+      ]
+     ]
+    }
+   },
+   "vfxRow": "A"
+  },
+  "vanguard_b": {
+   "name": "B 敏捷突击 VANGUARD-B",
+   "_doc": "机甲-美术 concept_b_vanguard/spec.json：48×48 切片、+x 朝向、bottom-up 横条；scale 0.5 = 本 MVP 世界尺度（策划 spec 的 1u ≈ 本 MVP 0.5 单位）",
+   "stacks": {
+    "player_legs": {
+     "src": "mecha/concept_b_vanguard/lower_slices.png",
+     "sliceWidth": 48,
+     "sliceHeight": 48,
+     "sliceCount": 23,
+     "frames": 1,
+     "layout": "horizontal",
+     "order": "bottom-up",
+     "layerHeight": 1,
+     "scale": 0.5,
+     "facingDeg": 0,
+     "pivot": [
+      24,
+      24
+     ]
+    },
+    "player_torso": {
+     "src": "mecha/concept_b_vanguard/upper_slices.png",
+     "sliceWidth": 48,
+     "sliceHeight": 48,
+     "sliceCount": 26,
+     "frames": 1,
+     "layout": "horizontal",
+     "order": "bottom-up",
+     "layerHeight": 1,
+     "scale": 0.5,
+     "facingDeg": 0,
+     "pivot": [
+      24,
+      24
+     ],
+     "mountZ": 11.5,
+     "muzzles": [
+      [
+       11.5,
+       7.25,
+       2.75
+      ]
+     ]
+    }
+   },
+   "vfxRow": "B"
+  },
+  "cyber_c": {
+   "name": "C 暗黑赛博 WRAITH-C",
+   "_doc": "机甲-美术 concept_c_cyber/spec.json：48×48 切片、+x 朝向、bottom-up 横条；scale 0.5 = 本 MVP 世界尺度（策划 spec 的 1u ≈ 本 MVP 0.5 单位）",
+   "stacks": {
+    "player_legs": {
+     "src": "mecha/concept_c_cyber/lower_slices.png",
+     "sliceWidth": 48,
+     "sliceHeight": 48,
+     "sliceCount": 23,
+     "frames": 1,
+     "layout": "horizontal",
+     "order": "bottom-up",
+     "layerHeight": 1,
+     "scale": 0.5,
+     "facingDeg": 0,
+     "pivot": [
+      24,
+      24
+     ]
+    },
+    "player_torso": {
+     "src": "mecha/concept_c_cyber/upper_slices.png",
+     "sliceWidth": 48,
+     "sliceHeight": 48,
+     "sliceCount": 26,
+     "frames": 1,
+     "layout": "horizontal",
+     "order": "bottom-up",
+     "layerHeight": 1,
+     "scale": 0.5,
+     "facingDeg": 0,
+     "pivot": [
+      24,
+      24
+     ],
+     "mountZ": 11.5,
+     "muzzles": [
+      [
+       10.0,
+       6.75,
+       2.25
+      ]
+     ]
+    }
+   },
+   "vfxRow": "C"
+  },
+  "procedural": {
+   "name": "程序化 M-01",
+   "stacks": {},
+   "vfxRow": "A"
+  }
+ },
+ "vfx": {
+  "palette": "vfx/vfx_palette.json",
+  "jet": {
+   "src": "vfx/jetpack_flame_strip.png",
+   "frameW": 16,
+   "frameH": 32,
+   "frames": 4,
+   "rows": [
+    "A",
+    "B",
+    "C"
+   ],
+   "anchor": [
+    8,
+    0
+   ],
+   "fps": 16,
+   "scale": 0.5
+  },
+  "ring": {
+   "src": "vfx/landing_ring_strip.png",
+   "frameW": 64,
+   "frameH": 64,
+   "frames": 5,
+   "rows": [
+    "A",
+    "B",
+    "C"
+   ],
+   "anchor": [
+    32,
+    32
+   ],
+   "fps": 15
+  },
+  "muzzle": {
+   "src": "vfx/muzzle_flash_strip.png",
+   "frameW": 16,
+   "frameH": 16,
+   "frames": 3,
+   "rows": [
+    "A",
+    "B",
+    "C",
+    "enemy"
+   ],
+   "anchor": [
+    0,
+    8
+   ],
+   "fps": 30,
+   "scale": 0.6
+  }
+ }
+}

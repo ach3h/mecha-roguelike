@@ -1,0 +1,96 @@
+{
+  "id": "cover_low",
+  "name_zh": "低矮可跃过掩体",
+  "generator": "assets/scripts/v01_world_assets.py",
+  "files": {
+    "slices.png": {
+      "sliceWidth": 160,
+      "sliceHeight": 24,
+      "sliceCount": 24,
+      "strip_px": [
+        3840,
+        24
+      ],
+      "for": "long wall segment along X (planner L-wall 160x24 h24); manifest obstacles.wall expectedSrc"
+    },
+    "module_32_slices.png": {
+      "sliceWidth": 32,
+      "sliceHeight": 24,
+      "sliceCount": 24,
+      "for": "short module; manifest obstacles.sandbag expectedSrc (stretched to 64x14 / 56x14)"
+    },
+    "slices_v.png": {
+      "sliceWidth": 24,
+      "sliceHeight": 160,
+      "sliceCount": 24,
+      "for": "same wall oriented along Y (d > w), e.g. 14x56 / 16x80"
+    },
+    "copies_for_engine": [
+      "../low_cover/low_cover_160_slices.png",
+      "../low_cover/low_cover_32_slices.png"
+    ]
+  },
+  "units": "art px = planner unit (docs/mvp_spec.md); engine unit = 2 art px (mecha skins scale 0.5)",
+  "engine_fit": "obstacleStack() stretches art to the instance w x d and maps sliceCount -> h layers. Detail is edge-based (chamfer, end chevrons, reflector band, panel joints every 32 px) so non-uniform stretching stays clean.",
+  "height": {
+    "art_layers": 24,
+    "planner_units": 24,
+    "engine_h_current": 16,
+    "vs_player": "planner: 24 of 48 -> hides the legs (VANGUARD-B lower = 23 layers). Engine sandbag h16 = 32 art layers -> hides legs + hips. To get exactly \"cover the legs\" set OBSTACLES.sandbag.h = 12. Jump apex (jumpVz 270, g 760) = 48 u clears it either way."
+  },
+  "collision": {
+    "aabb": "instance w x d",
+    "standable": true,
+    "blocks_bullets_below_h": true
+  },
+  "palette": {
+    "frame": {
+      "emissive": false,
+      "rim": "#7E8085",
+      "hi": "#5A5C62",
+      "base": "#2B303B",
+      "shade": "#1D1F2B",
+      "dark": "#171824"
+    },
+    "concrete": {
+      "emissive": false,
+      "rim": "#A4AAB5",
+      "hi": "#8A92A0",
+      "base": "#6B7280",
+      "shade": "#404351",
+      "dark": "#2D2E3B"
+    },
+    "concrete_var": {
+      "emissive": false,
+      "rim": "#9DA1A6",
+      "hi": "#81868D",
+      "base": "#5E6573",
+      "shade": "#393C4A",
+      "dark": "#282A37"
+    },
+    "reflector": {
+      "emissive": false,
+      "rim": "#9BD6DC",
+      "hi": "#7FCAD2",
+      "base": "#4FB3BF",
+      "shade": "#316673",
+      "dark": "#234450"
+    },
+    "accent": {
+      "emissive": false,
+      "rim": "#C9B786",
+      "hi": "#BAA364",
+      "base": "#A68A3E",
+      "shade": "#60502D",
+      "dark": "#413625"
+    },
+    "metal": {
+      "emissive": false,
+      "rim": "#919398",
+      "hi": "#72757B",
+      "base": "#4A505C",
+      "shade": "#2E313D",
+      "dark": "#21222F"
+    }
+  }
+}

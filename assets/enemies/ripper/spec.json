@@ -1,0 +1,101 @@
+{
+  "id": "ripper",
+  "role": "melee chaser (engine slot: ENEMIES.scout)",
+  "name_zh": "近战突进型 · 撕裂者",
+  "generator": "assets/scripts/v01_world_assets.py",
+  "slice": {
+    "width": 24,
+    "height": 24,
+    "layers": 16,
+    "layout": "horizontal strip, layer 0 leftmost",
+    "facing": "+X (deg 0)",
+    "pivot": [
+      12,
+      12
+    ],
+    "alpha": "0/255 only"
+  },
+  "files": {
+    "normal": "slices.png",
+    "engine_copy": "ripper_slices.png (manifest expectedSrc)",
+    "telegraph": "slices_telegraph.png (sensor glow red #FF3B3B, swap/blink during wind-up)"
+  },
+  "points": {
+    "bite": {
+      "x": 24,
+      "y": 12,
+      "z": 5,
+      "note": "contact / lunge point (front of claws)"
+    },
+    "claw_L": {
+      "x": 24,
+      "y": 6.5,
+      "z": 5.5
+    },
+    "claw_R": {
+      "x": 24,
+      "y": 17.5,
+      "z": 5.5
+    },
+    "sensor": {
+      "x": 19,
+      "y": 12,
+      "z": 9.5
+    }
+  },
+  "points_note": "pixel-edge coords in slice space; z = layer",
+  "engine": {
+    "recommended_scale": 0.75,
+    "world_diameter": 18.0,
+    "world_height": 12.0,
+    "muzzles_bite": [
+      9.0,
+      0,
+      3.75
+    ],
+    "note": "scale 0.75 matches ENEMIES.ripper radius 9 / height 12; planner-true scale would be 0.5."
+  },
+  "palette": {
+    "primary": {
+      "emissive": false,
+      "rim": "#E18872",
+      "hi": "#D8664A",
+      "base": "#B8402F",
+      "shade": "#6A2825",
+      "dark": "#471D20"
+    },
+    "secondary": {
+      "emissive": false,
+      "rim": "#917D75",
+      "hi": "#72584E",
+      "base": "#4A2A22",
+      "shade": "#2E1C1E",
+      "dark": "#21161B"
+    },
+    "frame": {
+      "emissive": false,
+      "rim": "#7A7070",
+      "hi": "#544848",
+      "base": "#24161A",
+      "shade": "#1A111A",
+      "dark": "#150F19"
+    },
+    "accent": {
+      "emissive": false,
+      "rim": "#F6F2E8",
+      "hi": "#F4EEE2",
+      "base": "#D8CFC0",
+      "shade": "#7B7573",
+      "dark": "#514D51"
+    },
+    "sensor_glow": {
+      "emissive": true,
+      "rim": "#E6FFC2",
+      "hi": "#E6FFC2",
+      "base": "#9BFF3A",
+      "shade": "#9BFF3A",
+      "dark": "#74BF2C"
+    }
+  },
+  "outline_color": "#3A0A0E"
+}

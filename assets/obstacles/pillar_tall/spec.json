@@ -1,0 +1,97 @@
+{
+  "id": "pillar_tall",
+  "name_zh": "高大阻挡柱体",
+  "generator": "assets/scripts/v01_world_assets.py",
+  "files": {
+    "slices.png": {
+      "sliceWidth": 64,
+      "sliceHeight": 64,
+      "sliceCount": 128,
+      "strip_px": [
+        8192,
+        64
+      ]
+    },
+    "copies_for_engine": [
+      "../pillar/pillar_slices.png (manifest obstacles.pillar expectedSrc)"
+    ]
+  },
+  "canvas_note": "8192x64 px strip (0.52 Mpx): within every browser canvas/image limit (Chrome/Firefox 32767 px side, iOS Safari 16.7 Mpx area). normalizeStrip() copies it into one 8192x64 canvas — fine.",
+  "units": "planner 64x64 h128 = engine 32x32 h64 (current engine instances are 26x26 / 24x24 h64; art stretches)",
+  "engine_fit": "obstacleStack() draws h = 64 layers and samples art layer floor(i/64*128) = every 2nd layer: works unchanged. Bands/ribs are >= 2 layers thick so nothing is lost. Optional: honour def.layerHeight 0.5 for obstacles to draw all 128.",
+  "height": {
+    "layers": 128,
+    "planner_units": 128,
+    "engine_units": 64,
+    "vs_player": "jump apex 48 u (+ thrust) vs pillar 64 u: never clears it as long as thrust apex stays < 64 u"
+  },
+  "recommended_layerStep": {
+    "iso": 0.9,
+    "top": 0.42,
+    "chase": 1.05,
+    "note": "engine VIEWS spacing values; any value works, rep fill handles gaps"
+  },
+  "collision": {
+    "aabb_planner": [
+      64,
+      64
+    ],
+    "aabb_engine_current": [
+      26,
+      26
+    ],
+    "h_engine": 64,
+    "standable": false,
+    "blocks_bullets": true
+  },
+  "palette": {
+    "primary": {
+      "emissive": false,
+      "rim": "#757B88",
+      "hi": "#4E5666",
+      "base": "#3B4250",
+      "shade": "#262937",
+      "dark": "#1C1E2B"
+    },
+    "secondary": {
+      "emissive": false,
+      "rim": "#616670",
+      "hi": "#353B48",
+      "base": "#252A35",
+      "shade": "#1A1C28",
+      "dark": "#151622"
+    },
+    "frame": {
+      "emissive": false,
+      "rim": "#717375",
+      "hi": "#494B4E",
+      "base": "#161A22",
+      "shade": "#12131E",
+      "dark": "#10101B"
+    },
+    "metal": {
+      "emissive": false,
+      "rim": "#979EA8",
+      "hi": "#7A8290",
+      "base": "#59606E",
+      "shade": "#363947",
+      "dark": "#272835"
+    },
+    "concrete": {
+      "emissive": false,
+      "rim": "#919398",
+      "hi": "#72757B",
+      "base": "#4A505C",
+      "shade": "#2E313D",
+      "dark": "#21222F"
+    },
+    "sensor_glow": {
+      "emissive": true,
+      "rim": "#FFFFFF",
+      "hi": "#FFFFFF",
+      "base": "#DDEBFF",
+      "shade": "#DDEBFF",
+      "dark": "#A6B0BF"
+    }
+  }
+}

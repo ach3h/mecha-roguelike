@@ -1,0 +1,203 @@
+{
+  "id": "concept_b_vanguard",
+  "concept": "B",
+  "name_en": "VANGUARD ASSAULT",
+  "name_zh": "敏捷突击 · 白蓝先锋",
+  "callsign": "VANGUARD-B",
+  "tagline_zh": "白+钴蓝+红黄点缀，V 字天线 + 青色目镜，脉冲步枪，背后 V 形推进翼（4 喷口）",
+  "tagline_en": "White/cobalt light frame, V-fin, cyan visor, pulse rifle, V-wing boosters",
+  "generator": "assets/scripts/mecha_concepts.py",
+  "slice": {
+    "width": 48,
+    "height": 48,
+    "layout": "horizontal strip, layer 0 (bottom) leftmost",
+    "facing": "+X (slice image right) = heading 0 rad; image row grows to the mech RIGHT side",
+    "pivot": [
+      24.0,
+      24.0
+    ],
+    "filter": "nearest (imageSmoothingEnabled=false)"
+  },
+  "lower": {
+    "file": "lower_slices.png",
+    "layers": 23,
+    "z_base": 0,
+    "rotates_with": "move direction (legs heading)",
+    "contains": "feet, legs, hip, leg thrusters, waist turntable"
+  },
+  "upper": {
+    "file": "upper_slices.png",
+    "layers": 26,
+    "mount_z": 23,
+    "mount_pivot": [
+      24.0,
+      24.0
+    ],
+    "rotates_with": "aim direction (mouse / right stick)",
+    "contains": "torso/cockpit, pauldrons, head/visor, jetpack, both arm weapons"
+  },
+  "total_layers": 49,
+  "render": {
+    "layerStep_px": 1.0,
+    "layerStep_oblique_45": 1.0,
+    "ground_squash_oblique": 0.6,
+    "draw_order": "shadow -> lower layers 0..L-1 -> upper layers 0..U-1 (upper drawn at z = mount_z + i)",
+    "outline_color": "#141A2A",
+    "shadow": {
+      "color": "#000000",
+      "alpha": 0.42,
+      "radius_px": 19
+    }
+  },
+  "points": {
+    "muzzle_main": {
+      "part": "upper",
+      "x": 47,
+      "y": 38.5,
+      "z": 5.5,
+      "dir_deg": 0,
+      "note": "pulse rifle (right arm)"
+    },
+    "muzzle_alt": {
+      "part": "upper",
+      "x": 36,
+      "y": 4.5,
+      "z": 3.5,
+      "dir_deg": 0,
+      "note": "shield tip / beam-saber draw point (left arm)"
+    },
+    "thrusters_upper": [
+      {
+        "x": 6.5,
+        "y": 20,
+        "z": 6,
+        "dir": "back"
+      },
+      {
+        "x": 6.5,
+        "y": 28,
+        "z": 6,
+        "dir": "back"
+      },
+      {
+        "x": 1.5,
+        "y": 4.5,
+        "z": 13.5,
+        "dir": "back"
+      },
+      {
+        "x": 1.5,
+        "y": 43.5,
+        "z": 13.5,
+        "dir": "back"
+      }
+    ],
+    "thrusters_lower": [
+      {
+        "x": 14.5,
+        "y": 13,
+        "z": 8.0,
+        "dir": "back_down"
+      },
+      {
+        "x": 14.5,
+        "y": 35,
+        "z": 8.0,
+        "dir": "back_down"
+      }
+    ],
+    "eye": {
+      "part": "upper",
+      "x": 31.5,
+      "y": 23.5,
+      "z": 16.5
+    },
+    "cockpit": {
+      "part": "upper",
+      "x": 33.5,
+      "y": 23.5,
+      "z": 7
+    }
+  },
+  "points_note": "x,y = slice pixel coords (pivot = 24,24, +x forward); z = layer index inside that part. World: rotate (x-24, y-24) by the part heading, then height = part z_base + z.",
+  "gameplay_hint": {
+    "hp": "mid",
+    "speed": "high",
+    "jump": "long glide dash"
+  },
+  "jump": {
+    "suggested_lift_layers": 16,
+    "lean_per_layer": 0.12,
+    "flame_colors": [
+      "#EAFBFF",
+      "#5FD4FF"
+    ]
+  },
+  "palette": {
+    "primary": {
+      "emissive": false,
+      "rim": "#FFFFFF",
+      "hi": "#FFFFFF",
+      "base": "#E8ECF2",
+      "shade": "#84858E",
+      "dark": "#575762"
+    },
+    "secondary": {
+      "emissive": false,
+      "rim": "#80A5F7",
+      "hi": "#5C8CF5",
+      "base": "#2A5BD0",
+      "shade": "#1D377C",
+      "dark": "#172656"
+    },
+    "frame": {
+      "emissive": false,
+      "rim": "#7E8085",
+      "hi": "#595C62",
+      "base": "#2A2F3C",
+      "shade": "#1D1F2C",
+      "dark": "#171724"
+    },
+    "accent": {
+      "emissive": false,
+      "rim": "#EC8385",
+      "hi": "#E76062",
+      "base": "#E0353C",
+      "shade": "#7F222C",
+      "dark": "#541924"
+    },
+    "accent2": {
+      "emissive": false,
+      "rim": "#FADA7E",
+      "hi": "#F8D05A",
+      "base": "#F6C431",
+      "shade": "#8B6F26",
+      "dark": "#5C4A21"
+    },
+    "metal": {
+      "emissive": false,
+      "rim": "#888B91",
+      "hi": "#666A72",
+      "base": "#3B4250",
+      "shade": "#262937",
+      "dark": "#1C1E2B"
+    },
+    "eye_glow": {
+      "emissive": true,
+      "rim": "#D8FFFF",
+      "hi": "#D8FFFF",
+      "base": "#3EF2FF",
+      "shade": "#3EF2FF",
+      "dark": "#2EB6BF"
+    },
+    "thrust_glow": {
+      "emissive": true,
+      "rim": "#EAFBFF",
+      "hi": "#EAFBFF",
+      "base": "#5FD4FF",
+      "shade": "#5FD4FF",
+      "dark": "#479FBF"
+    }
+  },
+  "palette_used_count": 26
+}

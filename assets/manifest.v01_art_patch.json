@@ -1,0 +1,105 @@
+{
+  "_doc": "机甲-美术 v0.1 建议条目（引擎不读取本文件）：把下列 src / muzzles 合并进 manifest.json 即可，其余字段与开发现有条目一致。",
+  "stacks": {
+    "ripper": {
+      "src": "enemies/ripper/ripper_slices.png",
+      "muzzles": [
+        [
+          9.0,
+          0,
+          3.75
+        ]
+      ],
+      "sliceWidth": 24,
+      "sliceHeight": 24,
+      "sliceCount": 16,
+      "frames": 1,
+      "layout": "horizontal",
+      "order": "bottom-up",
+      "layerHeight": 1,
+      "scale": 0.75,
+      "facingDeg": 0,
+      "pivot": [
+        12,
+        12
+      ],
+      "mountZ": 0
+    },
+    "bastion_base": {
+      "src": "enemies/bastion/base_slices.png",
+      "sliceWidth": 32,
+      "sliceHeight": 32,
+      "sliceCount": 10,
+      "frames": 1,
+      "layout": "horizontal",
+      "order": "bottom-up",
+      "layerHeight": 1,
+      "scale": 0.75,
+      "facingDeg": 0,
+      "pivot": [
+        16,
+        16
+      ]
+    },
+    "bastion_turret": {
+      "src": "enemies/bastion/turret_slices.png",
+      "sliceWidth": 32,
+      "sliceHeight": 32,
+      "sliceCount": 18,
+      "frames": 1,
+      "layout": "horizontal",
+      "order": "bottom-up",
+      "layerHeight": 1,
+      "scale": 0.75,
+      "facingDeg": 0,
+      "pivot": [
+        16,
+        16
+      ],
+      "mountZ": 7.5,
+      "muzzles": [
+        [
+          12.0,
+          -3.75,
+          2.625
+        ],
+        [
+          12.0,
+          3.75,
+          2.625
+        ]
+      ]
+    }
+  },
+  "obstacles": {
+    "sandbag": {
+      "src": "obstacles/low_cover/low_cover_32_slices.png",
+      "sliceWidth": 32,
+      "sliceHeight": 24,
+      "sliceCount": 24,
+      "layout": "horizontal",
+      "order": "bottom-up"
+    },
+    "wall": {
+      "src": "obstacles/low_cover/low_cover_160_slices.png",
+      "sliceWidth": 160,
+      "sliceHeight": 24,
+      "sliceCount": 24,
+      "layout": "horizontal",
+      "order": "bottom-up"
+    },
+    "pillar": {
+      "src": "obstacles/pillar/pillar_slices.png",
+      "sliceWidth": 64,
+      "sliceHeight": 64,
+      "sliceCount": 128,
+      "layout": "horizontal",
+      "order": "bottom-up"
+    }
+  },
+  "_changes_vs_current_manifest": [
+    "set src = expectedSrc for ripper / bastion_base / bastion_turret / sandbag / wall / pillar",
+    "bastion_turret.muzzles -> [[12, -3.75, 2.625], [12, 3.75, 2.625]] (real barrel tips (32,11)/(32,21) z3.5)",
+    "ripper.muzzles -> [[9, 0, 3.75]] (claw tip x 24)"
+  ]
+}

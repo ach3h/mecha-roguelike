@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#15171c">
+<title>MECHA ROGUE · Sprite-Stacking MVP</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="vignette"></div>
+
+<div id="hud">
+  <div class="bars">
+    <div class="bar hp"><span class="lbl">HP</span><div class="track"><div id="hpFill" class="fill"></div></div><span id="hpText" class="num">100</span></div>
+    <div class="bar en"><span class="lbl">JET</span><div class="track"><div id="enFill" class="fill"></div></div><span id="alt" class="num"></span></div>
+  </div>
+  <div class="stats">
+    <div>WAVE <b id="wave">0</b></div><div>KILLS <b id="kills">0</b></div><div>SCORE <b id="score">0</b></div>
+    <div id="combo" class="combo"></div>
+  </div>
+</div>
+
+<div id="topbar">
+  <div id="views"></div>
+  <button id="btnCycle" title="循环切换视角 (V)">🎥 V</button>
+  <button id="btnSkin" title="切换机体 (N)">🤖 MECH</button>
+  <button id="btnMute" title="静音 (M)">🔊 音效</button>
+  <button id="btnTouch" title="显示/隐藏触屏控制">🎮 触屏</button>
+  <button id="btnRotL2" class="touch-only" title="镜头左转 (Q)">⟲</button>
+  <button id="btnRotR2" class="touch-only" title="镜头右转 (E)">⟳</button>
+  <button id="btnHelp" title="操作说明">?</button>
+</div>
+<div id="viewName"></div>
+<div id="fps"></div>
+<div id="banner"></div>
+
+<div id="help" class="hidden">
+  <b>桌面</b> WASD 移动 · 鼠标瞄准 · 左键射击 · Space 喷射起跳（按住悬停）· <b>C</b> 空中俯冲重击 SLAM · V / 1 / 2 / 3 切视角（默认 2 斜45°）· Q / E 旋转镜头 · N 切换机体 · M 静音 · R 重开<br>
+  <b>手机</b> 左摇杆移动 · 右摇杆瞄准并自动连射 · JUMP 喷射 · SLAM 俯冲 · VIEW 视角 · MECH 机体<br>
+  <b>技巧</b> 低于掩体高度的子弹会被拦截；跳到高处向下射击可越过矮掩体；空中按 C 俯冲砸地造成强力震荡波。
+</div>
+
+<div id="touch">
+  <div id="stickL" class="stick"><div class="dir"></div><div class="knob"></div><span>MOVE</span></div>
+  <div id="stickR" class="stick"><div class="dir"></div><div class="knob"><i class="reticle"></i></div><span>AIM · AUTO FIRE</span></div>
+  <button id="btnJump" class="tbtn jump">JUMP<small>按住悬停</small></button>
+  <button id="btnSlam" class="tbtn slam">SLAM<small>空中</small></button>
+  <button id="btnView" class="tbtn view">VIEW</button>
+  <button id="btnMech" class="tbtn mech">MECH<small id="mechTag">B</small></button>
+</div>
+<div id="flash"></div>
+<div id="over" class="hidden">
+  <div class="panel">
+    <h2>机甲损毁</h2>
+    <p id="overStats"></p>
+    <button id="btnRestart">↻ 重新出击 (R)</button>
+  </div>
+</div>
+<div id="loading">LOADING MECHA…</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

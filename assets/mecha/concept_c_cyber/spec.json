@@ -1,0 +1,177 @@
+{
+  "id": "concept_c_cyber",
+  "concept": "C",
+  "name_en": "CYBER HUNTER",
+  "name_zh": "暗黑赛博 · 黑金霓虹猎手",
+  "callsign": "WRAITH-C",
+  "tagline_zh": "哑光黑 + 鎏金描边 + 品红/青霓虹纹路，反关节猎手腿，左光刃 + 右霓虹炮，流线单喷口 + 背鳍",
+  "tagline_en": "Matte black + gold trim, magenta neon veins, light blade + neon blaster, digitigrade legs",
+  "generator": "assets/scripts/mecha_concepts.py",
+  "slice": {
+    "width": 48,
+    "height": 48,
+    "layout": "horizontal strip, layer 0 (bottom) leftmost",
+    "facing": "+X (slice image right) = heading 0 rad; image row grows to the mech RIGHT side",
+    "pivot": [
+      24.0,
+      24.0
+    ],
+    "filter": "nearest (imageSmoothingEnabled=false)"
+  },
+  "lower": {
+    "file": "lower_slices.png",
+    "layers": 23,
+    "z_base": 0,
+    "rotates_with": "move direction (legs heading)",
+    "contains": "feet, legs, hip, leg thrusters, waist turntable"
+  },
+  "upper": {
+    "file": "upper_slices.png",
+    "layers": 26,
+    "mount_z": 23,
+    "mount_pivot": [
+      24.0,
+      24.0
+    ],
+    "rotates_with": "aim direction (mouse / right stick)",
+    "contains": "torso/cockpit, pauldrons, head/visor, jetpack, both arm weapons"
+  },
+  "total_layers": 49,
+  "render": {
+    "layerStep_px": 1.0,
+    "layerStep_oblique_45": 1.0,
+    "ground_squash_oblique": 0.6,
+    "draw_order": "shadow -> lower layers 0..L-1 -> upper layers 0..U-1 (upper drawn at z = mount_z + i)",
+    "outline_color": "#3A1240",
+    "shadow": {
+      "color": "#000000",
+      "alpha": 0.42,
+      "radius_px": 19
+    }
+  },
+  "points": {
+    "muzzle_main": {
+      "part": "upper",
+      "x": 44,
+      "y": 37.5,
+      "z": 4.5,
+      "dir_deg": 0,
+      "note": "neon blaster (right arm)"
+    },
+    "muzzle_alt": {
+      "part": "upper",
+      "x": 47.5,
+      "y": 9.5,
+      "z": 4,
+      "dir_deg": 0,
+      "note": "light-blade tip, melee arc origin (left arm)"
+    },
+    "thrusters_upper": [
+      {
+        "x": 3.5,
+        "y": 23.5,
+        "z": 8.5,
+        "dir": "back"
+      }
+    ],
+    "thrusters_lower": [
+      {
+        "x": 9.5,
+        "y": 12,
+        "z": 13.0,
+        "dir": "back_down"
+      },
+      {
+        "x": 9.5,
+        "y": 35,
+        "z": 13.0,
+        "dir": "back_down"
+      }
+    ],
+    "eye": {
+      "part": "upper",
+      "x": 32.5,
+      "y": 23.5,
+      "z": 17
+    },
+    "cockpit": {
+      "part": "upper",
+      "x": 34.5,
+      "y": 23.5,
+      "z": 9
+    }
+  },
+  "points_note": "x,y = slice pixel coords (pivot = 24,24, +x forward); z = layer index inside that part. World: rotate (x-24, y-24) by the part heading, then height = part z_base + z.",
+  "gameplay_hint": {
+    "hp": "low",
+    "speed": "very high",
+    "jump": "fast blink-hop"
+  },
+  "jump": {
+    "suggested_lift_layers": 16,
+    "lean_per_layer": 0.12,
+    "flame_colors": [
+      "#F7DDFF",
+      "#C04BFF"
+    ]
+  },
+  "palette": {
+    "primary": {
+      "emissive": false,
+      "rim": "#676870",
+      "hi": "#3C3E48",
+      "base": "#24252B",
+      "shade": "#1A1923",
+      "dark": "#15141F"
+    },
+    "secondary": {
+      "emissive": false,
+      "rim": "#7C7F89",
+      "hi": "#575B68",
+      "base": "#3A3D47",
+      "shade": "#262632",
+      "dark": "#1C1C28"
+    },
+    "frame": {
+      "emissive": false,
+      "rim": "#535359",
+      "hi": "#22232A",
+      "base": "#0E0E12",
+      "shade": "#0E0D15",
+      "dark": "#0D0C16"
+    },
+    "accent": {
+      "emissive": false,
+      "rim": "#F1C975",
+      "hi": "#EDBA4E",
+      "base": "#C8922E",
+      "shade": "#725424",
+      "dark": "#4C3920"
+    },
+    "eye_glow": {
+      "emissive": true,
+      "rim": "#DDFFFF",
+      "hi": "#DDFFFF",
+      "base": "#2CF2FF",
+      "shade": "#2CF2FF",
+      "dark": "#21B6BF"
+    },
+    "thrust_glow": {
+      "emissive": true,
+      "rim": "#F7DDFF",
+      "hi": "#F7DDFF",
+      "base": "#C04BFF",
+      "shade": "#C04BFF",
+      "dark": "#9038BF"
+    },
+    "neon": {
+      "emissive": true,
+      "rim": "#FF8CEB",
+      "hi": "#FF8CEB",
+      "base": "#FF2BD6",
+      "shade": "#FF2BD6",
+      "dark": "#BF20A0"
+    }
+  },
+  "palette_used_count": 22
+}
