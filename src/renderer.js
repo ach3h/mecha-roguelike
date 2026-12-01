@@ -2,6 +2,7 @@
 // 地面烘焙成纹理按相机仿射变换绘制；所有切片沿屏幕竖轴（相机垂直轴）偏移堆叠；
 // 障碍物 / 机甲 / 子弹 / 粒子统一按相机空间深度排序，并用障碍物约束修正前后遮挡。
 import { assets, obstacleStack } from './assets.js';
+import { installV02 } from './render_v02.js';
 
 const TAU = Math.PI * 2;
 
@@ -177,7 +178,13 @@ export class Renderer {
       ctx.strokeStyle = `rgba(${p.col},${(1 - k) * 0.9})`; ctx.lineWidth = Math.max(1, (1 - k) * 6 * cam.base);
       ctx.beginPath(); ctx.ellipse(sx, sy, R * cam.zoom, R * cam.zoom * cam.squash, 0, 0, TAU); ctx.stroke();
     }
+    // v0.2 地面层：空投预警圈 / 宝箱驻留环 / 零件品质地环 / 弱点标记 / 扫描扇面
+    for (const c of game.chests) this.drawChestGround(c, game);
+    for (const l of game.loot) this.drawLootGround(l, game);
+    this.drawEnemyMarks(game);
+    for (const p of game.particles) if (p.type === 'scan') this.drawV02Particle(p);
     const ents = [game.player, ...game.enemies].filter((e) => e && !e.dead);
+    if (game.decoy) { const D = game.decoy; this.shadow(D.x, D.y, 0, D.z, 12); }
     for (const e of ents) {
       e._surf = this.world.surfaceAt(e.x, e.y, e.z + 0.5, e.r);
       if (e._surf < 1) { this.shadow(e.x, e.y, 0, e.z, e.r * 1.15); if (e.z < 2) this.groundRing(e); }
@@ -189,15 +196,25 @@ export class Renderer {
     for (const o of vis) list.push({ k: o._key, t: 0, o });
     for (const e of ents) list.push({ k: this.depthKey(e.x, e.y, e.z, e.r), t: 1, o: e });
     for (const b of game.bullets) list.push({ k: this.depthKey(b.x, b.y, b.z, 2), t: 2, o: b });
-    for (const p of game.particles) if (p.type !== 'ring' && p.type !== 'ringsprite') list.push({ k: this.depthKey(p.x, p.y, p.z, 1), t: 3, o: p });
+    for (const p of game.particles) if (p.type !== 'ring' && p.type !== 'ringsprite' && p.type !== 'scan') list.push({ k: this.depthKey(p.x, p.y, p.z, 1), t: 3, o: p });
+    for (const c of game.chests) list.push({ k: this.depthKey(c.x, c.y, c.z, c.r), t: 4, o: c });
+    for (const l of game.loot) list.push({ k: this.depthKey(l.x, l.y, l.z, 4), t: 5, o: l });
+    if (game.decoy) list.push({ k: this.depthKey(game.decoy.x, game.decoy.y, game.decoy.z, 11), t: 6, o: game.decoy });
+    if (game.player && !game.player.dead) for (const d of game.player.drones || []) list.push({ k: this.depthKey(d.x, d.y, d.z, 2), t: 7, o: d });
     list.sort((a, b) => a.k - b.k);
     for (const it of list) {
       if (it.t === 0) { const o = it.o; this.drawStack(obstacleStack(o.type, o.w, o.d, o.h), 0, o.cx, o.cy, 0, 0, false); }
       else if (it.t === 1) this.drawEntity(it.o, game);
       else if (it.t === 2) this.drawBullet(it.o);
-      else this.drawParticle(it.o);
+      else if (it.t === 3) this.drawParticle(it.o);
+      else if (it.t === 4) this.drawChest(it.o, game);
+      else if (it.t === 5) this.drawLoot(it.o, game);
+      else if (it.t === 6) { const D = it.o, fl = D.flash > 0; D.flash = Math.max(0, (D.flash || 0) - dt); this.drawMech({ ...D, vx: 0, vy: 0, grounded: true, walk: 0 }, fl, 0.45 + 0.2 * Math.sin(game.time * 20), game.player); }
+      else if (it.t === 7) this.drawDrone(it.o);
     }
+    this.drawBeams(game);
     this.drawOverlays(game);
+    this.drawEdgeArrows(game);
   }
 
   drawEntity(e, game) {
@@ -205,7 +222,12 @@ export class Renderer {
     if (e._surf >= 1) { this.shadow(e.x, e.y, e._surf, e.z, e.r * 1.15); if (e.z - e._surf < 2) this.groundRing(e); }
     // 受击：先纯白 ~33ms 再 1 帧 #FF3B3B；攻击前摇：12Hz 在普通 / telegraph 切片之间交替
     const flash = e.flash > 0.018 ? true : e.flash > 0 ? 'red' : (e.warn && Math.floor(performance.now() / (1000 / 24)) % 2 === 0 ? 'warn' : false);
-    if (e.kind === 'player' && e.jetVis) this.drawJet(e);
+    if (e.kind === 'player') {
+      if (e.jetVis) this.drawJet(e);
+      this.drawMech(e, flash, e.stealth > 0 ? 0.4 + 0.15 * Math.sin(performance.now() / 40) : 1);
+      this.drawPlayerFx(e);
+      return;
+    }
     const lower = e.assetLower ? A[e.assetLower] : null, upper = e.assetUpper ? A[e.assetUpper] : null;
     const moving = Math.hypot(e.vx, e.vy) > 12 && e.grounded;
     const frame = lower && lower.frames > 1 ? Math.floor(e.walk) % lower.frames : 0;
@@ -222,7 +244,7 @@ export class Renderer {
   /** 背包尾焰序列帧（vfx/jetpack_flame_strip.png，按机体 A/B/C 行），屏幕空间朝下 */
   drawJet(p) {
     const V = assets.vfx.jet, game = this.game; if (!V?.img) return;
-    const torso = assets.stacks[p.assetUpper], cam = this.cam, ctx = this.ctx;
+    const cam = this.cam, ctx = this.ctx, torso = { mountZ: 11 };
     const row = game.row, f = Math.floor(performance.now() / (1000 / (V.fps || 16))) % V.frames;
     const bx = p.x - Math.cos(p.aim) * 7, by = p.y - Math.sin(p.aim) * 7;
     const [sx, sy] = cam.project(bx, by, p.z + (torso?.mountZ ?? 9) + 4, this.ox, this.oy);
@@ -252,6 +274,7 @@ export class Renderer {
     ctx.globalCompositeOperation = 'source-over';
   }
   drawParticle(p) {
+    if (this.drawV02Particle(p)) return;
     const ctx = this.ctx, cam = this.cam, Z = cam.zoom;
     const [x, y] = cam.project(p.x, p.y, p.z, this.ox, this.oy);
     const k = p.t / p.life;
@@ -259,7 +282,7 @@ export class Renderer {
       case 'spark': {
         const [x1, y1] = cam.project(p.x - p.vx * 0.03, p.y - p.vy * 0.03, p.z - p.vz * 0.03, this.ox, this.oy);
         ctx.globalCompositeOperation = 'lighter';
-        ctx.strokeStyle = k < 0.4 ? 'rgba(255,250,210,1)' : `rgba(255,${(170 - k * 120) | 0},40,${1 - k})`; ctx.lineWidth = Math.max(1, cam.base * 0.8);
+        ctx.strokeStyle = p.col === 'emp' ? `rgba(150,210,255,${1 - k * 0.5})` : p.col === 'holo' ? `rgba(62,242,255,${1 - k})` : p.col === 'gold' ? `rgba(255,210,90,${1 - k})` : k < 0.4 ? 'rgba(255,250,210,1)' : `rgba(255,${(170 - k * 120) | 0},40,${1 - k})`; ctx.lineWidth = Math.max(1, cam.base * 0.8);
         ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x, y); ctx.stroke();
         ctx.globalCompositeOperation = 'source-over'; break;
       }
@@ -333,8 +356,7 @@ export class Renderer {
     const p = game.player;
     // 触屏瞄准：世界内激光瞄准线 + 准星，开火时闪烁
     if (game.input.touchMode && game.input.touch.aimOn && game.aimWorld && p && !p.dead) {
-      const torso = assets.stacks[p.assetUpper];
-      const [ax, ay] = cam.project(p.x, p.y, p.z + (torso?.mountZ ?? 9) + 3, this.ox, this.oy);
+      const [ax, ay] = cam.project(p.x, p.y, p.z + 16, this.ox, this.oy);
       const [bx, by] = cam.project(game.aimWorld[0], game.aimWorld[1], game.aimWorld[2], this.ox, this.oy);
       ctx.strokeStyle = 'rgba(255,110,110,0.45)'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
       ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); ctx.setLineDash([]);
@@ -354,3 +376,4 @@ export class Renderer {
   }
 }
 Renderer.prototype.setWorld = function (w) { this.world = w; this.buildGround(); };
+installV02(Renderer);

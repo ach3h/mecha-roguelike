@@ -1,0 +1,39 @@
+{
+ "id": "airdrop_crate",
+ "canvas": [
+  24,
+  24
+ ],
+ "pivot": [
+  12,
+  12
+ ],
+ "layers": 18,
+ "scale": 0.75,
+ "facingDeg": 0,
+ "states": {
+  "intact": "HP 100–67%",
+  "crack66": "HP 66–34%",
+  "crack33": "HP 33–1%",
+  "open": "开启后空壳（顶盖炸飞、前板倒地、信标熄灭）"
+ },
+ "colors": {
+  "hull": "#4A5260",
+  "stripes": "#E8ECF2",
+  "beacon": "#FFC24A",
+  "frame": "#1E2228"
+ },
+ "points": {
+  "beacon": [
+   12,
+   12,
+   17
+  ],
+  "statusLight": [
+   22.5,
+   11.5,
+   9
+  ]
+ },
+ "parachute": "未交付（可选项，见 ART_SPEC §10）"
+}

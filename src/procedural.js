@@ -1,7 +1,7 @@
 // 程序化像素风 Sprite-Stacking 切片生成器（美术 PNG 缺失时的高质量回退）
 // 所有模型朝向 +x（图像右侧 = 机头/炮口方向），切片中心为旋转枢轴，第 0 层 = 最底层。
-const hex = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
-const mul = (c, k) => [Math.min(255, c[0] * k) | 0, Math.min(255, c[1] * k) | 0, Math.min(255, c[2] * k) | 0];
+export const hex = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+export const mul = (c, k) => [Math.min(255, c[0] * k) | 0, Math.min(255, c[1] * k) | 0, Math.min(255, c[2] * k) | 0];
 
 function inPrim(p, x, y, z) {
   if (z < p.z0 || z >= p.z1) return false;
@@ -17,6 +17,14 @@ function inPrim(p, x, y, z) {
   }
   if (p.t === 'px') return z === p.z && x === p.x && y === p.y;
   return false;
+}
+
+function bbox(p, w, h) {
+  let x0, y0, x1, y1;
+  if (p.t === 'box') { x0 = p.x0; y0 = p.y0; x1 = p.x1; y1 = p.y1; }
+  else if (p.t === 'cyl') { const r = Math.max(p.r, p.r1 ?? p.r) + 1; x0 = p.cx - r; x1 = p.cx + r; y0 = p.cy - r; y1 = p.cy + r; }
+  else { x0 = x1 = p.x; y0 = y1 = p.y; }
+  return [Math.max(0, Math.floor(x0)), Math.max(0, Math.floor(y0)), Math.min(w - 1, Math.ceil(x1)), Math.min(h - 1, Math.ceil(y1))];
 }
 
 function shadePrim(p, x, y, z, N) {
@@ -48,13 +56,14 @@ export function buildStack({ w, h, layers, frames = 1, gen }) {
   cv.width = w * layers; cv.height = h * frames;
   const ctx = cv.getContext('2d');
   for (let f = 0; f < frames; f++) {
-    const prims = gen(f).map((p) => ({ ...p, _c: hex(p.c), _top: p.top ? hex(p.top) : mul(hex(p.c), 1.22) }));
+    const prims = gen(f).filter(Boolean).map((p) => ({ ...p, _c: hex(p.c), _top: p.top ? hex(p.top) : mul(hex(p.c), 1.22), _bb: bbox(p, w, h) }));
     for (let z = 0; z < layers; z++) {
       const img = ctx.createImageData(w, h);
       const d = img.data, filled = new Uint8Array(w * h);
       for (const p of prims) {
-        if (z < p.z0 || z >= p.z1) continue;
-        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        if (p.t === 'px' ? z !== p.z : (z < p.z0 || z >= p.z1)) continue;
+        const [bx0, by0, bx1, by1] = p._bb;   // 包围盒裁剪：只遍历图元覆盖的像素（6 部件程序化切片可在启动时批量生成）
+        for (let y = by0; y <= by1; y++) for (let x = bx0; x <= bx1; x++) {
           if (!inPrim(p, x, y, z)) continue;
           const c = shadePrim(p, x, y, z, layers);
           const i = (y * w + x) * 4;

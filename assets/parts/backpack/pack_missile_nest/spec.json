@@ -1,0 +1,107 @@
+{
+ "id": "pack_missile_nest",
+ "name": "肩载追踪导弹巢",
+ "slot": "backpack",
+ "archetype": "N",
+ "colors": {
+  "primary": "#4A5260",
+  "secondary": "#5F6B3A",
+  "accent": "#F6C431",
+  "fx": "#FFC14A"
+ },
+ "silhouette": "方盒背包 + 顶部 2×4 发射管阵列 + 两侧小推进口（通用军工灰，军绿副色需偏冷，避免与 Bastion 混淆）",
+ "canvas": [
+  24,
+  32
+ ],
+ "pivot": [
+  20,
+  16
+ ],
+ "layers": 16,
+ "frames": 2,
+ "strip": {
+  "file": "slices.png",
+  "layout": "horizontal, layer 0 leftmost; one row per frame",
+  "emissiveMask": "emissive_mask.png"
+ },
+ "catalog": {
+  "sliceLayers": 16,
+  "pivotLayer": 2,
+  "mountLayer": null
+ },
+ "points": {
+  "thrusters": [
+   [
+    8,
+    10,
+    3.5
+   ],
+   [
+    8,
+    21,
+    3.5
+   ]
+  ]
+ },
+ "pivotLayer": 2,
+ "frameNote": "frame 1 = top lid open",
+ "materials": {
+  "frame": {
+   "emissive": false,
+   "rim": "#767879",
+   "hi": "#505253",
+   "base": "#1E2228",
+   "shade": "#161821",
+   "dark": "#13131E"
+  },
+  "metal": {
+   "emissive": false,
+   "rim": "#AEB1B4",
+   "hi": "#979B9F",
+   "base": "#7A808A",
+   "shade": "#484B56",
+   "dark": "#32333F"
+  },
+  "glass": {
+   "emissive": false,
+   "rim": "#9BE1EA",
+   "hi": "#7FD9E4",
+   "base": "#2E5A66",
+   "shade": "#1F3643",
+   "dark": "#182632"
+  },
+  "primary": {
+   "emissive": false,
+   "rim": "#91959B",
+   "hi": "#72777F",
+   "base": "#4A5260",
+   "shade": "#2E323F",
+   "dark": "#212330"
+  },
+  "secondary": {
+   "emissive": false,
+   "rim": "#9EA484",
+   "hi": "#828A61",
+   "base": "#5F6B3A",
+   "shade": "#3A3F2B",
+   "dark": "#292C24"
+  },
+  "accent": {
+   "emissive": false,
+   "rim": "#FADA7E",
+   "hi": "#F8D05A",
+   "base": "#F6C431",
+   "shade": "#8B6F26",
+   "dark": "#5C4A21"
+  },
+  "eye_glow": {
+   "emissive": true,
+   "rim": "#FFE3AE",
+   "hi": "#FFE3AE",
+   "base": "#FFC14A",
+   "shade": "#FFC14A",
+   "dark": "#BF9138"
+  }
+ }
+}

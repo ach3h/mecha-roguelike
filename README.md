@@ -1,4 +1,4 @@
-# MECHA ROGUE · HTML5 Canvas Sprite-Stacking 机甲肉鸽 MVP
+# MECHA ROGUE v0.2 · HTML5 Canvas Sprite-Stacking 6 部件模块化机甲肉鸽
 
 零构建依赖（原生 HTML5 + ES Modules + CSS）。任何静态 HTTP 服务器或 GitHub Pages 都能直接跑，桌面和手机浏览器都支持。
 
@@ -10,48 +10,82 @@ python3 -m http.server 8000      # 或 npx serve .
 # 浏览器打开 http://localhost:8000/
 ```
 
-> ES Modules 和 `fetch(manifest.json)` 不能用 `file://` 打开，请用 HTTP 服务。
+> ES Modules 和 `fetch(manifest.json / parts_catalog.json)` 不能用 `file://` 打开，请用 HTTP 服务。
 
-URL 参数（调试用）：`?skin=vanguard_b|industrial_a|cyber_c|procedural` 机体皮肤 · `?view=1|2|3` 初始视角 · `?touch=1|0` 强制显示或隐藏触屏控件 · `?procedural=1` 忽略 PNG，强制用程序化切片 · `?manifest=assets/xxx.json` 换一份资产清单 · `?seed=7` 场地种子 · `?res=340` 内部分辨率（短边像素数）。
+URL 参数（调试用）：
+- `?loadout=A|B|C` 初始整套（默认 B，记忆在 localStorage `mecha.loadout`）
+- `?crateFirst=5` 首个空投提前到 5 秒（默认按 catalog 为 25 秒）
+- `?debug=1` 开放 N 键换皮肤
+- `?catalog=docs/xxx.json` 换一份零件表
+- `?manifest=assets/xxx.json` 换一份资产清单
+- `?procedural=1` 忽略 PNG
+- `?view=1|2|3` 初始视角
+- `?touch=1|0` 强制显示或隐藏触屏控件
+- `?seed=7` 场地种子
 
-## 操作
+## 操作（HUD 上显示实际键位）
 
 | 桌面 | 手机 |
 |---|---|
-| `WASD` / 方向键：按镜头方向移动 | 左摇杆：移动 |
-| 鼠标：瞄准（上半身独立转向） | 右摇杆：瞄准，推出即自动连射（带 25° 辅助瞄准） |
-| 左键：机炮连射 | — |
-| `Space`：喷射起跳；空中按住 = 持续推力（耗 JET） | `JUMP` 按钮（按住 = 推力） |
-| `V` 循环视角，`1/2/3` 直接切换，右上角有按钮 | 🎥 按钮 |
-| `Q/E` 旋转镜头（跟拍视角下按住可连续旋转） | ⟲ ⟳ 按钮 |
-| `M` 静音 · `R` 重开 | 右上角 🔊 / 阵亡面板的重开按钮 |
-| 右上角 `🤖 机体`：循环切换玩家机体皮肤（重载页面） | 同左 |
+| `WASD` 按镜头方向移动 · 鼠标瞄准 | 左摇杆移动 · 右摇杆瞄准（推过半自动开火 / 锁定 / 近身自动挥刀） |
+| **LMB = 左手 · RMB = 右手**；`L` 切换联动（LMB 同时开两手远程） | `L` / `R` 手臂按钮（按住 = 持续 / 举盾） |
+| `Space` 腿部跳跃（顶点 A 41.8 / B 48 / C 56）；喷射背包空中按住 = 推力（顶点 ≤ 72） | `JUMP` |
+| `Shift` 背包技能：喷射 JET / 冲刺 DASH / 导弹巢 POD / 无人机集火 DRONE | `PACK` 按钮（外圈 = 能量，内扇区 = 冷却，颜色随背包） |
+| `E`（或 `Q`）头部技能：扫描 / EMP / 诱饵 / 导弹齐射（按住锁定、松开发射）/ 时缓 | `SKILL` 按钮 |
+| `C` 空中俯冲重击 | `SLAM` |
+| `F` 拾取 / 换装（武器 → 右手）· `G` 武器 → 左手 · 滚轮切换拾取目标 | 对比卡下方：武器显示「装左手 / 装右手」，其他部件显示「换装」 |
+| `Z/X` 旋转镜头 · `V` / `1–3` 视角 · `M` 静音 · `P` 暂停 · 长按 `R` 1 秒重开 | 右上角按钮 |
 
-检测到触屏时自动显示触屏控件，右上角 `🎮 触屏` 可手动开关。
+## v0.2 功能
 
-## 目录结构
+- **6 部件模块化机甲**：腿 / 躯干 / 头 / 左手 / 右手 / 背包。
+  - 腿随移动方向转，上身 5 件随瞄准转。左右手各自有后坐、枪口闪光、热量 / 冷却。
+  - 24 个零件、4 档品质、词条、A/B/C 预设全部来自 `docs/parts_catalog.json`；加载失败时使用内置的 `src/catalog_fallback.js`。
+  - 7 种开火模式：连射、霰弹、光束、转管、锁定导弹、光刃三段连击（含格挡反击 / 空中下劈）、举盾 / 盾击。
+  - 5 个头部技能，4 种背包（喷射 / 冲刺 / 导弹巢 / 激光无人机）。
+  - 被动：熔炉过载、红线、锚定、护盾爆发、反冲板等。
+- **真实美术拼装**（ART_SPEC §9）：`manifest.parts[catalogId]` 的切片按 `parts_standard.json` 的 compose 挂点实时拼装。
+  - 拼装顺序：背包 → 躯干 → 左手 → 右手 → 头。左手由右手切片 y→23−y 镜像得到。上身 mountZ 取 legs.mountLayer × 0.5。
+  - 每个零件按 bake 顺序和绝对层高逐层交错绘制，左右手按镜头远近排序；手臂绕肩关节摆动（刀光 / 举盾）。
+  - 第 2 帧（举盾、转管、无人机离舱、齐射、过载）随状态切换。
+  - 精良及以上品质用 `emissive_mask` 把发光材质染成品质色。
+  - 枪口和推进口位置由同一套挂点公式算出，与 manifest 的 `attach + muzzle / nozzles` 一致。
+- **空投补给舱**：首投 25 秒，之后每 35–45 秒一次，清波保底。
+  - 落点有警示圈，舱体从 z320 落下，落地有冲击和脉冲环。屏幕外有箭头指示（HUD 图标 `edge_arrow_18`）。
+  - 舱体按 HP 显示 intact / crack66 / crack33，开启后留下 open 空壳 6 秒。射击打爆，或靠近停留 0.8 秒即可开启。
+  - 掉落模块 `drop_<品质>` 弹跳落地，带品质光柱、地面光圈、悬浮光环（`vfx/rarity/*_strip.png`）和名称 · 品质标签。
+  - 对比卡用绿色 ↑ / 红色 ↓ 标出属性升降，武器同时对比左右手。一键换装后外观、特效、音效立即更新，换下的部件留在地上（标记“已拆下”，60 秒）。
+- **半透明分段 HUD**：玻璃面板 rgba(10,14,22,.42) + blur 6。
+  - 护盾 / HP / 能量三条分段条：每 5 格一条粗线，白色残影 0.18 秒后追上，低血量时以 2 Hz 红色脉冲。
+  - 6 槽位使用真实 HUD 图标：部位 `slot_*` 和武器 `weapon_*` 两套白色剪影，按品质着色。槽位带 2px 品质边框、键位角标图片（`key_LMB/RMB/E/SHIFT`）、冷却扇区、3px 热量条和过热图标，悬停显示属性浮窗。
+  - 桌面 / 390×844 / 844×390 三种尺寸下，按钮、对比卡、换装按钮都不重叠（由 `tools/verify.py` 校验）。
+
+## 文件接入现状
+
+| 来源 | 文件 | 接入方式 |
+|---|---|---|
+| 策划 | `docs/parts_catalog.json` v0.2.0 | 直接 fetch，失败时用 `src/catalog_fallback.js`（`node tools/build_catalog_fallback.mjs` 重新生成） |
+| 策划 | `docs/v02_parts_loot_spec.md` | HUD 配色 / 分段、键位、空投节奏、掉落规则、验收数值，全部按此实现 |
+| 美术 | `assets/manifest.json` v2 → `parts`（24 个零件 + emissive + 无人机 `drone_slices.png`） | PNG 直接加载，并按 `_standard.compose` 拼装 |
+| 美术 | `loot.chest / chest_crack66 / chest_crack33 / chest_open / drop_*` | PNG（24×24×18，scale 0.75；16×16×12） |
+| 美术 | `vfx.rarityBeam / groundRing / hoverHalo` + `rarity_fx.json` | 按帧动画播放，每行对应一种品质 |
+| 美术 | `hud.icons`（22 个）+ `cdSweep` | 槽位、武器图标、键位角标、过热、拆下、换装、屏幕边缘箭头 |
+| 美术 | v0.1 敌机 / 障碍物 / 特效 | 保持 v0.1 的 PNG 接入 |
+| 回退 | `stacks.player_* / heavy_*` | 美术未提供 src，沿用程序化切片（重甲精英敌机 + v0.1 旧皮肤兜底）；部件 PNG 缺失时用 `src/partmodels.js` 的程序化部件放进标准画布 |
+
+## 目录结构（v0.2 新增 / 重写）
 
 ```
-index.html            页面与 HUD/触屏 DOM
-css/style.css         HUD、触屏摇杆、移动端适配（safe-area、禁双击缩放/长按菜单）
-src/main.js           入口：加载资产 → 自适应低分辨率画布 → 主循环；暴露 window.MECHA 调试接口
-src/config.js         ★ 策划可调参数：玩家/敌人/障碍物高度/视角预设/打击感时长
-src/assets.js         ★ 数据驱动资产加载器：manifest → PNG 切片条规范化 → 失败回退程序化；受击闪白切片缓存
-src/procedural.js     程序化像素风切片生成器（体素图元 → 逐层光栅化 + 侧面渐暗 + 内描边）
-src/camera.js         相机：yaw / squash / spacing / zoom 三视角平滑插值、方向性弹簧震屏、投影/反投影
-src/renderer.js       渲染：地面烘焙纹理仿射绘制、切片堆叠、深度排序 + 障碍物遮挡约束、阴影、粒子
-src/world.js          场地生成、障碍物（带高度 h）、空间网格、圆-矩形滑行碰撞、表面高度查询
-src/game.js           战斗循环：玩家、喷射跳跃、子弹 z 高度、3 种敌人 AI、波次、连击、顿帧/击退/震屏
-src/input.js          键鼠 + 触屏双摇杆（屏幕空间方向，由相机换算到世界）
-src/audio.js          纯 Web Audio 程序化音效
-src/hud.js            DOM HUD（只在数值变化时写 DOM）
-assets/manifest.json  ★ 资产清单（美术替换入口）
-assets/art/           ★ 美术 PNG 放这里
-assets/reference/     程序化切片导出的 PNG 参考模板（尺寸/朝向/层序示例）
-assets/manifest.pngtest.json  用 reference/ 里的 PNG 测试 PNG 加载链路
-tools/verify.py       无头浏览器验证（Playwright + 系统 Chrome），生成 previews/01–06
-tools/export_reference.py  重新导出 assets/reference/*.png
-previews/             截图 01-combat-iso … 06-mobile-landscape
+src/parts.js          catalog 加载、品质缩放（mul/soft/div）、词条、掉落权重、对比
+src/loadout.js        6 部件 → 机体数值；外观拼装；头部技能；背包；防御 / 被动
+src/weapons.js        7 种开火模式、左右手独立热量 / 冷却、导弹 / 光束 / 刀 / 盾
+src/loot.js           空投节奏、开箱、掉落、拾取、换装
+src/render_v02.js     6 部件逐层交错绘制、补给舱 4 态、品质光柱 / 地环 / 光环、边缘箭头
+src/assets.js         manifest v2 加载：parts / emissive 着色 / 挂点 compose / 枪口公式 / HUD 图标 / rarity vfx
+src/hud.js            分段条 canvas、6 槽位、对比卡、触屏按钮布局（JS 计算）
+tools/verify.py       v0.2 无头验收（下文）
+tools/compose_check.js  运行时拼装 vs 美术参考条逐像素比对
+previews/             v02-01 … v02-06；v0.1 截图移至 previews/v01/
 ```
 
 ## 渲染架构（参考 sprite-stack-car / racing-demo）
@@ -64,70 +98,34 @@ previews/             截图 01-combat-iso … 06-mobile-landscape
 - **双层机甲**：下半身按移动方向旋转，带 4 帧迈步和上下起伏；上半身按瞄准方向独立旋转，装在 `mountZ` 高度，开火时沿炮管反方向后坐，枪口有火光。
 - **阴影**：投到脚下最高的可站立表面上（地面或障碍物顶部），随高度缩小、变淡。
 
-## 已实现玩法
-
-- 喷射跳跃：真实 `z / vz / gravity`；起跳时有冲击环和烟尘；空中按住 Space 持续推力（消耗 JET，落地回复），背部推进器向下喷尾焰。
-- 越障：`z ≥ h` 后可以越过障碍物，也能落在沙袋、箱子、集装箱顶上。落下速度超过 `slamMinVz` 触发**落地重击**：环形震荡波造成伤害和击退，小型敌人会被掀起，同时有烟尘、碎屑、焦痕、震屏和顿帧。
-- 子弹 z 高度：子弹带 `vz`，从枪口高度飞向瞄准点的胸口高度。`z < h` 时被障碍物拦截并炸出金属火花。站在地面打不穿沙袋（h = 16，枪口 z ≈ 12），跳高后向下射击可以越过矮掩体。
-- 打击感：顿帧（击杀 45ms / 重装击杀 65ms / 暴击 30ms / 落地 55ms / 受击 40ms）；方向性弹簧震屏（开火反方向、受击方向）+ 创伤随机震动；击退（按质量换算）；受击闪白（纯白切片叠层）；旋转黄铜弹壳（Z 抛物线 + 落地弹跳和叮当声）；枪口火花、命中火星、爆炸火球、烟雾、碎块、地面焦痕；`CRIT` 和 `N COMBO` 飘字。
-- 敌人：**突击侦察机**（快速、走之字逼近、撞击）；**狙击炮台机**（保持 210–330 距离，红色激光预警约 1.15 秒后发射高速弹）；**重装压制机甲**（24 HP、质量 3.2、三连发散射、近身踩踏震荡）。敌人从空中空投落地，落点有红圈预警。
-- 波次递增，波间回血 15、补满 JET；HUD 显示 HP、JET、ALT 高度、波次、击杀、得分、连击；阵亡后按 R 或按钮一键重开（换新场地）。
-- 音效：机炮、喷射、持续推力、落地重击、命中金属脆响、弹壳叮当、敌人开火/蓄力、爆炸、玩家受击、波次提示，全部由 Web Audio 合成，带静音开关（会记住设置）。
-
-## 协作者资产接入现状（v0.1 全美术版，2026-12-01）
-
-| 资源 | 状态 | 文件 |
-|---|---|---|
-| 主角 A / B / C（上下半身独立旋转，B 默认，+X 朝向） | ✅ PNG | `assets/mecha/concept_{a_industrial,b_vanguard,c_cyber}/{lower,upper}_slices.png` |
-| ripper（近战扑击） | ✅ PNG + telegraph | `assets/enemies/ripper/slices.png` / `slices_telegraph.png`，muzzles `[[9,0,3.75]]` |
-| bastion（远程三连发） | ✅ PNG + telegraph | `assets/enemies/bastion/base_slices.png`、`turret_slices.png` / `turret_slices_telegraph.png`，mountZ 7.5，双炮口 |
-| cover_low（矮掩体/墙） | ✅ PNG | 东西向 `slices.png`；d > w 自动用 `slices_v.png`；短沙袋用 `module_32_slices.png` |
-| pillar_tall（64×64×128） | ✅ PNG | `assets/obstacles/pillar_tall/slices.png`，layerHeight 0.5 → 128 层 |
-| VFX：尾焰 / 落地环 / 枪口火光 + 配色 | ✅ PNG + JSON | `assets/vfx/*_strip.png`、`vfx_palette.json`（按 skins.*.vfxRow 取 A/B/C 行，敌方枪口第 4 行） |
-| heavy 精英、crate、container、procedural 皮肤 | ⚙️ 程序化 | `src/procedural.js`（美术到位后在 manifest 填 src 即可） |
-
-- 攻击前摇：ripper 0.25s / bastion 0.5s，12Hz 在普通切片与 telegraph 切片间交替；受击：纯白 ~33ms → 1 帧 `#FF3B3B`。
-- 玩家子弹 / 尾焰粒子 / 落地环颜色取 `vfx_palette.player.<A|B|C>`；敌弹 `#FF3B7A`、heavy `#FF7A28`；残骸色取 `explosion.debris_*`。
-- 世界尺度约为 mvp_spec 的一半：主角 scale 0.5、敌人 0.75；沙袋 h16（美术建议 12，保留 16 以维持“z12 子弹被挡 / z30 越过”的掩体判定）。
-
-## v0.1 新增
-- **SLAM 空中俯冲**（C / 触屏 SLAM）：z ≥ 14 且 JET ≥ 15 才触发，空中控制 0.5；落地 118 半径冲击波 + 击飞 + hitstop + 焦痕裂纹 + 专属音效；地面按下只提示“先起跳再 SLAM”。
-- **默认斜 45° Isometric**；V/1/2/3 切视角，Q/E 旋转，N / 🤖 MECH 切机体（存 localStorage，可 `?skin=cyber_c`）。
-- **移动端**：100dvh + viewport-fit=cover，全面禁止缩放/滚动/长按；自动识别触屏（`?touch=1/0` 或“触屏”按钮强制）；左摇杆移动、右摇杆瞄准自动开火、JUMP（按住悬停）/ SLAM（空中可用时高亮）/ VIEW / MECH；按 pointerId 多点触控。
-- 截图：`previews/01-combat-iso.png` … `06-mobile-landscape.png`（`tools/verify.py` 自动生成）。
-
-## 给 机甲-美术：Sprite-Stacking 切片替换规范
-
-1. **坐标与朝向**：每层是一张**俯视**切片。默认机头/炮口朝**右（+x）**。如果你画的是朝上，在 manifest 里设 `"facingDeg": -90`。旋转枢轴默认取切片中心，可用 `"pivot": [x, y]` 覆盖。
-2. **层序**：第 0 层是**最底层**（贴地）。`"order": "bottom-up"`（默认）或 `"top-down"`。
-3. **排列**：`"layout": "horizontal"` 表示各层从左到右排成一行；`"vertical"` 表示从上到下排成一列。有多帧时（如腿部 4 帧迈步），帧沿另一个方向排列：横向布局时每帧占一行，纵向布局时每帧占一列。
-4. **必填字段**：`sliceWidth`、`sliceHeight`（单层像素尺寸）、`sliceCount`（层数）、`frames`（默认 1）。
-5. **尺度**：默认 1 切片像素 = 1 世界单位，每层厚 1 单位。如果用高分辨率作画（比如 2 倍），设 `"scale": 0.5`。层厚不同时设 `"layerHeight"`。玩家机甲参考尺寸：腿 28×28×11 层，躯干 34×34×13 层，总高约 22 单位。
-6. **挂点**：上半身的 `mountZ`（装在下半身上方的高度）和 `muzzles: [[前, 侧, 高], ...]`（相对枢轴的炮口位置，单位为世界单位，侧向 +y 为右侧）决定炮口火光、子弹起点和抛壳位置。
-7. **替换方法**：玩家机体最简单的办法是在 `skins` 里新增一套（参考 `vanguard_b`），用 `?skin=<id>` 预览。其他资产：把 PNG 放到 `assets/art/`，把 manifest 里对应条目的 `"src": null` 改成 `"src": "art/xxx.png"`。加载失败时会自动回退程序化切片，控制台会给出警告，游戏照常运行。受击闪白层自动生成，不用另画。
-8. **障碍物**：`manifest.obstacles.<type>` 同样可以填 `src`。切片会被拉伸到障碍物实际的 w×d，层数按比例映射到高度 h。高度 h 由策划在 `config.js` 的 `OBSTACLES` 里定（目前沙袋 16、掩体箱 22、集装箱 34、掩体墙 52、高柱 64）。
-9. **模板**：`assets/reference/*.png` 是当前程序化切片导出的横向条，可直接当尺寸、朝向和层序模板。
-10. **自检**：改完运行 `/workspace/pwvenv/bin/python tools/verify.py`，结果里的 `assets` 应显示 `xxx: PNG art/xxx.png`。
-
-## 给 机甲-策划：数据接口
-
-- `src/config.js`：`PLAYER`（移速、跳跃、推力、能量、射速、弹速、重击阈值）、`ENEMIES`（HP、速度、质量、射程、蓄力、伤害、对应资产名）、`OBSTACLES`（高度 h）、`VIEWS`（三视角参数）、`FEEL`（顿帧时长、暴击率）。
-- 波次公式在 `game.js → startWave(n)`：侦察机 `2+n`，狙击机 `1+⌊(n-1)/2⌋`，重装机 `⌊(n+1)/3⌋`（第 1 波额外 1 台）。
-- 新增敌人：在 `ENEMIES` 加一条，在 manifest 加对应 stack，在 `updateEnemy` 加一个行为分支。
-- 后续计划在 `config.js` 旁增加 `data/*.json`（升级/掉落/肉鸽遗物），由策划维护。
-
 ## 验证
 
 ```bash
-/workspace/pwvenv/bin/python tools/verify.py   # 启动临时 HTTP 服务 → 无头 Chrome → 检查 console/pageerror → 截图 → 关闭服务
+/workspace/pwvenv/bin/python tools/verify.py    # 在 127.0.0.1:8777 起临时服务，结束后自动关闭
 ```
 
-脚本使用系统里的 `/usr/bin/google-chrome`（可用环境变量 `CHROME=` 覆盖），不需要 `playwright install`。
+脚本校验以下 14 项，全部通过时退出码为 0：
 
-## 待对齐（开发 ↔ 策划 / 美术）
+- 0 console error / warning / pageerror，0 失败请求；
+- v0.2 PNG 全部真实加载；
+- A/B/C 运行时拼装与美术参考条逐像素一致；
+- 跨风格挂点全部有面接触（0 悬空）；
+- A/B/C 的 HP / 速度；
+- 跳跃顶点；
+- 喷射上限 72；
+- 7 种开火模式；
+- LMB / RMB 分手和联动；
+- 5 个头部技能；
+- 3 种以上背包模式；
+- 空投 → 裂纹 → 开箱 → 对比 → G / F 换装；
+- 手机竖屏和横屏无重叠；
+- 多点触控：双摇杆 + 第三指 JUMP / PACK / SKILL / ARM，以及装左手 / 换装按钮。
 
-1. 世界尺度：采用策划的 48 u 机甲基线，还是保留本 MVP 的半尺度（见上文）。
-2. 切片朝向：策划 spec §1.3 写的是 −Y，美术和引擎都按 +x 做。建议定为 +x（`facingDeg` 可兼容其他朝向）。
-3. 敌人阵容：策划 v0.1 是追击型 + 射击型 + 静态靶，本 MVP 是侦察机 + 狙击炮台 + 重装机。参数名映射：`chaser↔scout`、`shooter↔sniper`。
-4. 腿部迈步帧：美术切片目前是 1 帧（引擎用上下起伏代替）。引擎已支持 `frames: N`，每帧占一行。
-5. 敌人 / 障碍物正式美术：同样填 manifest 的 `stacks.<name>.src` / `obstacles.<type>.src`。
+结束后输出截图：
+
+- `v02-01-hud-combat`：混搭机甲 + 真实图标 HUD；
+- `v02-02-chest-loot-compare`：补给舱各状态 + 品质光柱 + 对比卡；
+- `v02-03-weapons-skills`：光束 + 导弹 + EMP + 导弹巢；
+- `v02-04-mobile-portrait`；
+- `v02-05-mobile-landscape`；
+- `v02-06-mech-mix-closeup`：A/B/C + 3 套跨风格混搭，按品质着色。

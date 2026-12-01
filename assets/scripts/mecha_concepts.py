@@ -40,7 +40,9 @@ def hazard(v, x0, x1, y0, y1, z0, z1, ca, cb, mirror=False, period=2):
 
 
 # =====================================================================  A
-def concept_a():
+def concept_a(v02=False, f=0):
+    """v02=True: v0.2 variant (gatling right arm with spin phase f, riot shield pushed forward when f=1,
+    1-layer neck collar). v02=False reproduces the v0.1 concept bit-for-bit."""
     L, U = 16, 22
     lo, up = Vol(W, H, L, zw=[1, 1, 1, 1, 1, 2, 1, 2, 1, 2, 1, 2, 1, 1, 1, 1]), Vol(W, H, U)
     # --- lower: wide stance, heavy boots, shin thrusters
@@ -62,6 +64,7 @@ def concept_a():
     lo.box(30, 33, 19, 28, 10, 14, P)                    # codpiece
     lo.cyl(24, 24, 6, 15, 15, F); lo.cyl(24, 24, 3, 15, 15, M)   # waist turntable
     # --- upper: blocky torso, big pauldrons, cannon + riot shield
+    up.tag = 1   # v0.2 split: 1 torso / 2 head / 3 backpack / 4 left arm / 5 right arm
     up.cyl(24, 24, 5, 0, 1, F)
     up.box(19, 30, 17, 30, 1, 4, F)                      # abdomen
     up.box(15, 32, 14, 33, 4, 12, S)                     # torso core
@@ -71,12 +74,14 @@ def concept_a():
     up.box(35, 35, 21, 26, 8, 8, E)                      # cockpit status strip
     hazard(up, 31, 33, 15, 32, 12, 12, A2, P)            # chest stripes
     up.box(26, 29, 18, 29, 12, 12, S); up.box(27, 28, 19, 28, 12, 12, F)   # chest vent
+    up.tag = 3
     up.box(7, 15, 15, 32, 4, 15, S)                      # backpack
     up.box(8, 14, 16, 31, 16, 16, F)
     up.box(4, 7, 16, 21, 3, 8, F, mirror=True)           # twin big nozzles
     up.box(4, 4, 17, 20, 4, 7, T, mirror=True)
     up.box(9, 11, 17, 19, 17, 20, M, mirror=True)        # exhaust stacks
     up.box(10, 10, 18, 18, 20, 20, F, mirror=True)
+    up.tag = 1
     up.box(20, 28, 12, 15, 9, 13, F, mirror=True)        # shoulder joints
     up.box(14, 34, 3, 13, 11, 16, P, mirror=True)        # pauldrons
     up.box(14, 34, 2, 2, 9, 14, P, mirror=True)
@@ -85,21 +90,44 @@ def concept_a():
     up.box(17, 31, 7, 7, 16, 16, S, mirror=True)               # panel seam
     up.box(22, 26, 5, 11, 17, 17, F, mirror=True)        # pauldron lamp housing
     up.box(23, 25, 7, 9, 17, 17, E, mirror=True)
+    up.tag = 4
     # left arm: riot shield (y small = mech's left)
     up.box(20, 28, 5, 11, 4, 10, F)
     up.box(20, 32, 4, 12, 2, 7, S)
-    up.box(32, 35, 1, 15, 0, 12, P)
-    hazard(up, 34, 35, 1, 15, 0, 12, A2, P)                    # stripes on shield face only
-    up.box(32, 33, 1, 15, 12, 12, S)
-    up.box(35, 35, 6, 9, 8, 9, G)
+    if v02 and f == 1:                                         # v0.2 guard pose: shield pushed to the front
+        up.box(33, 36, 5, 9, 3, 6, S)
+        up.box(37, 40, 4, 20, 0, 12, P)
+        hazard(up, 39, 40, 4, 20, 0, 12, A2, P)
+        up.box(37, 38, 4, 20, 12, 12, S)
+        up.box(40, 40, 10, 13, 8, 9, G)
+    else:
+        up.box(32, 35, 1, 15, 0, 12, P)
+        hazard(up, 34, 35, 1, 15, 0, 12, A2, P)                    # stripes on shield face only
+        up.box(32, 33, 1, 15, 12, 12, S)
+        up.box(35, 35, 6, 9, 8, 9, G)
+    up.tag = 5
     # right arm: heavy cannon
     up.box(20, 28, 36, 42, 4, 10, F)
     up.box(17, 33, 34, 44, 2, 9, S)
     up.box(25, 31, 35, 43, 9, 10, P)
     up.cyl(21, 39, 3, 10, 11, M)                         # ammo drum
-    up.box(33, 43, 37, 41, 4, 7, M)
-    up.box(43, 46, 36, 42, 3, 8, F)
-    up.box(46, 46, 38, 40, 5, 6, T)                      # muzzle glow
+    if v02:                                              # v0.2: six-barrel rotary (keeps the ammo drum)
+        up.box(33, 34, 36, 42, 3, 8, F)                  # bearing collar
+        up.box(35, 42, 39, 39, 5, 6, F)                  # axle (hollow centre at the muzzle end)
+        up.box(43, 44, 36, 42, 2, 9, A2)                 # black end hoop
+        up.box(43, 44, 37, 41, 3, 8, 0)
+        for k in range(6):
+            th = math.radians(60 * k + 30 * f)
+            by, bz = int(round(39 + 2.2 * math.cos(th))), int(round(5.5 + 2.1 * math.sin(th)))
+            up.box(35, 46, by, by, bz, bz, M)
+    else:
+        up.box(33, 43, 37, 41, 4, 7, M)
+        up.box(43, 46, 36, 42, 3, 8, F)
+        up.box(46, 46, 38, 40, 5, 6, T)                      # muzzle glow
+    if v02:
+        up.tag = 1
+        up.box(22, 25, 20, 27, 13, 13, F)                # v0.2 neck collar (standard head seat, z13)
+    up.tag = 2
     # head
     up.box(22, 25, 20, 27, 14, 18, F)                    # neck
     up.box(24, 32, 19, 28, 16, 20, S)                    # helmet (iron)
@@ -129,7 +157,9 @@ def concept_a():
 
 
 # =====================================================================  B
-def concept_b():
+def concept_b(v02=False, f=0):
+    """v02=True: left shield -> 2x2 micro-missile pod, V-wings 4px narrower (fit 24x32 pack canvas),
+    V-fin tips trimmed 1px (fit 16x16 head canvas)."""
     L, U = 18, 26
     lo, up = Vol(W, H, L, zw=[1, 1, 1, 1, 2, 1, 2, 1, 2, 1, 1, 2, 1, 2, 1, 1, 1, 1]), Vol(W, H, U)
     lo.box(15, 34, 10, 16, 0, 0, F, mirror=True)
@@ -153,6 +183,7 @@ def concept_b():
     lo.box(14, 18, 16, 22, 13, 16, P, mirror=True)       # rear skirts
     lo.cyl(24, 24, 5, 17, 17, F); lo.cyl(24, 24, 2, 17, 17, M)
     # upper
+    up.tag = 1
     up.cyl(24, 24, 4, 0, 1, F)
     up.box(20, 29, 18, 29, 1, 4, F)
     up.box(17, 30, 16, 31, 4, 11, P)                     # torso white
@@ -160,15 +191,19 @@ def concept_b():
     up.box(32, 33, 17, 21, 8, 10, A2, mirror=True)       # yellow vents
     up.box(32, 33, 22, 25, 6, 8, A)                      # red hatch
     up.box(22, 30, 18, 29, 12, 13, P)                    # collar
+    up.tag = 3
     up.box(10, 17, 18, 29, 4, 15, P)                     # backpack
     up.box(10, 13, 19, 28, 13, 15, S)
     up.box(7, 9, 18, 22, 4, 8, F, mirror=True)
     up.box(7, 7, 19, 21, 5, 7, T, mirror=True)
     for dz in range(3):                                  # V thruster wings
-        up.line((14, 19, 12 + dz), (4, 4, 15 + dz), S if dz < 2 else P, thick=0, mirror=True)
-        up.line((13, 19, 12 + dz), (3, 5, 15 + dz), S if dz < 2 else P, thick=0, mirror=True)
-    up.box(2, 3, 4, 5, 13, 15, F, mirror=True)
-    up.box(2, 2, 4, 5, 13, 14, T, mirror=True)           # wing-tip nozzles
+        wy = 4 * v02                                     # v0.2: tips 4px inward (pack canvas 24x32)
+        up.line((14, 19, 12 + dz), (4, 4 + wy, 15 + dz), S if dz < 2 else P, thick=0, mirror=True)
+        up.line((13, 19, 12 + dz), (3, 5 + wy, 15 + dz), S if dz < 2 else P, thick=0, mirror=True)
+    wy = 4 * v02
+    up.box(2, 3, 4 + wy, 5 + wy, 13, 15, F, mirror=True)
+    up.box(2, 2, 4 + wy, 5 + wy, 13, 14, T, mirror=True)           # wing-tip nozzles
+    up.tag = 1
     up.box(20, 27, 13, 15, 8, 11, F, mirror=True)        # shoulder joint
     up.box(16, 30, 6, 14, 10, 13, P, mirror=True)        # shoulder
     up.box(18, 29, 7, 13, 14, 14, S, mirror=True)
@@ -176,12 +211,25 @@ def concept_b():
     up.box(34, 34, 9, 11, 12, 12, S, mirror=True)
     up.box(19, 28, 9, 10, 15, 15, A, mirror=True)        # red stripe
     up.box(14, 16, 8, 12, 10, 12, S, mirror=True)        # rear flare
+    up.tag = 4
     # left arm + shield
     up.box(21, 26, 7, 12, 4, 9, F)
     up.box(20, 30, 7, 12, 2, 6, P)
-    up.box(22, 33, 3, 6, 0, 8, S)
-    up.box(33, 35, 4, 5, 1, 6, S)
-    up.box(26, 30, 3, 3, 3, 5, A2)
+    if v02:                                              # v0.2: shield-shaped 2x2 micro-missile pod
+        up.box(24, 33, 1, 8, 3, 10, S)                   # blue shell rim
+        up.box(24, 33, 2, 7, 2, 2, S)                    # tapered keel
+        up.box(25, 33, 2, 7, 4, 10, P)                   # white shell
+        up.box(25, 32, 1, 1, 6, 6, A2)                   # yellow stripe
+        up.box(34, 34, 1, 8, 3, 10, F)                   # launcher face
+        for yy in (2, 6):
+            for zz in (4, 8):
+                up.box(34, 34, yy, yy + 1, zz, zz + 1, A)  # red warheads (front)
+            up.box(34, 35, yy, yy + 1, 9, 9, A)           # warhead noses readable top-down
+    else:
+        up.box(22, 33, 3, 6, 0, 8, S)
+        up.box(33, 35, 4, 5, 1, 6, S)
+        up.box(26, 30, 3, 3, 3, 5, A2)
+    up.tag = 5
     # right arm + pulse rifle
     up.box(21, 26, 35, 40, 4, 9, F)
     up.box(20, 30, 35, 40, 2, 6, P)
@@ -191,6 +239,7 @@ def concept_b():
     up.box(27, 27, 38, 39, 8, 8, E)
     up.box(26, 28, 38, 39, 0, 2, F)
     up.box(46, 46, 38, 39, 5, 6, E)
+    up.tag = 2
     # head
     up.box(23, 30, 20, 27, 14, 19, P)
     up.box(30, 31, 21, 26, 15, 17, F)
@@ -199,8 +248,8 @@ def concept_b():
     up.box(30, 31, 23, 24, 14, 14, A)
     up.box(23, 28, 23, 24, 20, 20, S)
     up.box(30, 30, 23, 24, 19, 20, A)
-    up.line((30, 23, 20), (26, 15, 23), A2, mirror=True)  # V-fin
-    up.line((30, 23, 21), (27, 16, 24), A2, mirror=True)
+    up.line((30, 23, 20), (26, 15 + v02, 23), A2, mirror=True)  # V-fin (v0.2: tip 1px in, 16x16 head canvas)
+    up.line((30, 23, 21), (27, 16 + v02, 24), A2, mirror=True)
     pal = {P: ('#E8ECF2', '#FFFFFF'), S: ('#2A5BD0', '#5C8CF5'), F: ('#2A2F3C', None), A: ('#E0353C', None),
            A2: ('#F6C431', None), M: ('#3B4250', None), E: ('#3EF2FF', '#D8FFFF'),
            T: ('#5FD4FF', '#EAFBFF'), G: ('#25507A', None), N: ('#3EF2FF', None)}
@@ -222,7 +271,8 @@ def concept_b():
 
 
 # =====================================================================  C
-def concept_c():
+def concept_c(v02=False, f=0):
+    """v02=True: dorsal fins -> two docked drones (f=0 docked, f=1 launched); light blade sheathed when f=0."""
     L, U = 18, 26
     lo, up = Vol(W, H, L, zw=[1, 1, 1, 1, 2, 1, 2, 1, 2, 1, 1, 1, 2, 1, 2, 1, 1, 1]), Vol(W, H, U)
     lo.box(20, 28, 9, 15, 0, 1, P, mirror=True)          # foot pad
@@ -250,6 +300,7 @@ def concept_c():
     lo.box(30, 33, 21, 26, 13, 17, P); lo.box(33, 33, 22, 25, 14, 16, A)
     lo.cyl(24, 24, 4, 17, 17, F); lo.cyl(24, 24, 2, 17, 17, N)
     # upper
+    up.tag = 1
     up.cyl(24, 24, 4, 0, 1, F)
     up.box(20, 28, 19, 28, 1, 4, F)
     up.ellip(23, 23.5, 8, 9.5, 8.5, 6.2, P)              # tapered torso
@@ -258,14 +309,24 @@ def concept_c():
     up.box(33, 34, 22, 25, 8, 10, N)                     # reactor core
     up.box(34, 34, 23, 24, 9, 9, E)
     up.paint(16, 31, 23, 24, 12, 14, N)                  # neon spine
+    up.tag = 3
     up.box(8, 18, 19, 28, 5, 13, S)                      # streamlined pack
     up.box(5, 8, 20, 27, 6, 11, S)
     up.box(4, 5, 22, 25, 7, 10, T)                       # single big nozzle
     up.paint(8, 18, 19, 19, 5, 13, A, mirror=True)
-    for z in range(13, 21):                              # swept dorsal fins (solid plates)
-        k = z - 13
-        up.box(15 - k, 18 - k // 2, 20 - k // 3, 20 - k // 3, z, z, P, mirror=True)
-        up.box(15 - k, 15 - k, 20 - k // 3, 20 - k // 3, z, z, A, mirror=True)
+    if v02:                                              # v0.2: fins -> two detachable drones in a recessed dock
+        up.box(9, 16, 19, 28, 11, 13, 0)
+        up.box(12, 13, 20, 20, 10, 10, N); up.box(12, 13, 27, 27, 10, 10, N)   # docking lights
+        if f == 0:
+            for oy in (13, 21):
+                for (x, y, z, mm) in drone_cells():
+                    up.box(x + 6, x + 6, y + oy, y + oy, z + 11, z + 11, mm)
+    else:
+        for z in range(13, 21):                              # swept dorsal fins (solid plates)
+            k = z - 13
+            up.box(15 - k, 18 - k // 2, 20 - k // 3, 20 - k // 3, z, z, P, mirror=True)
+            up.box(15 - k, 15 - k, 20 - k // 3, 20 - k // 3, z, z, A, mirror=True)
+    up.tag = 1
     up.box(20, 27, 13, 16, 8, 11, F, mirror=True)        # shoulder joints
     up.box(17, 29, 7, 14, 11, 14, P, mirror=True)        # shoulder blades
     for i, z in enumerate(range(13, 17)):                # swept shoulder blade, stepped
@@ -273,13 +334,16 @@ def concept_c():
         up.box(16 - 2 * i, 27 - 2 * i, 5 - i // 2, 5 - i // 2, z, z, A, mirror=True)
     up.box(19, 27, 10, 10, 14, 14, N, mirror=True)
     up.paint(29, 29, 7, 14, 11, 14, A, mirror=True)
+    up.tag = 4
     # left arm: light blade
     up.box(21, 26, 8, 12, 4, 9, F)
     up.box(20, 30, 7, 12, 2, 6, P)
     up.paint(30, 30, 7, 12, 2, 6, A)
     up.box(30, 32, 8, 11, 3, 5, S)
-    up.box(33, 46, 9, 10, 3, 5, E)                       # cyan blade
-    up.box(46, 47, 9, 10, 4, 4, E)
+    if not (v02 and f == 0):                             # v0.2 frame 0 = blade sheathed
+        up.box(33, 46, 9, 10, 3, 5, E)                       # cyan blade
+        up.box(46, 47, 9, 10, 4, 4, E)
+    up.tag = 5
     # right arm: neon blaster
     up.box(21, 26, 35, 39, 4, 9, F)
     up.box(20, 34, 34, 41, 2, 7, P)
@@ -289,6 +353,7 @@ def concept_c():
     up.box(34, 42, 36, 39, 3, 6, S)
     up.paint(42, 42, 36, 39, 3, 6, A)
     up.box(43, 43, 37, 38, 4, 5, N)
+    up.tag = 2
     # head
     up.box(24, 31, 21, 26, 14, 18, P)
     up.box(31, 33, 22, 25, 14, 16, P)
@@ -313,6 +378,26 @@ def concept_c():
                 tagline_zh='哑光黑 + 鎏金描边 + 品红/青霓虹纹路，反关节猎手腿，左光刃 + 右霓虹炮，流线单喷口 + 背鳍',
                 stats=dict(hp='low', speed='very high', jump='fast blink-hop'))
     return lo, up, pal, pts, meta
+
+
+def drone_cells():
+    """WRAITH drone, 12x12x5 canvas, pivot (6,6), nose +X. Returns [(x, y, z, mat)]."""
+    out = []
+    for x in range(4, 8):
+        for y in range(4, 8):
+            out.append((x, y, 0, F))
+    for x in range(2, 10):
+        hw = int(round((9 - x) * 3 / 7))
+        for y in range(5 - hw, 7 + hw):
+            out.append((x, y, 1, A if (x <= 3 and y in (5 - hw, 6 + hw)) else P))
+    for x in range(3, 10):
+        for y in ((4, 5, 6, 7) if x <= 6 else (5, 6)):
+            out.append((x, y, 2, P))
+    out += [(10, 5, 2, N), (10, 6, 2, N), (2, 5, 2, N), (2, 6, 2, N)]
+    for x in range(3, 9):
+        out += [(x, 5, 3, S), (x, 6, 3, S)]
+    out += [(6, 5, 3, N), (6, 6, 3, N), (3, 5, 4, S), (3, 6, 4, S), (4, 5, 4, S), (4, 6, 4, S)]
+    return out
 
 
 # ===================================================================== build

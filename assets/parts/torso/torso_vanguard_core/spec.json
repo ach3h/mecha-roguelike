@@ -1,0 +1,128 @@
+{
+ "id": "torso_vanguard_core",
+ "name": "先锋平衡躯干",
+ "slot": "torso",
+ "archetype": "B",
+ "colors": {
+  "primary": "#E8ECF2",
+  "secondary": "#2A5BD0",
+  "accent": "#E0353C",
+  "fx": "#3EF2FF"
+ },
+ "silhouette": "白色胸甲 + 尖肩甲红条 + 胸口青色核心灯（沿用 B 上身躯干部分）",
+ "canvas": [
+  48,
+  48
+ ],
+ "pivot": [
+  24,
+  24
+ ],
+ "layers": 16,
+ "frames": 1,
+ "strip": {
+  "file": "slices.png",
+  "layout": "horizontal, layer 0 leftmost; one row per frame",
+  "emissiveMask": "emissive_mask.png"
+ },
+ "catalog": {
+  "sliceLayers": 16,
+  "pivotLayer": null,
+  "mountLayer": null
+ },
+ "points": {
+  "sockets": {
+   "shoulderR": [
+    26,
+    35,
+    8
+   ],
+   "shoulderL": [
+    26,
+    13,
+    8
+   ],
+   "head": [
+    27,
+    24,
+    14
+   ],
+   "back": [
+    13,
+    24,
+    5
+   ]
+  },
+  "cockpit": [
+   33.5,
+   23.5,
+   7
+  ]
+ },
+ "materials": {
+  "primary": {
+   "emissive": false,
+   "rim": "#FFFFFF",
+   "hi": "#FFFFFF",
+   "base": "#E8ECF2",
+   "shade": "#84858E",
+   "dark": "#575762"
+  },
+  "secondary": {
+   "emissive": false,
+   "rim": "#80A5F7",
+   "hi": "#5C8CF5",
+   "base": "#2A5BD0",
+   "shade": "#1D377C",
+   "dark": "#172656"
+  },
+  "frame": {
+   "emissive": false,
+   "rim": "#7E8085",
+   "hi": "#595C62",
+   "base": "#2A2F3C",
+   "shade": "#1D1F2C",
+   "dark": "#171724"
+  },
+  "accent": {
+   "emissive": false,
+   "rim": "#EC8385",
+   "hi": "#E76062",
+   "base": "#E0353C",
+   "shade": "#7F222C",
+   "dark": "#541924"
+  },
+  "accent2": {
+   "emissive": false,
+   "rim": "#FADA7E",
+   "hi": "#F8D05A",
+   "base": "#F6C431",
+   "shade": "#8B6F26",
+   "dark": "#5C4A21"
+  },
+  "metal": {
+   "emissive": false,
+   "rim": "#888B91",
+   "hi": "#666A72",
+   "base": "#3B4250",
+   "shade": "#262937",
+   "dark": "#1C1E2B"
+  },
+  "eye_glow": {
+   "emissive": true,
+   "rim": "#D8FFFF",
+   "hi": "#D8FFFF",
+   "base": "#3EF2FF",
+   "shade": "#3EF2FF",
+   "dark": "#2EB6BF"
+  },
+  "thrust_glow": {
+   "emissive": true,
+   "rim": "#EAFBFF",
+   "hi": "#EAFBFF",
+   "base": "#5FD4FF",
+   "shade": "#5FD4FF",
+   "dark": "#479FBF"
+  }
+ }
+}

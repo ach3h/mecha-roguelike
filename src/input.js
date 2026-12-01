@@ -1,30 +1,39 @@
 // 键鼠 + 触屏双摇杆输入。所有方向都在屏幕空间，由相机换算到世界。
+// v0.2：LMB = 左手 / RMB = 右手（联动模式 LMB 双手远程）· Space 跳 · Shift 背包 · E 头部技能（按住/松开）· F/G 换装 · Z/X 旋转 · 滚轮切换拾取目标
 export class Input {
   constructor(canvas) {
     this.canvas = canvas;
-    this.keys = new Set(); this.pressed = new Set();
-    this.mouse = { x: 0, y: 0, down: false, seen: false };
-    this.touch = { move: [0, 0], aim: [0, 0], aimOn: false, jump: false };
+    this.keys = new Set(); this.pressed = new Set(); this.released = new Set();
+    this.mouse = { x: 0, y: 0, down: false, l: false, r: false, lp: false, rp: false, seen: false };
+    this.touch = { move: [0, 0], aim: [0, 0], aimOn: false, aimMag: 0, jump: false, larm: false, rarm: false, skill: false };
+    this.wheel = 0;
     this.touchMode = false;
     this.onAnyInput = null;
     addEventListener('keydown', (e) => {
       if (e.target && e.target.tagName === 'INPUT') return;
       const k = e.key.toLowerCase();
-      if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) e.preventDefault();
+      if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'tab'].includes(k)) e.preventDefault();
       if (!this.keys.has(k)) this.pressed.add(k);
       this.keys.add(k); this.onAnyInput?.();
     });
-    addEventListener('keyup', (e) => this.keys.delete(e.key.toLowerCase()));
-    addEventListener('blur', () => { this.keys.clear(); this.mouse.down = false; });
+    addEventListener('keyup', (e) => { const k = e.key.toLowerCase(); this.keys.delete(k); this.released.add(k); if (k === 'shift') this.keys.delete('shift'); });
+    addEventListener('blur', () => { for (const k of this.keys) this.released.add(k); this.keys.clear(); this.mouse.down = this.mouse.l = this.mouse.r = false; });
     canvas.addEventListener('mousemove', (e) => this.setMouse(e));
-    canvas.addEventListener('mousedown', (e) => { if (e.button === 0) { this.mouse.down = true; this.setMouse(e); this.onAnyInput?.(); } });
-    addEventListener('mouseup', (e) => { if (e.button === 0) this.mouse.down = false; });
+    canvas.addEventListener('mousedown', (e) => {
+      this.setMouse(e); this.onAnyInput?.();
+      if (e.button === 0) { this.mouse.l = this.mouse.down = true; this.mouse.lp = true; }
+      if (e.button === 2) { this.mouse.r = true; this.mouse.rp = true; }
+    });
+    addEventListener('mouseup', (e) => { if (e.button === 0) this.mouse.l = this.mouse.down = false; if (e.button === 2) this.mouse.r = false; });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+    canvas.addEventListener('wheel', (e) => { this.wheel += Math.sign(e.deltaY); e.preventDefault(); }, { passive: false });
     this.bindTouch();
   }
   setMouse(e) { const r = this.canvas.getBoundingClientRect(); this.mouse.x = ((e.clientX - r.left) / r.width) * this.canvas.width; this.mouse.y = ((e.clientY - r.top) / r.height) * this.canvas.height; this.mouse.seen = true; }
   take(k) { if (this.pressed.has(k)) { this.pressed.delete(k); return true; } return false; }
-  endFrame() { this.pressed.clear(); }
+  takeUp(k) { if (this.released.has(k)) { this.released.delete(k); return true; } return false; }
+  takeWheel() { const w = this.wheel; this.wheel = 0; return w; }
+  endFrame() { this.pressed.clear(); this.released.clear(); this.mouse.lp = this.mouse.rp = false; }
   moveVec() {
     let x = 0, y = 0;
     if (this.keys.has('a') || this.keys.has('arrowleft')) x -= 1;
@@ -67,8 +76,9 @@ export class Input {
     };
     stick(document.getElementById('stickL'), (x, y) => { this.touch.move = [x, y]; });
     stick(document.getElementById('stickR'), (x, y, on) => {
-      this.touch.aim = [x, y]; this.touch.aimOn = on && Math.hypot(x, y) > 0.22;
-      document.getElementById('stickR')?.classList.toggle('firing', this.touch.aimOn);
+      const m = Math.hypot(x, y);
+      this.touch.aim = [x, y]; this.touch.aimMag = on ? m : 0; this.touch.aimOn = on && m > 0.22;
+      document.getElementById('stickR')?.classList.toggle('firing', on && m > 0.5);
     });
     // 按钮：同样按 pointerId 追踪，按住期间手指滑出按钮也不会误松开
     const btn = (id, down, up) => {
@@ -79,12 +89,21 @@ export class Input {
       el.addEventListener('pointerup', u); el.addEventListener('pointercancel', u); el.addEventListener('lostpointercapture', u);
       el.addEventListener('click', (e) => e.preventDefault());
     };
-    btn('btnJump', () => { this.touch.jump = true; this.pressed.add(' '); }, () => { this.touch.jump = false; });
+    btn('btnJump', () => { this.touch.jump = true; this.pressed.add(' '); }, () => { this.touch.jump = false; this.released.add(' '); });
     btn('btnSlam', () => this.pressed.add('c'));
+    btn('btnPack', () => this.pressed.add('shift'));
+    btn('btnSkill', () => { this.touch.skill = true; this.pressed.add('e'); }, () => { this.touch.skill = false; this.released.add('e'); });
+    btn('btnLArm', () => { this.touch.larm = true; }, () => { this.touch.larm = false; });
+    btn('btnRArm', () => { this.touch.rarm = true; }, () => { this.touch.rarm = false; });
+    btn('btnSwapL', () => this.pressed.add('g'));
+    btn('btnSwapR', () => this.pressed.add('f'));
+    btn('btnSwap', () => this.pressed.add('f'));
     btn('btnView', () => this.pressed.add('v'));
     btn('btnMech', () => this.pressed.add('n'));
-    btn('btnRotL', () => this.pressed.add('q'));
-    btn('btnRotR', () => this.pressed.add('e'));
+    btn('btnRotL', () => this.pressed.add('z'));
+    btn('btnRotR', () => this.pressed.add('x'));
+    btn('btnLink', () => this.pressed.add('l'));
   }
   jumpHeld() { return this.keys.has(' ') || this.touch.jump; }
+  skillHeld() { return this.keys.has('e') || this.keys.has('q') || this.touch.skill; }
 }

@@ -1,0 +1,98 @@
+{
+ "id": "head_chrono_core",
+ "name": "时滞战术头",
+ "slot": "head",
+ "archetype": "N",
+ "colors": {
+  "primary": "#C9CED6",
+  "secondary": "#2A2D33",
+  "accent": "#7AF5FF",
+  "fx": "#7AF5FF"
+ },
+ "silhouette": "圆形透明座舱罩 + 环绕头部的金属环（俯视为 O 形），环上 4 个青色刻度灯",
+ "canvas": [
+  16,
+  16
+ ],
+ "pivot": [
+  8,
+  8
+ ],
+ "layers": 10,
+ "frames": 1,
+ "strip": {
+  "file": "slices.png",
+  "layout": "horizontal, layer 0 leftmost; one row per frame",
+  "emissiveMask": "emissive_mask.png"
+ },
+ "catalog": {
+  "sliceLayers": 10,
+  "pivotLayer": null,
+  "mountLayer": null
+ },
+ "points": {
+  "eye": [
+   11.5,
+   8,
+   4.5
+  ]
+ },
+ "materials": {
+  "frame": {
+   "emissive": false,
+   "rim": "#767879",
+   "hi": "#505253",
+   "base": "#1E2228",
+   "shade": "#161821",
+   "dark": "#13131E"
+  },
+  "metal": {
+   "emissive": false,
+   "rim": "#AEB1B4",
+   "hi": "#979B9F",
+   "base": "#7A808A",
+   "shade": "#484B56",
+   "dark": "#32333F"
+  },
+  "glass": {
+   "emissive": false,
+   "rim": "#9BE1EA",
+   "hi": "#7FD9E4",
+   "base": "#2E5A66",
+   "shade": "#1F3643",
+   "dark": "#182632"
+  },
+  "primary": {
+   "emissive": false,
+   "rim": "#DEE1E3",
+   "hi": "#D5D8DB",
+   "base": "#C9CED6",
+   "shade": "#73757F",
+   "dark": "#4C4D58"
+  },
+  "secondary": {
+   "emissive": false,
+   "rim": "#7E7E7F",
+   "hi": "#595A5B",
+   "base": "#2A2D33",
+   "shade": "#1D1E27",
+   "dark": "#171721"
+  },
+  "accent": {
+   "emissive": false,
+   "rim": "#AEF8FC",
+   "hi": "#97F6FB",
+   "base": "#7AF5FF",
+   "shade": "#488A96",
+   "dark": "#325A66"
+  },
+  "eye_glow": {
+   "emissive": true,
+   "rim": "#C3FAFF",
+   "hi": "#C3FAFF",
+   "base": "#7AF5FF",
+   "shade": "#7AF5FF",
+   "dark": "#5CB8BF"
+  }
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "id": "head_vanguard_scanner",
+ "name": "先锋弱点扫描头",
+ "slot": "head",
+ "archetype": "B",
+ "colors": {
+  "primary": "#E8ECF2",
+  "secondary": "#2A5BD0",
+  "accent": "#F6C431",
+  "fx": "#3EF2FF"
+ },
+ "silhouette": "V 字黄色天线 + 横条青色目镜（沿用 B 头部）",
+ "canvas": [
+  16,
+  16
+ ],
+ "pivot": [
+  8,
+  8
+ ],
+ "layers": 11,
+ "frames": 1,
+ "strip": {
+  "file": "slices.png",
+  "layout": "horizontal, layer 0 leftmost; one row per frame",
+  "emissiveMask": "emissive_mask.png"
+ },
+ "catalog": {
+  "sliceLayers": 9,
+  "pivotLayer": null,
+  "mountLayer": null
+ },
+ "points": {
+  "eye": [
+   12.5,
+   7.5,
+   2.5
+  ]
+ },
+ "materials": {
+  "primary": {
+   "emissive": false,
+   "rim": "#FFFFFF",
+   "hi": "#FFFFFF",
+   "base": "#E8ECF2",
+   "shade": "#84858E",
+   "dark": "#575762"
+  },
+  "secondary": {
+   "emissive": false,
+   "rim": "#80A5F7",
+   "hi": "#5C8CF5",
+   "base": "#2A5BD0",
+   "shade": "#1D377C",
+   "dark": "#172656"
+  },
+  "frame": {
+   "emissive": false,
+   "rim": "#7E8085",
+   "hi": "#595C62",
+   "base": "#2A2F3C",
+   "shade": "#1D1F2C",
+   "dark": "#171724"
+  },
+  "accent": {
+   "emissive": false,
+   "rim": "#EC8385",
+   "hi": "#E76062",
+   "base": "#E0353C",
+   "shade": "#7F222C",
+   "dark": "#541924"
+  },
+  "accent2": {
+   "emissive": false,
+   "rim": "#FADA7E",
+   "hi": "#F8D05A",
+   "base": "#F6C431",
+   "shade": "#8B6F26",
+   "dark": "#5C4A21"
+  },
+  "metal": {
+   "emissive": false,
+   "rim": "#888B91",
+   "hi": "#666A72",
+   "base": "#3B4250",
+   "shade": "#262937",
+   "dark": "#1C1E2B"
+  },
+  "eye_glow": {
+   "emissive": true,
+   "rim": "#D8FFFF",
+   "hi": "#D8FFFF",
+   "base": "#3EF2FF",
+   "shade": "#3EF2FF",
+   "dark": "#2EB6BF"
+  },
+  "thrust_glow": {
+   "emissive": true,
+   "rim": "#EAFBFF",
+   "hi": "#EAFBFF",
+   "base": "#5FD4FF",
+   "shade": "#5FD4FF",
+   "dark": "#479FBF"
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "_doc": "单色白剪影 + 1px 深色描边，运行时 tint；品质描边 2px 由 HUD 代码画。key_* = 键位角标；cd_sweep_36 = 12 帧顺时针 CD 扇形遮罩（白 = 剩余，运行时用暗色 + alpha 绘制）",
+ "icons": {
+  "slot_legs": "hud/icons/slot_legs.png",
+  "slot_torso": "hud/icons/slot_torso.png",
+  "slot_head": "hud/icons/slot_head.png",
+  "slot_backpack": "hud/icons/slot_backpack.png",
+  "slot_rightArm": "hud/icons/slot_rightArm.png",
+  "slot_leftArm": "hud/icons/slot_leftArm.png",
+  "weapon_riot_shield": "hud/icons/weapon_riot_shield.png",
+  "weapon_gatling": "hud/icons/weapon_gatling.png",
+  "weapon_micro_missile": "hud/icons/weapon_micro_missile.png",
+  "weapon_pulse_rifle": "hud/icons/weapon_pulse_rifle.png",
+  "weapon_hf_blade": "hud/icons/weapon_hf_blade.png",
+  "weapon_lance_beam": "hud/icons/weapon_lance_beam.png",
+  "weapon_scatter_cannon": "hud/icons/weapon_scatter_cannon.png",
+  "edge_arrow_18": "hud/icons/edge_arrow_18.png",
+  "overheat_16": "hud/icons/overheat_16.png",
+  "lock_16": "hud/icons/lock_16.png",
+  "swap_24": "hud/icons/swap_24.png",
+  "detached_12": "hud/icons/detached_12.png",
+  "key_LMB": "hud/icons/key_LMB.png",
+  "key_RMB": "hud/icons/key_RMB.png",
+  "key_E": "hud/icons/key_E.png",
+  "key_SHIFT": "hud/icons/key_SHIFT.png"
+ },
+ "cdSweep": {
+  "src": "hud/cd_sweep_36.png",
+  "frameW": 36,
+  "frameH": 36,
+  "frames": 12
+ }
+}

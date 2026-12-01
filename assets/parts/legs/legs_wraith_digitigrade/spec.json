@@ -1,0 +1,107 @@
+{
+ "id": "legs_wraith_digitigrade",
+ "name": "猎影反关节腿",
+ "slot": "legs",
+ "archetype": "C",
+ "colors": {
+  "primary": "#24252B",
+  "secondary": "#3A3D47",
+  "accent": "#C8922E",
+  "fx": "#C04BFF"
+ },
+ "silhouette": "反关节鸟足 + 爪趾 + 膝后双喷口（沿用 C 下盘）",
+ "canvas": [
+  48,
+  48
+ ],
+ "pivot": [
+  24,
+  24
+ ],
+ "layers": 23,
+ "frames": 1,
+ "strip": {
+  "file": "slices.png",
+  "layout": "horizontal, layer 0 leftmost; one row per frame",
+  "emissiveMask": "emissive_mask.png"
+ },
+ "catalog": {
+  "sliceLayers": 23,
+  "pivotLayer": null,
+  "mountLayer": 23
+ },
+ "points": {
+  "thrusters": [
+   [
+    9.5,
+    12,
+    13.0
+   ],
+   [
+    9.5,
+    35,
+    13.0
+   ]
+  ]
+ },
+ "mountLayer": 23,
+ "hoverZ": 0,
+ "materials": {
+  "primary": {
+   "emissive": false,
+   "rim": "#676870",
+   "hi": "#3C3E48",
+   "base": "#24252B",
+   "shade": "#1A1923",
+   "dark": "#15141F"
+  },
+  "secondary": {
+   "emissive": false,
+   "rim": "#7C7F89",
+   "hi": "#575B68",
+   "base": "#3A3D47",
+   "shade": "#262632",
+   "dark": "#1C1C28"
+  },
+  "frame": {
+   "emissive": false,
+   "rim": "#535359",
+   "hi": "#22232A",
+   "base": "#0E0E12",
+   "shade": "#0E0D15",
+   "dark": "#0D0C16"
+  },
+  "accent": {
+   "emissive": false,
+   "rim": "#F1C975",
+   "hi": "#EDBA4E",
+   "base": "#C8922E",
+   "shade": "#725424",
+   "dark": "#4C3920"
+  },
+  "eye_glow": {
+   "emissive": true,
+   "rim": "#DDFFFF",
+   "hi": "#DDFFFF",
+   "base": "#2CF2FF",
+   "shade": "#2CF2FF",
+   "dark": "#21B6BF"
+  },
+  "thrust_glow": {
+   "emissive": true,
+   "rim": "#F7DDFF",
+   "hi": "#F7DDFF",
+   "base": "#C04BFF",
+   "shade": "#C04BFF",
+   "dark": "#9038BF"
+  },
+  "neon": {
+   "emissive": true,
+   "rim": "#FF8CEB",
+   "hi": "#FF8CEB",
+   "base": "#FF2BD6",
+   "shade": "#FF2BD6",
+   "dark": "#BF20A0"
+  }
+ }
+}

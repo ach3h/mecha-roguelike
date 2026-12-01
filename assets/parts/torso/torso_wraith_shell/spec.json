@@ -1,0 +1,120 @@
+{
+ "id": "torso_wraith_shell",
+ "name": "幽灵轻量躯干",
+ "slot": "torso",
+ "archetype": "C",
+ "colors": {
+  "primary": "#24252B",
+  "secondary": "#3A3D47",
+  "accent": "#C8922E",
+  "fx": "#FF2BD6"
+ },
+ "silhouette": "窄腰哑光黑胸甲 + 后掠刃状肩甲 + 背鳍根部（沿用 C 上身躯干部分）",
+ "canvas": [
+  48,
+  48
+ ],
+ "pivot": [
+  24,
+  24
+ ],
+ "layers": 17,
+ "frames": 1,
+ "strip": {
+  "file": "slices.png",
+  "layout": "horizontal, layer 0 leftmost; one row per frame",
+  "emissiveMask": "emissive_mask.png"
+ },
+ "catalog": {
+  "sliceLayers": 14,
+  "pivotLayer": null,
+  "mountLayer": null
+ },
+ "points": {
+  "sockets": {
+   "shoulderR": [
+    26,
+    35,
+    8
+   ],
+   "shoulderL": [
+    26,
+    13,
+    8
+   ],
+   "head": [
+    27,
+    24,
+    14
+   ],
+   "back": [
+    13,
+    24,
+    5
+   ]
+  },
+  "cockpit": [
+   34.5,
+   23.5,
+   9
+  ]
+ },
+ "materials": {
+  "primary": {
+   "emissive": false,
+   "rim": "#676870",
+   "hi": "#3C3E48",
+   "base": "#24252B",
+   "shade": "#1A1923",
+   "dark": "#15141F"
+  },
+  "secondary": {
+   "emissive": false,
+   "rim": "#7C7F89",
+   "hi": "#575B68",
+   "base": "#3A3D47",
+   "shade": "#262632",
+   "dark": "#1C1C28"
+  },
+  "frame": {
+   "emissive": false,
+   "rim": "#535359",
+   "hi": "#22232A",
+   "base": "#0E0E12",
+   "shade": "#0E0D15",
+   "dark": "#0D0C16"
+  },
+  "accent": {
+   "emissive": false,
+   "rim": "#F1C975",
+   "hi": "#EDBA4E",
+   "base": "#C8922E",
+   "shade": "#725424",
+   "dark": "#4C3920"
+  },
+  "eye_glow": {
+   "emissive": true,
+   "rim": "#DDFFFF",
+   "hi": "#DDFFFF",
+   "base": "#2CF2FF",
+   "shade": "#2CF2FF",
+   "dark": "#21B6BF"
+  },
+  "thrust_glow": {
+   "emissive": true,
+   "rim": "#F7DDFF",
+   "hi": "#F7DDFF",
+   "base": "#C04BFF",
+   "shade": "#C04BFF",
+   "dark": "#9038BF"
+  },
+  "neon": {
+   "emissive": true,
+   "rim": "#FF8CEB",
+   "hi": "#FF8CEB",
+   "base": "#FF2BD6",
+   "shade": "#FF2BD6",
+   "dark": "#BF20A0"
+  }
+ }
+}

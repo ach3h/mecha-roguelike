@@ -1,0 +1,99 @@
+{
+ "id": "head_tactical_salvo",
+ "name": "战术齐射锁定头",
+ "slot": "head",
+ "archetype": "N",
+ "colors": {
+  "primary": "#4A5260",
+  "secondary": "#C9CED6",
+  "accent": "#F6C431",
+  "fx": "#F6C431"
+ },
+ "silhouette": "宽面罩 + 两侧 2×3 迷你发射舱 + 中央圆形黄色传感器",
+ "canvas": [
+  16,
+  16
+ ],
+ "pivot": [
+  8,
+  8
+ ],
+ "layers": 8,
+ "frames": 2,
+ "strip": {
+  "file": "slices.png",
+  "layout": "horizontal, layer 0 leftmost; one row per frame",
+  "emissiveMask": "emissive_mask.png"
+ },
+ "catalog": {
+  "sliceLayers": 8,
+  "pivotLayer": null,
+  "mountLayer": null
+ },
+ "points": {
+  "eye": [
+   13.5,
+   8,
+   2.5
+  ]
+ },
+ "frameNote": "frame 1 = pod lids open",
+ "materials": {
+  "frame": {
+   "emissive": false,
+   "rim": "#767879",
+   "hi": "#505253",
+   "base": "#1E2228",
+   "shade": "#161821",
+   "dark": "#13131E"
+  },
+  "metal": {
+   "emissive": false,
+   "rim": "#AEB1B4",
+   "hi": "#979B9F",
+   "base": "#7A808A",
+   "shade": "#484B56",
+   "dark": "#32333F"
+  },
+  "glass": {
+   "emissive": false,
+   "rim": "#9BE1EA",
+   "hi": "#7FD9E4",
+   "base": "#2E5A66",
+   "shade": "#1F3643",
+   "dark": "#182632"
+  },
+  "primary": {
+   "emissive": false,
+   "rim": "#91959B",
+   "hi": "#72777F",
+   "base": "#4A5260",
+   "shade": "#2E323F",
+   "dark": "#212330"
+  },
+  "secondary": {
+   "emissive": false,
+   "rim": "#DEE1E3",
+   "hi": "#D5D8DB",
+   "base": "#C9CED6",
+   "shade": "#73757F",
+   "dark": "#4C4D58"
+  },
+  "accent": {
+   "emissive": false,
+   "rim": "#FADA7E",
+   "hi": "#F8D05A",
+   "base": "#F6C431",
+   "shade": "#8B6F26",
+   "dark": "#5C4A21"
+  },
+  "eye_glow": {
+   "emissive": true,
+   "rim": "#FBE4A2",
+   "hi": "#FBE4A2",
+   "base": "#F6C431",
+   "shade": "#F6C431",
+   "dark": "#B89325"
+  }
+ }
+}

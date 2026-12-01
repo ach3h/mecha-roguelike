@@ -1,0 +1,121 @@
+{
+ "id": "torso_reactor_core",
+ "name": "熔炉过载躯干",
+ "slot": "torso",
+ "archetype": "N",
+ "colors": {
+  "primary": "#4A5260",
+  "secondary": "#2A2D33",
+  "accent": "#FF7A28",
+  "fx": "#FFC14A"
+ },
+ "silhouette": "圆柱形炉心外露于胸口 + 两侧格栅散热口，通用军工灰",
+ "canvas": [
+  48,
+  48
+ ],
+ "pivot": [
+  24,
+  24
+ ],
+ "layers": 15,
+ "frames": 2,
+ "strip": {
+  "file": "slices.png",
+  "layout": "horizontal, layer 0 leftmost; one row per frame",
+  "emissiveMask": "emissive_mask.png"
+ },
+ "catalog": {
+  "sliceLayers": 15,
+  "pivotLayer": null,
+  "mountLayer": null
+ },
+ "points": {
+  "sockets": {
+   "shoulderR": [
+    26,
+    35,
+    8
+   ],
+   "shoulderL": [
+    26,
+    13,
+    8
+   ],
+   "head": [
+    27,
+    24,
+    14
+   ],
+   "back": [
+    13,
+    24,
+    5
+   ]
+  },
+  "cockpit": [
+   34.5,
+   24,
+   7.5
+  ]
+ },
+ "frameNote": "frame 1 = overload (core + vents glow)",
+ "materials": {
+  "frame": {
+   "emissive": false,
+   "rim": "#767879",
+   "hi": "#505253",
+   "base": "#1E2228",
+   "shade": "#161821",
+   "dark": "#13131E"
+  },
+  "metal": {
+   "emissive": false,
+   "rim": "#AEB1B4",
+   "hi": "#979B9F",
+   "base": "#7A808A",
+   "shade": "#484B56",
+   "dark": "#32333F"
+  },
+  "glass": {
+   "emissive": false,
+   "rim": "#9BE1EA",
+   "hi": "#7FD9E4",
+   "base": "#2E5A66",
+   "shade": "#1F3643",
+   "dark": "#182632"
+  },
+  "primary": {
+   "emissive": false,
+   "rim": "#91959B",
+   "hi": "#72777F",
+   "base": "#4A5260",
+   "shade": "#2E323F",
+   "dark": "#212330"
+  },
+  "secondary": {
+   "emissive": false,
+   "rim": "#7E7E7F",
+   "hi": "#595A5B",
+   "base": "#2A2D33",
+   "shade": "#1D1E27",
+   "dark": "#171721"
+  },
+  "accent": {
+   "emissive": false,
+   "rim": "#FFAD79",
+   "hi": "#FF9653",
+   "base": "#FF7A28",
+   "shade": "#904721",
+   "dark": "#5F311E"
+  },
+  "eye_glow": {
+   "emissive": true,
+   "rim": "#FFE3AE",
+   "hi": "#FFE3AE",
+   "base": "#FFC14A",
+   "shade": "#FFC14A",
+   "dark": "#BF9138"
+  }
+ }
+}

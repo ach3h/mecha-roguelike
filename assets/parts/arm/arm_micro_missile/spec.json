@@ -1,0 +1,108 @@
+{
+ "id": "arm_micro_missile",
+ "name": "追踪微导弹荚舱",
+ "slot": "arm",
+ "archetype": "B",
+ "colors": {
+  "primary": "#E8ECF2",
+  "secondary": "#2A5BD0",
+  "accent": "#F6C431",
+  "fx": "#5FD4FF"
+ },
+ "silhouette": "替代 B 原小盾：盾形外壳正面 2×2 发射管，红色弹头可见",
+ "canvas": [
+  32,
+  24
+ ],
+ "pivot": [
+  8,
+  12
+ ],
+ "layers": 9,
+ "frames": 1,
+ "strip": {
+  "file": "slices.png",
+  "layout": "horizontal, layer 0 leftmost; one row per frame",
+  "emissiveMask": "emissive_mask.png"
+ },
+ "catalog": {
+  "sliceLayers": 12,
+  "pivotLayer": 6,
+  "mountLayer": null
+ },
+ "points": {
+  "muzzle": [
+   17.5,
+   19.5,
+   4.5
+  ]
+ },
+ "pivotLayer": 6,
+ "mirror": "art = RIGHT hand. left hand = flip every slice y -> 23 - y (left_check_slices.png shows the result)",
+ "materials": {
+  "primary": {
+   "emissive": false,
+   "rim": "#FFFFFF",
+   "hi": "#FFFFFF",
+   "base": "#E8ECF2",
+   "shade": "#84858E",
+   "dark": "#575762"
+  },
+  "secondary": {
+   "emissive": false,
+   "rim": "#80A5F7",
+   "hi": "#5C8CF5",
+   "base": "#2A5BD0",
+   "shade": "#1D377C",
+   "dark": "#172656"
+  },
+  "frame": {
+   "emissive": false,
+   "rim": "#7E8085",
+   "hi": "#595C62",
+   "base": "#2A2F3C",
+   "shade": "#1D1F2C",
+   "dark": "#171724"
+  },
+  "accent": {
+   "emissive": false,
+   "rim": "#EC8385",
+   "hi": "#E76062",
+   "base": "#E0353C",
+   "shade": "#7F222C",
+   "dark": "#541924"
+  },
+  "accent2": {
+   "emissive": false,
+   "rim": "#FADA7E",
+   "hi": "#F8D05A",
+   "base": "#F6C431",
+   "shade": "#8B6F26",
+   "dark": "#5C4A21"
+  },
+  "metal": {
+   "emissive": false,
+   "rim": "#888B91",
+   "hi": "#666A72",
+   "base": "#3B4250",
+   "shade": "#262937",
+   "dark": "#1C1E2B"
+  },
+  "eye_glow": {
+   "emissive": true,
+   "rim": "#D8FFFF",
+   "hi": "#D8FFFF",
+   "base": "#3EF2FF",
+   "shade": "#3EF2FF",
+   "dark": "#2EB6BF"
+  },
+  "thrust_glow": {
+   "emissive": true,
+   "rim": "#EAFBFF",
+   "hi": "#EAFBFF",
+   "base": "#5FD4FF",
+   "shade": "#5FD4FF",
+   "dark": "#479FBF"
+  }
+ }
+}

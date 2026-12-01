@@ -1,0 +1,112 @@
+{
+ "id": "arm_scatter_cannon",
+ "name": "重型霰弹炮",
+ "slot": "arm",
+ "archetype": "A",
+ "colors": {
+  "primary": "#E8B12A",
+  "secondary": "#5C6370",
+  "accent": "#1A1B1F",
+  "fx": "#FFA733"
+ },
+ "silhouette": "短粗双联炮管 + 方形弹鼓 + 黑黄警戒条纹护板",
+ "canvas": [
+  32,
+  24
+ ],
+ "pivot": [
+  8,
+  12
+ ],
+ "layers": 9,
+ "frames": 1,
+ "strip": {
+  "file": "slices.png",
+  "layout": "horizontal, layer 0 leftmost; one row per frame",
+  "emissiveMask": "emissive_mask.png"
+ },
+ "catalog": {
+  "sliceLayers": 13,
+  "pivotLayer": 6,
+  "mountLayer": null
+ },
+ "points": {
+  "muzzle": [
+   24.5,
+   16.5,
+   3
+  ],
+  "muzzles": [
+   [
+    24.5,
+    15,
+    3
+   ],
+   [
+    24.5,
+    18,
+    3
+   ]
+  ]
+ },
+ "pivotLayer": 6,
+ "mirror": "art = RIGHT hand. left hand = flip every slice y -> 23 - y (left_check_slices.png shows the result)",
+ "materials": {
+  "frame": {
+   "emissive": false,
+   "rim": "#767879",
+   "hi": "#505253",
+   "base": "#1E2228",
+   "shade": "#161821",
+   "dark": "#13131E"
+  },
+  "metal": {
+   "emissive": false,
+   "rim": "#AEB1B4",
+   "hi": "#979B9F",
+   "base": "#7A808A",
+   "shade": "#484B56",
+   "dark": "#32333F"
+  },
+  "glass": {
+   "emissive": false,
+   "rim": "#9BE1EA",
+   "hi": "#7FD9E4",
+   "base": "#2E5A66",
+   "shade": "#1F3643",
+   "dark": "#182632"
+  },
+  "primary": {
+   "emissive": false,
+   "rim": "#F1CF7A",
+   "hi": "#EDC154",
+   "base": "#E8B12A",
+   "shade": "#846522",
+   "dark": "#57431E"
+  },
+  "secondary": {
+   "emissive": false,
+   "rim": "#9C9FA5",
+   "hi": "#80848B",
+   "base": "#5C6370",
+   "shade": "#383B48",
+   "dark": "#282936"
+  },
+  "accent": {
+   "emissive": false,
+   "rim": "#737373",
+   "hi": "#4C4C4C",
+   "base": "#1A1B1F",
+   "shade": "#14141C",
+   "dark": "#11111A"
+  },
+  "eye_glow": {
+   "emissive": true,
+   "rim": "#FFD7A3",
+   "hi": "#FFD7A3",
+   "base": "#FFA733",
+   "shade": "#FFA733",
+   "dark": "#BF7D26"
+  }
+ }
+}

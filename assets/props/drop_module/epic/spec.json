@@ -1,0 +1,16 @@
+{
+ "id": "drop_module_epic",
+ "rarity": "epic",
+ "canvas": [
+  16,
+  16
+ ],
+ "pivot": [
+  8,
+  8
+ ],
+ "layers": 12,
+ "scale": 0.5,
+ "color": "#B04BFF",
+ "glow": "#E0B3FF"
+}

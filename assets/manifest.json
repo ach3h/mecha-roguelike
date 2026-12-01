@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "_doc": "v0.1 全美术版：stacks/obstacles 的 src 均为 机甲-美术 ART_SPEC §8 交付路径（相对本文件）；telegraphSrc = 攻击前摇红闪切片；obstacles.*.vertical = d>w 时用的南北向切片；vfx = 特效条 + 配色（skins.*.vfxRow 选 A/B/C 行）。src 为 null 或加载失败时回退程序化切片。坐标单位 = 本 MVP 世界单位（≈ mvp_spec 的 0.5u）。",
  "stacks": {
   "player_legs": {
@@ -420,6 +420,1611 @@
    ],
    "fps": 30,
    "scale": 0.6
+  },
+  "rarityFx": "vfx/rarity/rarity_fx.json",
+  "rarityBeam": {
+   "src": "vfx/rarity/beam_strip.png",
+   "frameW": 12,
+   "frameH": 104,
+   "frames": 8,
+   "rows": [
+    "common",
+    "rare",
+    "epic",
+    "legendary"
+   ]
+  },
+  "groundRing": {
+   "src": "vfx/rarity/ground_ring_strip.png",
+   "frameW": 44,
+   "frameH": 44,
+   "frames": 8,
+   "rows": [
+    "common",
+    "rare",
+    "epic",
+    "legendary"
+   ]
+  },
+  "hoverHalo": {
+   "src": "vfx/rarity/hover_halo_strip.png",
+   "frameW": 28,
+   "frameH": 28,
+   "frames": 8,
+   "rows": [
+    "common",
+    "rare",
+    "epic",
+    "legendary"
+   ]
+  }
+ },
+ "loot": {
+  "_doc": "v0.2 空投补给舱 24×24×18 scale 0.75（chest / chest_crack66 / chest_crack33 / chest_open）+ 品质掉落模块 drop_*",
+  "chest": {
+   "src": "props/crate/intact_slices.png",
+   "sliceWidth": 24,
+   "sliceHeight": 24,
+   "sliceCount": 18,
+   "pivot": [
+    12,
+    12
+   ],
+   "scale": 0.75,
+   "procedural": "chest:supply",
+   "emissiveMask": "props/crate/intact_emissive_mask.png",
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "facingDeg": 0,
+   "spec": "props/crate/spec.json"
+  },
+  "chest_open": {
+   "src": "props/crate/open_slices.png",
+   "sliceWidth": 24,
+   "sliceHeight": 24,
+   "sliceCount": 18,
+   "pivot": [
+    12,
+    12
+   ],
+   "scale": 0.75,
+   "procedural": "chest:supply",
+   "emissiveMask": "props/crate/open_emissive_mask.png",
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "facingDeg": 0,
+   "spec": "props/crate/spec.json"
+  },
+  "qualities": "props/drop_module/qualities.json",
+  "core_common": {
+   "src": "props/drop_module/common/slices.png",
+   "sliceWidth": 16,
+   "sliceHeight": 16,
+   "sliceCount": 12,
+   "pivot": [
+    8,
+    8
+   ],
+   "scale": 0.5,
+   "procedural": "chest:supply",
+   "beam": "#C9CED6",
+   "glow": "#E8ECF2"
+  },
+  "core_rare": {
+   "src": "props/drop_module/rare/slices.png",
+   "sliceWidth": 16,
+   "sliceHeight": 16,
+   "sliceCount": 12,
+   "pivot": [
+    8,
+    8
+   ],
+   "scale": 0.5,
+   "procedural": "chest:supply",
+   "beam": "#3EA8FF",
+   "glow": "#9FD8FF"
+  },
+  "core_epic": {
+   "src": "props/drop_module/epic/slices.png",
+   "sliceWidth": 16,
+   "sliceHeight": 16,
+   "sliceCount": 12,
+   "pivot": [
+    8,
+    8
+   ],
+   "scale": 0.5,
+   "procedural": "chest:supply",
+   "beam": "#B04BFF",
+   "glow": "#E0B3FF"
+  },
+  "core_legendary": {
+   "src": "props/drop_module/legendary/slices.png",
+   "sliceWidth": 16,
+   "sliceHeight": 16,
+   "sliceCount": 12,
+   "pivot": [
+    8,
+    8
+   ],
+   "scale": 0.5,
+   "procedural": "chest:supply",
+   "beam": "#FFB020",
+   "glow": "#FFE08A"
+  },
+  "chest_crack66": {
+   "src": "props/crate/crack66_slices.png",
+   "sliceWidth": 24,
+   "sliceHeight": 24,
+   "sliceCount": 18,
+   "pivot": [
+    12,
+    12
+   ],
+   "scale": 0.75,
+   "procedural": "chest:supply",
+   "emissiveMask": "props/crate/crack66_emissive_mask.png",
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "facingDeg": 0,
+   "spec": "props/crate/spec.json"
+  },
+  "chest_crack33": {
+   "src": "props/crate/crack33_slices.png",
+   "sliceWidth": 24,
+   "sliceHeight": 24,
+   "sliceCount": 18,
+   "pivot": [
+    12,
+    12
+   ],
+   "scale": 0.75,
+   "procedural": "chest:supply",
+   "emissiveMask": "props/crate/crack33_emissive_mask.png",
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "facingDeg": 0,
+   "spec": "props/crate/spec.json"
+  },
+  "drop_common": {
+   "src": "props/drop_module/common/slices.png",
+   "emissiveMask": "props/drop_module/common/emissive_mask.png",
+   "spec": "props/drop_module/common/spec.json",
+   "sliceWidth": 16,
+   "sliceHeight": 16,
+   "sliceCount": 12,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "pivot": [
+    8,
+    8
+   ],
+   "facingDeg": 0,
+   "procedural": "chest:supply"
+  },
+  "drop_rare": {
+   "src": "props/drop_module/rare/slices.png",
+   "emissiveMask": "props/drop_module/rare/emissive_mask.png",
+   "spec": "props/drop_module/rare/spec.json",
+   "sliceWidth": 16,
+   "sliceHeight": 16,
+   "sliceCount": 12,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "pivot": [
+    8,
+    8
+   ],
+   "facingDeg": 0,
+   "procedural": "chest:supply"
+  },
+  "drop_epic": {
+   "src": "props/drop_module/epic/slices.png",
+   "emissiveMask": "props/drop_module/epic/emissive_mask.png",
+   "spec": "props/drop_module/epic/spec.json",
+   "sliceWidth": 16,
+   "sliceHeight": 16,
+   "sliceCount": 12,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "pivot": [
+    8,
+    8
+   ],
+   "facingDeg": 0,
+   "procedural": "chest:supply"
+  },
+  "drop_legendary": {
+   "src": "props/drop_module/legendary/slices.png",
+   "emissiveMask": "props/drop_module/legendary/emissive_mask.png",
+   "spec": "props/drop_module/legendary/spec.json",
+   "sliceWidth": 16,
+   "sliceHeight": 16,
+   "sliceCount": 12,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "pivot": [
+    8,
+    8
+   ],
+   "facingDeg": 0,
+   "procedural": "chest:supply"
+  },
+  "_debrisPalette": "props/crate/debris_palette.json"
+ },
+ "parts": {
+  "_doc": "v0.2 6 部件切片（机甲-美术 ART_SPEC §9）。key = parts_catalog.json 的零件 id。*Px 字段 = 部件局部切片像素；muzzle/nozzles/attach/mountZ = 世界单位（×0.5）。左手 = 右手切片逐层 y→23−y。上身合成按 _standard.compose；头的 z_base 用 torso.sockets.head[2]（=14），不是 torso.layers。",
+  "_standard": {
+   "canvases": {
+    "legs": {
+     "size": [
+      48,
+      48
+     ],
+     "pivot": [
+      24,
+      24
+     ]
+    },
+    "torso": {
+     "size": [
+      48,
+      48
+     ],
+     "pivot": [
+      24,
+      24
+     ]
+    },
+    "head": {
+     "size": [
+      16,
+      16
+     ],
+     "pivot": [
+      8,
+      8
+     ]
+    },
+    "backpack": {
+     "size": [
+      24,
+      32
+     ],
+     "pivot": [
+      20,
+      16
+     ]
+    },
+    "arm": {
+     "size": [
+      32,
+      24
+     ],
+     "pivot": [
+      8,
+      12
+     ]
+    }
+   },
+   "sockets": {
+    "shoulderR": [
+     26,
+     35,
+     8
+    ],
+    "shoulderL": [
+     26,
+     13,
+     8
+    ],
+    "head": [
+     27,
+     24,
+     14
+    ],
+    "back": [
+     13,
+     24,
+     5
+    ]
+   },
+   "compose": {
+    "canvas": [
+     64,
+     64
+    ],
+    "pivot": [
+     32,
+     32
+    ],
+    "scale": 0.5,
+    "mountZ": "legs.mountLayer × 0.5 (+hoverZ×0.5)",
+    "torso": "(x+8, y+8, z)",
+    "head": "(x−8+hx+8, y−8+hy+8, z+hz)  hx,hy,hz = sockets.head",
+    "backpack": "(x−20+bx+8, y−16+by+8, z+bz−pivotLayer)",
+    "rightArm": "(x−8+sx+8, y−12+sy+8, z+sz−pivotLayer)",
+    "leftArm": "same as right with y := 23−y, socket = shoulderL",
+    "bakeOrder": [
+     "backpack",
+     "torso",
+     "leftArm",
+     "rightArm",
+     "head"
+    ],
+    "muzzleWorld": "[(sx+ax−8−24)·0.5, (sy+ay2−12−24)·0.5, (sz−pivotLayer+az)·0.5]; ay2 = ay (right hand) or 23−ay (left hand)"
+   },
+   "validation": {
+    "checked": 1088,
+    "floating": [],
+    "legsSeatFail": [],
+    "overlapPairs": 47,
+    "overlapVoxelsMax": 130,
+    "overlapTop": [
+     [
+      "torso_vanguard_core+rightArm:arm_gatling#0",
+      130
+     ],
+     [
+      "torso_vanguard_core+rightArm:arm_gatling#1",
+      130
+     ],
+     [
+      "torso_vanguard_core+leftArm:arm_gatling#0",
+      109
+     ],
+     [
+      "torso_vanguard_core+leftArm:arm_gatling#1",
+      109
+     ],
+     [
+      "torso_bulwark_frame+rightArm:arm_riot_shield#0",
+      104
+     ],
+     [
+      "torso_vanguard_core+rightArm:arm_riot_shield#0",
+      77
+     ],
+     [
+      "torso_reactor_core+rightArm:arm_gatling#0",
+      76
+     ],
+     [
+      "torso_reactor_core+rightArm:arm_gatling#1",
+      76
+     ],
+     [
+      "torso_reactor_core+leftArm:arm_gatling#0",
+      76
+     ],
+     [
+      "torso_reactor_core+leftArm:arm_gatling#1",
+      76
+     ],
+     [
+      "torso_vanguard_core+leftArm:arm_riot_shield#0",
+      62
+     ],
+     [
+      "torso_bulwark_frame+leftArm:arm_gatling#0",
+      54
+     ],
+     [
+      "torso_bulwark_frame+leftArm:arm_gatling#1",
+      54
+     ],
+     [
+      "torso_vanguard_core+rightArm:arm_riot_shield#1",
+      54
+     ],
+     [
+      "torso_vanguard_core+rightArm:arm_scatter_cannon#0",
+      50
+     ]
+    ],
+    "components": {
+     "torso_bulwark_frame": [
+      1
+     ],
+     "head_bulwark_emp": [
+      1
+     ],
+     "pack_bulwark_jet": [
+      1
+     ],
+     "arm_riot_shield": [
+      1,
+      1
+     ],
+     "arm_gatling": [
+      1,
+      1
+     ],
+     "legs_bulwark_stabilizer": [
+      1
+     ],
+     "torso_vanguard_core": [
+      1
+     ],
+     "head_vanguard_scanner": [
+      1
+     ],
+     "pack_vanguard_vector": [
+      1
+     ],
+     "arm_micro_missile": [
+      1
+     ],
+     "arm_pulse_rifle": [
+      1
+     ],
+     "legs_vanguard_biped": [
+      1
+     ],
+     "torso_wraith_shell": [
+      1
+     ],
+     "head_wraith_phantom": [
+      1
+     ],
+     "pack_wraith_drones": [
+      1,
+      1
+     ],
+     "arm_hf_blade": [
+      1,
+      1
+     ],
+     "arm_lance_beam": [
+      1
+     ],
+     "legs_wraith_digitigrade": [
+      1
+     ],
+     "legs_skimmer_hover": [
+      1
+     ],
+     "torso_reactor_core": [
+      1,
+      1
+     ],
+     "head_tactical_salvo": [
+      1,
+      1
+     ],
+     "head_chrono_core": [
+      1
+     ],
+     "arm_scatter_cannon": [
+      1
+     ],
+     "pack_missile_nest": [
+      1,
+      1
+     ]
+    },
+    "identity": {
+     "A": {
+      "vs_v02_variant": 0,
+      "vs_v01_upper": 536,
+      "upperLayers": 22,
+      "outside48": 0
+     },
+     "B": {
+      "vs_v02_variant": 0,
+      "vs_v01_upper": 1192,
+      "upperLayers": 25,
+      "outside48": 0
+     },
+     "C": {
+      "vs_v02_variant": 0,
+      "vs_v01_upper": 576,
+      "upperLayers": 24,
+      "outside48": 0
+     }
+    },
+    "note": "重叠体素按 bakeOrder 后者覆盖（策划 §1.3 同层绘制顺序），不产生悬空；所有子部件与身体至少 1 个面接触"
+   },
+   "deviations": [
+    "arm_gatling: 88 voxels outside its (32, 24) canvas (upper x17–17 y34–44) kept on torso_bulwark_frame (same pixels, no visual change)",
+    "pack_vanguard_vector: 48 voxels outside its (24, 32) canvas (upper x17–17 y18–29) kept on torso_vanguard_core (same pixels, no visual change)",
+    "pack_wraith_drones: 40 voxels outside its (24, 32) canvas (upper x17–18 y19–28) kept on torso_wraith_shell (same pixels, no visual change)"
+   ]
+  },
+  "torso_bulwark_frame": {
+   "slot": "torso",
+   "archetype": "A",
+   "name": "堡垒重甲躯干",
+   "src": "parts/torso/torso_bulwark_frame/slices.png",
+   "emissiveMask": "parts/torso/torso_bulwark_frame/emissive_mask.png",
+   "spec": "parts/torso/torso_bulwark_frame/spec.json",
+   "sliceWidth": 48,
+   "sliceHeight": 48,
+   "sliceCount": 18,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "facingDeg": 0,
+   "pivot": [
+    24,
+    24
+   ],
+   "sockets": {
+    "shoulderR": [
+     26,
+     35,
+     8
+    ],
+    "shoulderL": [
+     26,
+     13,
+     8
+    ],
+    "head": [
+     27,
+     24,
+     14
+    ],
+    "back": [
+     13,
+     24,
+     5
+    ]
+   },
+   "attach": {
+    "head": [
+     1.5,
+     0.0,
+     7.0
+    ],
+    "right_arm": [
+     1.0,
+     5.5,
+     4.0
+    ],
+    "left_arm": [
+     1.0,
+     -5.5,
+     4.0
+    ],
+    "backpack": [
+     -5.5,
+     0.0,
+     2.5
+    ]
+   }
+  },
+  "head_bulwark_emp": {
+   "slot": "head",
+   "archetype": "A",
+   "name": "堡垒 EMP 指挥头",
+   "src": "parts/head/head_bulwark_emp/slices.png",
+   "emissiveMask": "parts/head/head_bulwark_emp/emissive_mask.png",
+   "spec": "parts/head/head_bulwark_emp/spec.json",
+   "sliceWidth": 16,
+   "sliceHeight": 16,
+   "sliceCount": 8,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "facingDeg": 0,
+   "pivot": [
+    8,
+    8
+   ],
+   "eyePx": [
+    15.5,
+    7.5,
+    3.5
+   ]
+  },
+  "pack_bulwark_jet": {
+   "slot": "backpack",
+   "archetype": "A",
+   "name": "重型喷射跳跃背包",
+   "src": "parts/backpack/pack_bulwark_jet/slices.png",
+   "emissiveMask": "parts/backpack/pack_bulwark_jet/emissive_mask.png",
+   "spec": "parts/backpack/pack_bulwark_jet/spec.json",
+   "sliceWidth": 24,
+   "sliceHeight": 32,
+   "sliceCount": 18,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "facingDeg": 0,
+   "pivot": [
+    20,
+    16
+   ],
+   "pivotLayer": 2,
+   "thrustersPx": [
+    [
+     10.5,
+     10.5,
+     2.5
+    ],
+    [
+     10.5,
+     20.5,
+     2.5
+    ]
+   ],
+   "nozzles": [
+    [
+     -4.75,
+     -2.75,
+     0.25
+    ],
+    [
+     -4.75,
+     2.25,
+     0.25
+    ]
+   ]
+  },
+  "arm_riot_shield": {
+   "slot": "arm",
+   "archetype": "A",
+   "name": "防爆能量盾",
+   "src": "parts/arm/arm_riot_shield/slices.png",
+   "emissiveMask": "parts/arm/arm_riot_shield/emissive_mask.png",
+   "spec": "parts/arm/arm_riot_shield/spec.json",
+   "sliceWidth": 32,
+   "sliceHeight": 24,
+   "sliceCount": 13,
+   "frames": 2,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "facingDeg": 0,
+   "pivot": [
+    8,
+    12
+   ],
+   "pivotLayer": 8,
+   "muzzlePx": [
+    17.5,
+    16.0,
+    6.0
+   ],
+   "muzzle": [
+    4.75,
+    2.0,
+    -1.0
+   ],
+   "leftCheckSrc": "parts/arm/arm_riot_shield/left_check_slices.png"
+  },
+  "arm_gatling": {
+   "slot": "arm",
+   "archetype": "A",
+   "name": "连发加特林",
+   "src": "parts/arm/arm_gatling/slices.png",
+   "emissiveMask": "parts/arm/arm_gatling/emissive_mask.png",
+   "spec": "parts/arm/arm_gatling/spec.json",
+   "sliceWidth": 32,
+   "sliceHeight": 24,
+   "sliceCount": 10,
+   "frames": 2,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "facingDeg": 0,
+   "pivot": [
+    8,
+    12
+   ],
+   "pivotLayer": 6,
+   "muzzlePx": [
+    28.5,
+    16.0,
+    3.5
+   ],
+   "muzzle": [
+    10.25,
+    2.0,
+    -1.25
+   ],
+   "leftCheckSrc": "parts/arm/arm_gatling/left_check_slices.png"
+  },
+  "legs_bulwark_stabilizer": {
+   "slot": "legs",
+   "archetype": "A",
+   "name": "堡垒重装稳定腿",
+   "src": "parts/legs/legs_bulwark_stabilizer/slices.png",
+   "emissiveMask": "parts/legs/legs_bulwark_stabilizer/emissive_mask.png",
+   "spec": "parts/legs/legs_bulwark_stabilizer/spec.json",
+   "sliceWidth": 48,
+   "sliceHeight": 48,
+   "sliceCount": 20,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "facingDeg": 0,
+   "pivot": [
+    24,
+    24
+   ],
+   "mountLayer": 20,
+   "hoverZ": 0,
+   "mountZ": 10.0,
+   "thrustersPx": [
+    [
+     12.5,
+     12,
+     7.5
+    ],
+    [
+     12.5,
+     35,
+     7.5
+    ]
+   ]
+  },
+  "torso_vanguard_core": {
+   "slot": "torso",
+   "archetype": "B",
+   "name": "先锋平衡躯干",
+   "src": "parts/torso/torso_vanguard_core/slices.png",
+   "emissiveMask": "parts/torso/torso_vanguard_core/emissive_mask.png",
+   "spec": "parts/torso/torso_vanguard_core/spec.json",
+   "sliceWidth": 48,
+   "sliceHeight": 48,
+   "sliceCount": 16,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "facingDeg": 0,
+   "pivot": [
+    24,
+    24
+   ],
+   "sockets": {
+    "shoulderR": [
+     26,
+     35,
+     8
+    ],
+    "shoulderL": [
+     26,
+     13,
+     8
+    ],
+    "head": [
+     27,
+     24,
+     14
+    ],
+    "back": [
+     13,
+     24,
+     5
+    ]
+   },
+   "attach": {
+    "head": [
+     1.5,
+     0.0,
+     7.0
+    ],
+    "right_arm": [
+     1.0,
+     5.5,
+     4.0
+    ],
+    "left_arm": [
+     1.0,
+     -5.5,
+     4.0
+    ],
+    "backpack": [
+     -5.5,
+     0.0,
+     2.5
+    ]
+   }
+  },
+  "head_vanguard_scanner": {
+   "slot": "head",
+   "archetype": "B",
+   "name": "先锋弱点扫描头",
+   "src": "parts/head/head_vanguard_scanner/slices.png",
+   "emissiveMask": "parts/head/head_vanguard_scanner/emissive_mask.png",
+   "spec": "parts/head/head_vanguard_scanner/spec.json",
+   "sliceWidth": 16,
+   "sliceHeight": 16,
+   "sliceCount": 11,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "facingDeg": 0,
+   "pivot": [
+    8,
+    8
+   ],
+   "eyePx": [
+    12.5,
+    7.5,
+    2.5
+   ]
+  },
+  "pack_vanguard_vector": {
+   "slot": "backpack",
+   "archetype": "B",
+   "name": "矢量冲刺推进翼",
+   "src": "parts/backpack/pack_vanguard_vector/slices.png",
+   "emissiveMask": "parts/backpack/pack_vanguard_vector/emissive_mask.png",
+   "spec": "parts/backpack/pack_vanguard_vector/spec.json",
+   "sliceWidth": 24,
+   "sliceHeight": 32,
+   "sliceCount": 16,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "facingDeg": 0,
+   "pivot": [
+    20,
+    16
+   ],
+   "pivotLayer": 3,
+   "thrustersPx": [
+    [
+     13.5,
+     12.0,
+     4.0
+    ],
+    [
+     13.5,
+     20.0,
+     4.0
+    ],
+    [
+     8.5,
+     0.5,
+     11.5
+    ],
+    [
+     8.5,
+     31.5,
+     11.5
+    ]
+   ],
+   "nozzles": [
+    [
+     -3.25,
+     -2.0,
+     0.5
+    ],
+    [
+     -3.25,
+     2.0,
+     0.5
+    ],
+    [
+     -5.75,
+     -7.75,
+     4.25
+    ],
+    [
+     -5.75,
+     7.75,
+     4.25
+    ]
+   ]
+  },
+  "arm_micro_missile": {
+   "slot": "arm",
+   "archetype": "B",
+   "name": "追踪微导弹荚舱",
+   "src": "parts/arm/arm_micro_missile/slices.png",
+   "emissiveMask": "parts/arm/arm_micro_missile/emissive_mask.png",
+   "spec": "parts/arm/arm_micro_missile/spec.json",
+   "sliceWidth": 32,
+   "sliceHeight": 24,
+   "sliceCount": 9,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "facingDeg": 0,
+   "pivot": [
+    8,
+    12
+   ],
+   "pivotLayer": 6,
+   "muzzlePx": [
+    17.5,
+    19.5,
+    4.5
+   ],
+   "muzzle": [
+    4.75,
+    3.75,
+    -0.75
+   ],
+   "leftCheckSrc": "parts/arm/arm_micro_missile/left_check_slices.png"
+  },
+  "arm_pulse_rifle": {
+   "slot": "arm",
+   "archetype": "B",
+   "name": "脉冲步枪",
+   "src": "parts/arm/arm_pulse_rifle/slices.png",
+   "emissiveMask": "parts/arm/arm_pulse_rifle/emissive_mask.png",
+   "spec": "parts/arm/arm_pulse_rifle/spec.json",
+   "sliceWidth": 32,
+   "sliceHeight": 24,
+   "sliceCount": 10,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "facingDeg": 0,
+   "pivot": [
+    8,
+    12
+   ],
+   "pivotLayer": 8,
+   "muzzlePx": [
+    29.0,
+    15.5,
+    5.5
+   ],
+   "muzzle": [
+    10.5,
+    1.75,
+    -1.25
+   ],
+   "leftCheckSrc": "parts/arm/arm_pulse_rifle/left_check_slices.png"
+  },
+  "legs_vanguard_biped": {
+   "slot": "legs",
+   "archetype": "B",
+   "name": "先锋标准双足",
+   "src": "parts/legs/legs_vanguard_biped/slices.png",
+   "emissiveMask": "parts/legs/legs_vanguard_biped/emissive_mask.png",
+   "spec": "parts/legs/legs_vanguard_biped/spec.json",
+   "sliceWidth": 48,
+   "sliceHeight": 48,
+   "sliceCount": 23,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "facingDeg": 0,
+   "pivot": [
+    24,
+    24
+   ],
+   "mountLayer": 23,
+   "hoverZ": 0,
+   "mountZ": 11.5,
+   "thrustersPx": [
+    [
+     14.5,
+     13,
+     8.0
+    ],
+    [
+     14.5,
+     35,
+     8.0
+    ]
+   ]
+  },
+  "torso_wraith_shell": {
+   "slot": "torso",
+   "archetype": "C",
+   "name": "幽灵轻量躯干",
+   "src": "parts/torso/torso_wraith_shell/slices.png",
+   "emissiveMask": "parts/torso/torso_wraith_shell/emissive_mask.png",
+   "spec": "parts/torso/torso_wraith_shell/spec.json",
+   "sliceWidth": 48,
+   "sliceHeight": 48,
+   "sliceCount": 17,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "facingDeg": 0,
+   "pivot": [
+    24,
+    24
+   ],
+   "sockets": {
+    "shoulderR": [
+     26,
+     35,
+     8
+    ],
+    "shoulderL": [
+     26,
+     13,
+     8
+    ],
+    "head": [
+     27,
+     24,
+     14
+    ],
+    "back": [
+     13,
+     24,
+     5
+    ]
+   },
+   "attach": {
+    "head": [
+     1.5,
+     0.0,
+     7.0
+    ],
+    "right_arm": [
+     1.0,
+     5.5,
+     4.0
+    ],
+    "left_arm": [
+     1.0,
+     -5.5,
+     4.0
+    ],
+    "backpack": [
+     -5.5,
+     0.0,
+     2.5
+    ]
+   }
+  },
+  "head_wraith_phantom": {
+   "slot": "head",
+   "archetype": "C",
+   "name": "幽灵全息诱饵头",
+   "src": "parts/head/head_wraith_phantom/slices.png",
+   "emissiveMask": "parts/head/head_wraith_phantom/emissive_mask.png",
+   "spec": "parts/head/head_wraith_phantom/spec.json",
+   "sliceWidth": 16,
+   "sliceHeight": 16,
+   "sliceCount": 10,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "facingDeg": 0,
+   "pivot": [
+    8,
+    8
+   ],
+   "eyePx": [
+    13.5,
+    7.5,
+    3.0
+   ]
+  },
+  "pack_wraith_drones": {
+   "slot": "backpack",
+   "archetype": "C",
+   "name": "浮游激光无人机舱",
+   "src": "parts/backpack/pack_wraith_drones/slices.png",
+   "emissiveMask": "parts/backpack/pack_wraith_drones/emissive_mask.png",
+   "spec": "parts/backpack/pack_wraith_drones/spec.json",
+   "sliceWidth": 24,
+   "sliceHeight": 32,
+   "sliceCount": 14,
+   "frames": 2,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "facingDeg": 0,
+   "pivot": [
+    20,
+    16
+   ],
+   "pivotLayer": 3,
+   "thrustersPx": [
+    [
+     10.5,
+     15.5,
+     6.5
+    ]
+   ],
+   "nozzles": [
+    [
+     -4.75,
+     -0.25,
+     1.75
+    ]
+   ],
+   "droneStack": {
+    "src": "parts/backpack/pack_wraith_drones/drone_slices.png",
+    "emissiveMask": "parts/backpack/pack_wraith_drones/drone_emissive_mask.png",
+    "sliceWidth": 12,
+    "sliceHeight": 12,
+    "sliceCount": 5,
+    "pivot": [
+     6,
+     6
+    ],
+    "scale": 0.5,
+    "layout": "horizontal",
+    "order": "bottom-up"
+   }
+  },
+  "arm_hf_blade": {
+   "slot": "arm",
+   "archetype": "C",
+   "name": "高频光刃",
+   "src": "parts/arm/arm_hf_blade/slices.png",
+   "emissiveMask": "parts/arm/arm_hf_blade/emissive_mask.png",
+   "spec": "parts/arm/arm_hf_blade/spec.json",
+   "sliceWidth": 32,
+   "sliceHeight": 24,
+   "sliceCount": 8,
+   "frames": 2,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "facingDeg": 0,
+   "pivot": [
+    8,
+    12
+   ],
+   "pivotLayer": 6,
+   "muzzlePx": [
+    29.5,
+    14.5,
+    2.0
+   ],
+   "muzzle": [
+    10.75,
+    1.25,
+    -2.0
+   ],
+   "leftCheckSrc": "parts/arm/arm_hf_blade/left_check_slices.png"
+  },
+  "arm_lance_beam": {
+   "slot": "arm",
+   "archetype": "C",
+   "name": "穿透光束炮",
+   "src": "parts/arm/arm_lance_beam/slices.png",
+   "emissiveMask": "parts/arm/arm_lance_beam/emissive_mask.png",
+   "spec": "parts/arm/arm_lance_beam/spec.json",
+   "sliceWidth": 32,
+   "sliceHeight": 24,
+   "sliceCount": 8,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "facingDeg": 0,
+   "pivot": [
+    8,
+    12
+   ],
+   "pivotLayer": 6,
+   "muzzlePx": [
+    26.0,
+    14.5,
+    2.5
+   ],
+   "muzzle": [
+    9.0,
+    1.25,
+    -1.75
+   ],
+   "leftCheckSrc": "parts/arm/arm_lance_beam/left_check_slices.png"
+  },
+  "legs_wraith_digitigrade": {
+   "slot": "legs",
+   "archetype": "C",
+   "name": "猎影反关节腿",
+   "src": "parts/legs/legs_wraith_digitigrade/slices.png",
+   "emissiveMask": "parts/legs/legs_wraith_digitigrade/emissive_mask.png",
+   "spec": "parts/legs/legs_wraith_digitigrade/spec.json",
+   "sliceWidth": 48,
+   "sliceHeight": 48,
+   "sliceCount": 23,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "facingDeg": 0,
+   "pivot": [
+    24,
+    24
+   ],
+   "mountLayer": 23,
+   "hoverZ": 0,
+   "mountZ": 11.5,
+   "thrustersPx": [
+    [
+     9.5,
+     12,
+     13.0
+    ],
+    [
+     9.5,
+     35,
+     13.0
+    ]
+   ]
+  },
+  "legs_skimmer_hover": {
+   "slot": "legs",
+   "archetype": "N",
+   "name": "涵道悬浮滑行腿",
+   "src": "parts/legs/legs_skimmer_hover/slices.png",
+   "emissiveMask": "parts/legs/legs_skimmer_hover/emissive_mask.png",
+   "spec": "parts/legs/legs_skimmer_hover/spec.json",
+   "sliceWidth": 48,
+   "sliceHeight": 48,
+   "sliceCount": 18,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "facingDeg": 0,
+   "pivot": [
+    24,
+    24
+   ],
+   "mountLayer": 18,
+   "hoverZ": 3,
+   "mountZ": 9.0,
+   "thrustersPx": [
+    [
+     16,
+     16,
+     0
+    ],
+    [
+     16,
+     32,
+     0
+    ],
+    [
+     32,
+     16,
+     0
+    ],
+    [
+     32,
+     32,
+     0
+    ]
+   ]
+  },
+  "torso_reactor_core": {
+   "slot": "torso",
+   "archetype": "N",
+   "name": "熔炉过载躯干",
+   "src": "parts/torso/torso_reactor_core/slices.png",
+   "emissiveMask": "parts/torso/torso_reactor_core/emissive_mask.png",
+   "spec": "parts/torso/torso_reactor_core/spec.json",
+   "sliceWidth": 48,
+   "sliceHeight": 48,
+   "sliceCount": 15,
+   "frames": 2,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "facingDeg": 0,
+   "pivot": [
+    24,
+    24
+   ],
+   "sockets": {
+    "shoulderR": [
+     26,
+     35,
+     8
+    ],
+    "shoulderL": [
+     26,
+     13,
+     8
+    ],
+    "head": [
+     27,
+     24,
+     14
+    ],
+    "back": [
+     13,
+     24,
+     5
+    ]
+   },
+   "attach": {
+    "head": [
+     1.5,
+     0.0,
+     7.0
+    ],
+    "right_arm": [
+     1.0,
+     5.5,
+     4.0
+    ],
+    "left_arm": [
+     1.0,
+     -5.5,
+     4.0
+    ],
+    "backpack": [
+     -5.5,
+     0.0,
+     2.5
+    ]
+   }
+  },
+  "head_tactical_salvo": {
+   "slot": "head",
+   "archetype": "N",
+   "name": "战术齐射锁定头",
+   "src": "parts/head/head_tactical_salvo/slices.png",
+   "emissiveMask": "parts/head/head_tactical_salvo/emissive_mask.png",
+   "spec": "parts/head/head_tactical_salvo/spec.json",
+   "sliceWidth": 16,
+   "sliceHeight": 16,
+   "sliceCount": 8,
+   "frames": 2,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "facingDeg": 0,
+   "pivot": [
+    8,
+    8
+   ],
+   "eyePx": [
+    13.5,
+    8,
+    2.5
+   ]
+  },
+  "head_chrono_core": {
+   "slot": "head",
+   "archetype": "N",
+   "name": "时滞战术头",
+   "src": "parts/head/head_chrono_core/slices.png",
+   "emissiveMask": "parts/head/head_chrono_core/emissive_mask.png",
+   "spec": "parts/head/head_chrono_core/spec.json",
+   "sliceWidth": 16,
+   "sliceHeight": 16,
+   "sliceCount": 10,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "facingDeg": 0,
+   "pivot": [
+    8,
+    8
+   ],
+   "eyePx": [
+    11.5,
+    8,
+    4.5
+   ]
+  },
+  "arm_scatter_cannon": {
+   "slot": "arm",
+   "archetype": "A",
+   "name": "重型霰弹炮",
+   "src": "parts/arm/arm_scatter_cannon/slices.png",
+   "emissiveMask": "parts/arm/arm_scatter_cannon/emissive_mask.png",
+   "spec": "parts/arm/arm_scatter_cannon/spec.json",
+   "sliceWidth": 32,
+   "sliceHeight": 24,
+   "sliceCount": 9,
+   "frames": 1,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "facingDeg": 0,
+   "pivot": [
+    8,
+    12
+   ],
+   "pivotLayer": 6,
+   "muzzlePx": [
+    24.5,
+    16.5,
+    3
+   ],
+   "muzzle": [
+    8.25,
+    2.25,
+    -1.5
+   ],
+   "leftCheckSrc": "parts/arm/arm_scatter_cannon/left_check_slices.png"
+  },
+  "pack_missile_nest": {
+   "slot": "backpack",
+   "archetype": "N",
+   "name": "肩载追踪导弹巢",
+   "src": "parts/backpack/pack_missile_nest/slices.png",
+   "emissiveMask": "parts/backpack/pack_missile_nest/emissive_mask.png",
+   "spec": "parts/backpack/pack_missile_nest/spec.json",
+   "sliceWidth": 24,
+   "sliceHeight": 32,
+   "sliceCount": 16,
+   "frames": 2,
+   "layout": "horizontal",
+   "order": "bottom-up",
+   "layerHeight": 1,
+   "scale": 0.5,
+   "facingDeg": 0,
+   "pivot": [
+    20,
+    16
+   ],
+   "pivotLayer": 2,
+   "thrustersPx": [
+    [
+     8,
+     10,
+     3.5
+    ],
+    [
+     8,
+     21,
+     3.5
+    ]
+   ],
+   "nozzles": [
+    [
+     -6.0,
+     -3.0,
+     0.75
+    ],
+    [
+     -6.0,
+     2.5,
+     0.75
+    ]
+   ]
+  }
+ },
+ "partLoadouts": {
+  "_doc": "A/B/C = catalog defaultLoadouts；mix_* = 预览图里的跨风格示例",
+  "A": {
+   "legs": "legs_bulwark_stabilizer",
+   "torso": "torso_bulwark_frame",
+   "head": "head_bulwark_emp",
+   "backpack": "pack_bulwark_jet",
+   "leftArm": "arm_riot_shield",
+   "rightArm": "arm_gatling"
+  },
+  "B": {
+   "legs": "legs_vanguard_biped",
+   "torso": "torso_vanguard_core",
+   "head": "head_vanguard_scanner",
+   "backpack": "pack_vanguard_vector",
+   "leftArm": "arm_micro_missile",
+   "rightArm": "arm_pulse_rifle"
+  },
+  "C": {
+   "legs": "legs_wraith_digitigrade",
+   "torso": "torso_wraith_shell",
+   "head": "head_wraith_phantom",
+   "backpack": "pack_wraith_drones",
+   "leftArm": "arm_hf_blade",
+   "rightArm": "arm_lance_beam"
+  },
+  "mix_1": {
+   "legs": "legs_bulwark_stabilizer",
+   "torso": "torso_wraith_shell",
+   "head": "head_vanguard_scanner",
+   "backpack": "pack_vanguard_vector",
+   "leftArm": "arm_riot_shield",
+   "rightArm": "arm_lance_beam"
+  },
+  "mix_2": {
+   "legs": "legs_wraith_digitigrade",
+   "torso": "torso_vanguard_core",
+   "head": "head_tactical_salvo",
+   "backpack": "pack_missile_nest",
+   "leftArm": "arm_micro_missile",
+   "rightArm": "arm_scatter_cannon"
+  },
+  "mix_3": {
+   "legs": "legs_skimmer_hover",
+   "torso": "torso_bulwark_frame",
+   "head": "head_chrono_core",
+   "backpack": "pack_wraith_drones",
+   "leftArm": "arm_hf_blade",
+   "rightArm": "arm_gatling"
+  },
+  "mix_4": {
+   "legs": "legs_vanguard_biped",
+   "torso": "torso_reactor_core",
+   "head": "head_bulwark_emp",
+   "backpack": "pack_bulwark_jet",
+   "leftArm": "arm_pulse_rifle",
+   "rightArm": "arm_riot_shield"
+  }
+ },
+ "hud": {
+  "_doc": "单色白剪影 + 1px 深色描边，运行时 tint；品质描边 2px 由 HUD 代码画。key_* = 键位角标；cd_sweep_36 = 12 帧顺时针 CD 扇形遮罩（白 = 剩余，运行时用暗色 + alpha 绘制）",
+  "icons": {
+   "slot_legs": "hud/icons/slot_legs.png",
+   "slot_torso": "hud/icons/slot_torso.png",
+   "slot_head": "hud/icons/slot_head.png",
+   "slot_backpack": "hud/icons/slot_backpack.png",
+   "slot_rightArm": "hud/icons/slot_rightArm.png",
+   "slot_leftArm": "hud/icons/slot_leftArm.png",
+   "weapon_riot_shield": "hud/icons/weapon_riot_shield.png",
+   "weapon_gatling": "hud/icons/weapon_gatling.png",
+   "weapon_micro_missile": "hud/icons/weapon_micro_missile.png",
+   "weapon_pulse_rifle": "hud/icons/weapon_pulse_rifle.png",
+   "weapon_hf_blade": "hud/icons/weapon_hf_blade.png",
+   "weapon_lance_beam": "hud/icons/weapon_lance_beam.png",
+   "weapon_scatter_cannon": "hud/icons/weapon_scatter_cannon.png",
+   "edge_arrow_18": "hud/icons/edge_arrow_18.png",
+   "overheat_16": "hud/icons/overheat_16.png",
+   "lock_16": "hud/icons/lock_16.png",
+   "swap_24": "hud/icons/swap_24.png",
+   "detached_12": "hud/icons/detached_12.png",
+   "key_LMB": "hud/icons/key_LMB.png",
+   "key_RMB": "hud/icons/key_RMB.png",
+   "key_E": "hud/icons/key_E.png",
+   "key_SHIFT": "hud/icons/key_SHIFT.png"
+  },
+  "cdSweep": {
+   "src": "hud/cd_sweep_36.png",
+   "frameW": 36,
+   "frameH": 36,
+   "frames": 12
   }
  }
 }

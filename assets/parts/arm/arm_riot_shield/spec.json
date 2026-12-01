@@ -1,0 +1,114 @@
+{
+ "id": "arm_riot_shield",
+ "name": "防爆能量盾",
+ "slot": "arm",
+ "archetype": "A",
+ "colors": {
+  "primary": "#1A1B1F",
+  "secondary": "#E8B12A",
+  "accent": "#5C6370",
+  "fx": "#9FE8FF"
+ },
+ "silhouette": "黑黄条纹长方盾（沿用 A 左臂防爆盾），举盾时前方展开半透明六边形能量面",
+ "canvas": [
+  32,
+  24
+ ],
+ "pivot": [
+  8,
+  12
+ ],
+ "layers": 13,
+ "frames": 2,
+ "strip": {
+  "file": "slices.png",
+  "layout": "horizontal, layer 0 leftmost; one row per frame",
+  "emissiveMask": "emissive_mask.png"
+ },
+ "catalog": {
+  "sliceLayers": 14,
+  "pivotLayer": 7,
+  "mountLayer": null
+ },
+ "points": {
+  "muzzle": [
+   17.5,
+   16.0,
+   6.0
+  ],
+  "muzzleFrame1": [
+   22.5,
+   12.0,
+   6.0
+  ]
+ },
+ "pivotLayer": 8,
+ "mirror": "art = RIGHT hand. left hand = flip every slice y -> 23 - y (left_check_slices.png shows the result)",
+ "frameNote": "frame 0 = shield at the side, frame 1 = shield pushed to the front (guard)",
+ "materials": {
+  "primary": {
+   "emissive": false,
+   "rim": "#F1CF7A",
+   "hi": "#EDC154",
+   "base": "#E8B12A",
+   "shade": "#846522",
+   "dark": "#57431E"
+  },
+  "secondary": {
+   "emissive": false,
+   "rim": "#9C9FA5",
+   "hi": "#80848B",
+   "base": "#5C6370",
+   "shade": "#383B48",
+   "dark": "#282936"
+  },
+  "frame": {
+   "emissive": false,
+   "rim": "#7A7A7B",
+   "hi": "#545556",
+   "base": "#24262C",
+   "shade": "#1A1A23",
+   "dark": "#15141F"
+  },
+  "accent2": {
+   "emissive": false,
+   "rim": "#737373",
+   "hi": "#4C4C4C",
+   "base": "#1A1B1F",
+   "shade": "#14141C",
+   "dark": "#11111A"
+  },
+  "metal": {
+   "emissive": false,
+   "rim": "#B8BCBF",
+   "hi": "#A4A9AD",
+   "base": "#8A929C",
+   "shade": "#515460",
+   "dark": "#373945"
+  },
+  "eye_glow": {
+   "emissive": true,
+   "rim": "#FFE2A8",
+   "hi": "#FFE2A8",
+   "base": "#FF8A1F",
+   "shade": "#FF8A1F",
+   "dark": "#BF6817"
+  },
+  "thrust_glow": {
+   "emissive": true,
+   "rim": "#FFF4CF",
+   "hi": "#FFF4CF",
+   "base": "#FFA733",
+   "shade": "#FFA733",
+   "dark": "#BF7D26"
+  },
+  "glass": {
+   "emissive": false,
+   "rim": "#82ABBF",
+   "hi": "#5F93AD",
+   "base": "#2C4A5C",
+   "shade": "#1E2D3D",
+   "dark": "#17202F"
+  }
+ }
+}

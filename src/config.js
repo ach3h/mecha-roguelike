@@ -13,7 +13,7 @@ export const PLAYER = {
   chestZ: 12,                 // 被瞄准/受击参考高度
   height: 23,                 // 碰撞体高度（子弹 z 在 [z, z+height] 内算命中）
   slamMinVz: 190,             // 落地速度超过它才触发重击
-  dive: { minZ: 14, vz: -560, cost: 15, airControl: 0.5, radius: 118, dmg: 9, knockback: 560, launch: 230, hitstop: 0.085, shake: 0.95 }, // C / SLAM 空中俯冲重击
+  dive: { minZ: 14, vz: -560, cost: 15, airControl: 0.5, radius: 118, dmg: 90, knockback: 560, launch: 230, hitstop: 0.085, shake: 0.95 }, // C / SLAM 空中俯冲重击
   invuln: 0.35,
 };
 
@@ -24,13 +24,15 @@ export const VIEWS = [
   { id: 'chase', name: '近景跟拍 Chase Cam', yaw: 0,           squash: 0.64, spacing: 1.05, zoom: 1.75, anchorY: 0.68, lookAhead: 34, aimYaw: 0.22 },
 ];
 
+// v0.2 DMG_SCALE = 10（docs/parts_catalog.json units.dmgScale）：敌机 HP ×10（40 / 70 / 260），玩家输出 ×10，敌方对玩家伤害不缩放
+export const DMG_SCALE = 10;
 // 敌机（对齐 docs/mvp_spec.md §6.2 chaser→ripper、shooter→bastion；数值按本 MVP 半尺度换算并调手感）
 export const ENEMIES = {
-  ripper:  { name: 'Ripper 近战突进', hp: 4,  speed: 128, radius: 9,  mass: 0.7, height: 12, hoverZ: 0, contactDmg: 8, contactCd: 0.8,
+  ripper:  { name: 'Ripper 近战突进', hp: 40, speed: 128, radius: 9,  mass: 0.7, height: 12, hoverZ: 0, contactDmg: 8, contactCd: 0.8,
              pounce: { range: 62, windup: 0.25, speed: 340, time: 0.32 }, score: 1, ring: '255,59,59', asset: { lower: null, upper: 'ripper' } },
-  bastion: { name: 'Bastion 远程射击', hp: 7,  speed: 58,  radius: 12, mass: 1.3, height: 21, hoverZ: 0, preferred: [170, 260],
+  bastion: { name: 'Bastion 远程射击', hp: 70, speed: 58,  radius: 12, mass: 1.3, height: 21, hoverZ: 0, preferred: [170, 260],
              burst: 3, burstInterval: 0.12, cooldown: 2.0, telegraph: 0.5, bulletSpeed: 330, bulletDmg: 5, score: 2, ring: '255,59,59', asset: { lower: 'bastion_base', upper: 'bastion_turret' } },
-  heavy:   { name: '重甲精英', elite: true, hp: 26, speed: 46, radius: 16, mass: 3.2, height: 30, hoverZ: 0, bulletDmg: 7, cooldown: 2.1, bulletSpeed: 230, stompDmg: 14, score: 5, ring: '255,200,60', asset: { lower: 'heavy_legs', upper: 'heavy_torso' } },
+  heavy:   { name: '重甲精英', elite: true, hp: 260, speed: 46, radius: 16, mass: 3.2, height: 30, hoverZ: 0, bulletDmg: 7, cooldown: 2.1, bulletSpeed: 230, stompDmg: 14, score: 5, ring: '255,200,60', asset: { lower: 'heavy_legs', upper: 'heavy_torso' } },
 };
 
 // 波次：前 3 波为手工表，之后循环（ripper 2+n，bastion 1+⌊n/2⌋，精英 ⌊(n-1)/2⌋）

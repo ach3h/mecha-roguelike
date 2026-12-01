@@ -1,0 +1,117 @@
+{
+ "id": "legs_skimmer_hover",
+ "name": "涵道悬浮滑行腿",
+ "slot": "legs",
+ "archetype": "N",
+ "colors": {
+  "primary": "#4A5260",
+  "secondary": "#C9CED6",
+  "accent": "#3EF2FF",
+  "fx": "#3EF2FF"
+ },
+ "silhouette": "无腿：裙甲 + 底部 4 个涵道风扇（发光圈），离地 6 层悬浮，地面有扰流尘圈",
+ "canvas": [
+  48,
+  48
+ ],
+ "pivot": [
+  24,
+  24
+ ],
+ "layers": 18,
+ "frames": 1,
+ "strip": {
+  "file": "slices.png",
+  "layout": "horizontal, layer 0 leftmost; one row per frame",
+  "emissiveMask": "emissive_mask.png"
+ },
+ "catalog": {
+  "sliceLayers": 18,
+  "pivotLayer": null,
+  "mountLayer": 18
+ },
+ "points": {
+  "thrusters": [
+   [
+    16,
+    16,
+    0
+   ],
+   [
+    16,
+    32,
+    0
+   ],
+   [
+    32,
+    16,
+    0
+   ],
+   [
+    32,
+    32,
+    0
+   ]
+  ]
+ },
+ "mountLayer": 18,
+ "hoverZ": 3,
+ "materials": {
+  "frame": {
+   "emissive": false,
+   "rim": "#767879",
+   "hi": "#505253",
+   "base": "#1E2228",
+   "shade": "#161821",
+   "dark": "#13131E"
+  },
+  "metal": {
+   "emissive": false,
+   "rim": "#AEB1B4",
+   "hi": "#979B9F",
+   "base": "#7A808A",
+   "shade": "#484B56",
+   "dark": "#32333F"
+  },
+  "glass": {
+   "emissive": false,
+   "rim": "#9BE1EA",
+   "hi": "#7FD9E4",
+   "base": "#2E5A66",
+   "shade": "#1F3643",
+   "dark": "#182632"
+  },
+  "primary": {
+   "emissive": false,
+   "rim": "#91959B",
+   "hi": "#72777F",
+   "base": "#4A5260",
+   "shade": "#2E323F",
+   "dark": "#212330"
+  },
+  "secondary": {
+   "emissive": false,
+   "rim": "#DEE1E3",
+   "hi": "#D5D8DB",
+   "base": "#C9CED6",
+   "shade": "#73757F",
+   "dark": "#4C4D58"
+  },
+  "accent": {
+   "emissive": false,
+   "rim": "#89F6FC",
+   "hi": "#68F4FB",
+   "base": "#3EF2FF",
+   "shade": "#288896",
+   "dark": "#1D5966"
+  },
+  "eye_glow": {
+   "emissive": true,
+   "rim": "#A8F9FF",
+   "hi": "#A8F9FF",
+   "base": "#3EF2FF",
+   "shade": "#3EF2FF",
+   "dark": "#2EB6BF"
+  }
+ }
+}

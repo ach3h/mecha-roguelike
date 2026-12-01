@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#15171c">
-<title>MECHA ROGUE · Sprite-Stacking MVP</title>
+<title>MECHA ROGUE v0.2 · 6 部件模块化机甲</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -13,45 +13,66 @@
 <canvas id="view"></canvas>
 <div id="vignette"></div>
 
-<div id="hud">
-  <div class="bars">
-    <div class="bar hp"><span class="lbl">HP</span><div class="track"><div id="hpFill" class="fill"></div></div><span id="hpText" class="num">100</span></div>
-    <div class="bar en"><span class="lbl">JET</span><div class="track"><div id="enFill" class="fill"></div></div><span id="alt" class="num"></span></div>
+<!-- v0.2 半透明分段 HUD：左上 = 护盾 / HP / 背包能量（canvas 分段条）+ 6 槽位 + 状态行 -->
+<div id="hud" class="glass">
+  <canvas id="bars" width="180" height="40"></canvas>
+  <div id="slots">
+    <div class="slot" data-slot="left_arm"><canvas class="ic" width="32" height="32"></canvas><i class="cd"></i><b class="lb">L</b><em class="key">LMB</em><u class="heat"><s></s></u></div>
+    <div class="slot" data-slot="head"><canvas class="ic" width="32" height="32"></canvas><i class="cd"></i><b class="lb">HEAD</b><em class="key">E</em></div>
+    <div class="slot" data-slot="right_arm"><canvas class="ic" width="32" height="32"></canvas><i class="cd"></i><b class="lb">R</b><em class="key">RMB</em><u class="heat"><s></s></u></div>
+    <div class="slot" data-slot="backpack"><canvas class="ic" width="32" height="32"></canvas><i class="cd"></i><b class="lb">PACK</b><em class="key">⇧</em></div>
+    <div class="slot" data-slot="torso"><canvas class="ic" width="32" height="32"></canvas><i class="cd"></i><b class="lb">BODY</b><u class="heat ovl"><s></s></u></div>
+    <div class="slot" data-slot="legs"><canvas class="ic" width="32" height="32"></canvas><i class="cd"></i><b class="lb">LEG</b><em class="key">␣</em></div>
   </div>
-  <div class="stats">
-    <div>WAVE <b id="wave">0</b></div><div>KILLS <b id="kills">0</b></div><div>SCORE <b id="score">0</b></div>
-    <div id="combo" class="combo"></div>
-  </div>
+  <div id="hudLine"><span>W <b id="wave">0</b></span><span>K <b id="kills">0</b></span><span>S <b id="score">0</b></span><span id="combo" class="combo"></span><span id="alt"></span></div>
 </div>
+<div id="tip" class="glass hidden"></div>
 
-<div id="topbar">
+<div id="topbar" class="glass">
   <div id="views"></div>
-  <button id="btnCycle" title="循环切换视角 (V)">🎥 V</button>
-  <button id="btnSkin" title="切换机体 (N)">🤖 MECH</button>
-  <button id="btnMute" title="静音 (M)">🔊 音效</button>
-  <button id="btnTouch" title="显示/隐藏触屏控制">🎮 触屏</button>
-  <button id="btnRotL2" class="touch-only" title="镜头左转 (Q)">⟲</button>
-  <button id="btnRotR2" class="touch-only" title="镜头右转 (E)">⟳</button>
+  <button id="btnCycle" title="循环切换视角 (V)">🎥</button>
+  <button id="btnSkin" title="一键换整套 A/B/C">🤖 <span id="mechTag">B</span></button>
+  <button id="btnLink2" title="LMB 联动双手远程 (L)">⇆ <span id="linkTag">分手</span></button>
+  <button id="btnMute" title="静音 (M)">🔊</button>
+  <button id="btnTouch" title="显示/隐藏触屏控制">🎮</button>
+  <button id="btnRotL2" class="touch-only" title="镜头左转 (Z)">⟲</button>
+  <button id="btnRotR2" class="touch-only" title="镜头右转 (X)">⟳</button>
   <button id="btnHelp" title="操作说明">?</button>
 </div>
 <div id="viewName"></div>
 <div id="fps"></div>
 <div id="banner"></div>
+<div id="toast"></div>
+<div id="keyhint"></div>
 
-<div id="help" class="hidden">
-  <b>桌面</b> WASD 移动 · 鼠标瞄准 · 左键射击 · Space 喷射起跳（按住悬停）· <b>C</b> 空中俯冲重击 SLAM · V / 1 / 2 / 3 切视角（默认 2 斜45°）· Q / E 旋转镜头 · N 切换机体 · M 静音 · R 重开<br>
-  <b>手机</b> 左摇杆移动 · 右摇杆瞄准并自动连射 · JUMP 喷射 · SLAM 俯冲 · VIEW 视角 · MECH 机体<br>
-  <b>技巧</b> 低于掩体高度的子弹会被拦截；跳到高处向下射击可越过矮掩体；空中按 C 俯冲砸地造成强力震荡波。
+<div id="help" class="glass hidden">
+  <b>桌面</b> WASD 移动 · 鼠标瞄准 · <b>LMB</b> 左手 / <b>RMB</b> 右手（<b>L</b> 切换联动：LMB 同时开两手远程）· <b>Space</b> 腿部跳跃（喷射背包空中按住 = 推力，z≤72）· <b>Shift</b> 背包技能 · <b>E</b>/Q 头部技能（导弹齐射头：按住锁定、松开发射）· <b>C</b> 空中俯冲重击 · <b>F</b> 拾取 / 换装（武器 → 右手）· <b>G</b> 武器 → 左手 · 滚轮 切换拾取目标 · <b>Z/X</b> 旋转镜头 · V / 1 / 2 / 3 视角 · M 静音 · P 暂停 · 长按 R 重开<br>
+  <b>手机</b> 左摇杆移动 · 右摇杆瞄准（推过半自动开火 / 自动锁定 / 近身自动挥刀）· JUMP · PACK 背包 · SKILL 技能（按住锁定）· L-ARM / R-ARM 按住使用（举盾）· SLAM 俯冲 · 靠近零件：装左手 / 装右手 / 换装<br>
+  <b>空投</b> 宝箱首投 25s、之后 35–45s；射击打爆或靠近停留 0.8s 开启；零件按品质发光（普通 / 精良 / 史诗 / 传说）。
+</div>
+
+<!-- 对比浮卡：当前 vs 地面（↑ 绿 / ↓ 红）；武器同时对比左右手 -->
+<div id="compare" class="glass hidden">
+  <div class="cmp-head"><b id="cmpName"></b><span id="cmpTier"></span><span id="cmpKind"></span></div>
+  <div id="cmpAff"></div>
+  <div id="cmpBody"></div>
+  <div id="cmpHint"></div>
 </div>
 
 <div id="touch">
   <div id="stickL" class="stick"><div class="dir"></div><div class="knob"></div><span>MOVE</span></div>
-  <div id="stickR" class="stick"><div class="dir"></div><div class="knob"><i class="reticle"></i></div><span>AIM · AUTO FIRE</span></div>
-  <button id="btnJump" class="tbtn jump">JUMP<small>按住悬停</small></button>
+  <div id="stickR" class="stick"><div class="dir"></div><div class="knob"><i class="reticle"></i></div><span>AIM · AUTO</span></div>
+  <button id="btnJump" class="tbtn jump">JUMP<small>跳跃</small></button>
+  <button id="btnPack" class="tbtn pack"><i class="cdm"></i><span id="packLbl">PACK</span><small id="packSub">背包</small></button>
+  <button id="btnSkill" class="tbtn skill"><i class="cdm"></i><span id="skillLbl">SKILL</span><small id="skillSub">技能</small></button>
+  <button id="btnLArm" class="tbtn arm">L<small id="lArmSub">左手</small></button>
+  <button id="btnRArm" class="tbtn arm">R<small id="rArmSub">右手</small></button>
   <button id="btnSlam" class="tbtn slam">SLAM<small>空中</small></button>
-  <button id="btnView" class="tbtn view">VIEW</button>
-  <button id="btnMech" class="tbtn mech">MECH<small id="mechTag">B</small></button>
+  <button id="btnSwapL" class="tbtn swap hidden">装左手<small>L</small></button>
+  <button id="btnSwapR" class="tbtn swap hidden">装右手<small>R</small></button>
+  <button id="btnSwap" class="tbtn swap one hidden">换装<small>SWAP</small></button>
 </div>
+<div id="pause" class="hidden">PAUSED · P</div>
 <div id="flash"></div>
 <div id="over" class="hidden">
   <div class="panel">

@@ -1,0 +1,16 @@
+{
+ "id": "drop_module_legendary",
+ "rarity": "legendary",
+ "canvas": [
+  16,
+  16
+ ],
+ "pivot": [
+  8,
+  8
+ ],
+ "layers": 12,
+ "scale": 0.5,
+ "color": "#FFB020",
+ "glow": "#FFE08A"
+}

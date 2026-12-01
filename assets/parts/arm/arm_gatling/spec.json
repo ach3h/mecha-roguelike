@@ -1,0 +1,109 @@
+{
+ "id": "arm_gatling",
+ "name": "连发加特林",
+ "slot": "arm",
+ "archetype": "A",
+ "colors": {
+  "primary": "#5C6370",
+  "secondary": "#E8B12A",
+  "accent": "#24262C",
+  "fx": "#FFA733"
+ },
+ "silhouette": "六管转管 + 圆柱弹鼓（沿用 A 重炮弹鼓），炮管末端黑色箍环",
+ "canvas": [
+  32,
+  24
+ ],
+ "pivot": [
+  8,
+  12
+ ],
+ "layers": 10,
+ "frames": 2,
+ "strip": {
+  "file": "slices.png",
+  "layout": "horizontal, layer 0 leftmost; one row per frame",
+  "emissiveMask": "emissive_mask.png"
+ },
+ "catalog": {
+  "sliceLayers": 12,
+  "pivotLayer": 6,
+  "mountLayer": null
+ },
+ "points": {
+  "muzzle": [
+   28.5,
+   16.0,
+   3.5
+  ]
+ },
+ "pivotLayer": 6,
+ "mirror": "art = RIGHT hand. left hand = flip every slice y -> 23 - y (left_check_slices.png shows the result)",
+ "frameNote": "frame 1 = barrels rotated 30° (alternate at 30 Hz while firing)",
+ "materials": {
+  "primary": {
+   "emissive": false,
+   "rim": "#F1CF7A",
+   "hi": "#EDC154",
+   "base": "#E8B12A",
+   "shade": "#846522",
+   "dark": "#57431E"
+  },
+  "secondary": {
+   "emissive": false,
+   "rim": "#9C9FA5",
+   "hi": "#80848B",
+   "base": "#5C6370",
+   "shade": "#383B48",
+   "dark": "#282936"
+  },
+  "frame": {
+   "emissive": false,
+   "rim": "#7A7A7B",
+   "hi": "#545556",
+   "base": "#24262C",
+   "shade": "#1A1A23",
+   "dark": "#15141F"
+  },
+  "accent2": {
+   "emissive": false,
+   "rim": "#737373",
+   "hi": "#4C4C4C",
+   "base": "#1A1B1F",
+   "shade": "#14141C",
+   "dark": "#11111A"
+  },
+  "metal": {
+   "emissive": false,
+   "rim": "#B8BCBF",
+   "hi": "#A4A9AD",
+   "base": "#8A929C",
+   "shade": "#515460",
+   "dark": "#373945"
+  },
+  "eye_glow": {
+   "emissive": true,
+   "rim": "#FFE2A8",
+   "hi": "#FFE2A8",
+   "base": "#FF8A1F",
+   "shade": "#FF8A1F",
+   "dark": "#BF6817"
+  },
+  "thrust_glow": {
+   "emissive": true,
+   "rim": "#FFF4CF",
+   "hi": "#FFF4CF",
+   "base": "#FFA733",
+   "shade": "#FFA733",
+   "dark": "#BF7D26"
+  },
+  "glass": {
+   "emissive": false,
+   "rim": "#82ABBF",
+   "hi": "#5F93AD",
+   "base": "#2C4A5C",
+   "shade": "#1E2D3D",
+   "dark": "#17202F"
+  }
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "id": "head_bulwark_emp",
+ "name": "堡垒 EMP 指挥头",
+ "slot": "head",
+ "archetype": "A",
+ "colors": {
+  "primary": "#5C6370",
+  "secondary": "#E8B12A",
+  "accent": "#24262C",
+  "fx": "#FF8A1F"
+ },
+ "silhouette": "低矮方盔 + 橙色单缝目镜 + 顶部两根短天线 / 旋转顶灯（沿用 A 头部）",
+ "canvas": [
+  16,
+  16
+ ],
+ "pivot": [
+  8,
+  8
+ ],
+ "layers": 8,
+ "frames": 1,
+ "strip": {
+  "file": "slices.png",
+  "layout": "horizontal, layer 0 leftmost; one row per frame",
+  "emissiveMask": "emissive_mask.png"
+ },
+ "catalog": {
+  "sliceLayers": 7,
+  "pivotLayer": null,
+  "mountLayer": null
+ },
+ "points": {
+  "eye": [
+   15.5,
+   7.5,
+   3.5
+  ]
+ },
+ "materials": {
+  "primary": {
+   "emissive": false,
+   "rim": "#F1CF7A",
+   "hi": "#EDC154",
+   "base": "#E8B12A",
+   "shade": "#846522",
+   "dark": "#57431E"
+  },
+  "secondary": {
+   "emissive": false,
+   "rim": "#9C9FA5",
+   "hi": "#80848B",
+   "base": "#5C6370",
+   "shade": "#383B48",
+   "dark": "#282936"
+  },
+  "frame": {
+   "emissive": false,
+   "rim": "#7A7A7B",
+   "hi": "#545556",
+   "base": "#24262C",
+   "shade": "#1A1A23",
+   "dark": "#15141F"
+  },
+  "accent2": {
+   "emissive": false,
+   "rim": "#737373",
+   "hi": "#4C4C4C",
+   "base": "#1A1B1F",
+   "shade": "#14141C",
+   "dark": "#11111A"
+  },
+  "metal": {
+   "emissive": false,
+   "rim": "#B8BCBF",
+   "hi": "#A4A9AD",
+   "base": "#8A929C",
+   "shade": "#515460",
+   "dark": "#373945"
+  },
+  "eye_glow": {
+   "emissive": true,
+   "rim": "#FFE2A8",
+   "hi": "#FFE2A8",
+   "base": "#FF8A1F",
+   "shade": "#FF8A1F",
+   "dark": "#BF6817"
+  },
+  "thrust_glow": {
+   "emissive": true,
+   "rim": "#FFF4CF",
+   "hi": "#FFF4CF",
+   "base": "#FFA733",
+   "shade": "#FFA733",
+   "dark": "#BF7D26"
+  },
+  "glass": {
+   "emissive": false,
+   "rim": "#82ABBF",
+   "hi": "#5F93AD",
+   "base": "#2C4A5C",
+   "shade": "#1E2D3D",
+   "dark": "#17202F"
+  }
+ }
+}

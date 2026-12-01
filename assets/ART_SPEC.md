@@ -204,3 +204,127 @@ manifest 写法示例（以 B 为例；开发确认后再改 manifest，美术�
    - Ripper（0.25 s）、Bastion（0.5 s）前摇时，换用 `*_telegraph.png`，或按 12 Hz 在普通版和 telegraph 版之间交替。
    - 受击闪白继续用 assets.js 现有的 `stack.flash`（source-in 白）。之后补 1 帧 `#FF3B3B` 红闪，参数在 `vfx_palette.json → hit_feedback`。
 8. **配色常量**：`vfx_palette.json` 包含每台主角的枪口火光、弹道、尾焰、落地环、地面环、外轮廓色；敌方的前摇色、弹丸色（品红红系，避开主角的青 / 橙 / 蓝）、爆炸和碎片色板；环境色。key 用 A / B / C，再通过 `player.ids` 对应 manifest 的皮肤 id（`industrial_a` / `vanguard_b` / `cyber_c`）。
+
+
+---
+
+## 9. v0.2 · 6 部件模块化机甲（脚本 `scripts/v02_modular_assets.py` → `v02_parts.py` / `v02_props_hud.py`）
+
+依据：`docs/v02_parts_loot_spec.md` §1.3 / §6.1，以及 `docs/parts_catalog.json`。24 个零件 ID、名称、`visual.colors` 和品质色全部按 catalog，没有自定 ID。
+
+### 9.1 切片与挂点标准（本节为最终版本）
+| 部件 | 画布 X×Y | pivot | z_base（相对上身合成条，单位为层） | 旋转 |
+|---|---|---|---|---|
+| legs | 48×48 | (24,24) | 0（悬浮腿整机再 + hoverZ） | 随移动方向 |
+| torso | 48×48 | (24,24) | 0（= legs.mountLayer） | 随瞄准 |
+| head | 16×16 | (8,8) 颈部 | **`sockets.head[2]` = 14**（不用 torso.layers，见 9.4-①） | 随瞄准 |
+| backpack | 24×32 | (20,16) 贴背面 | back.z − pivotLayer = 5 − pivotLayer | 随瞄准 |
+| arm（只画右手） | 32×24 | (8,12) 肩关节 | 8 − pivotLayer | 随瞄准 |
+| 无人机 | 12×12 | (6,6) | 独立 stack（5 层） | 自由 |
+
+- **标准挂点**：4 个身体全部使用 `shoulderR (26,35,8)`、`shoulderL (26,13,8)`、`head (27,24,14)`、`back (13,24,5)`。A 身体也用标准值，没有采用 catalog 的 `socketOverride` 37/11，原因见 9.4-③。
+  - 接触面约定：身体在 y=35 / y=12 处有肩关节面，x=14 处有背板面，z=13 处有颈座（x22–29、y20–27）。
+  - 手臂从局部 y=12 开始，背包在局部 x=20 处有贴合面，头在第 0 层有颈块。
+- **上身合成条**：64×64，pivot (32,32)，scale 0.5，mountZ = legs.mountLayer × 0.5。部件像素换算到合成条坐标如下：
+  - torso：`(x+8, y+8, z)`
+  - head：`(x−8+27+8, y−8+24+8, z+14)`
+  - backpack：`(x−20+13+8, y−16+24+8, z+5−pl)`
+  - 右手：`(x−8+sx+8, y−12+sy+8, z+8−pl)`
+  - 左手：同右手公式，但先把 `y` 换成 `23−y`，并使用 shoulderL。
+  - 烘焙顺序为 backpack → torso → 左手 → 右手 → head，后画的覆盖先画的，对应策划 §1.3 的同层绘制顺序。
+- **枪口换算到世界坐标**：`[(sx+ax−8−24)·0.5, (sy+ay′−12−24)·0.5, (8−pl+az)·0.5]`，其中右手 ay′ = ay，左手 ay′ = 23−ay。
+  - 验算：B 右手脉冲步枪的局部 muzzle (29,15.5,5.5)、pl 8，换算得 `[11.5, 7.25, 2.75]`，与 v0.1 实测完全相同。
+- 每个零件交付三份文件：`slices.png`（横向条，第 0 层在最左，每帧一行）、`emissive_mask.png`（同尺寸、同排列，白色 = 发光材质像素，供运行时品质调色）、`spec.json`（points、materials、frames 说明）。手臂额外交付 `left_check_slices.png`，即运行时镜像结果，用于校对。
+
+### 9.2 A/B/C 拆件（像素级一致）
+- 做法：在 `mecha_concepts.py` 的每个体素上加了部件标签（`Vol.t`，1 = 身体、2 = 头、3 = 背包、4 = 左手、5 = 右手）。整机 upper **先整体烘焙光照，再按标签拆分**，所以重新合成后颜色也完全一致。
+  - 不传参数调用 `concept_*()` 时，输出与 v0.1 逐字节相同（已校验）。
+  - v0.2 改动由 `concept_*(v02=True, f=帧)` 开启。
+- 校验：A/B/C 默认配装按 9.1 的规则重新合成，和 v0.2 变体的 upper 对比，**像素差为 0**。
+  - 与 v0.1 原稿的差异只出现在改动区域：A 536 体素（加特林、颈座），B 1192（导弹荚舱、翼、V 角），C 576（无人机舱、收刃帧）。
+  - 合成好的参考条在 `parts/composites/{A,B,C}_upper_slices.png`。
+- 3 处要求的外观改动：
+  - A 重炮改为六管转管：保留原弹鼓，加黑色箍环，2 帧转管相位。防爆盾增加 f1 前推举盾帧。
+  - B 小盾改为盾形 2×2 导弹荚舱：白壳蓝边，正面 4 个红色弹头，俯视可见 2 个红点。
+  - C 背鳍改为凹槽里停靠的两架浮游无人机：f0 停靠，f1 离舱后露出空槽和品红对接灯。另交付 `drone_slices.png`（12×12×5）。光刃 f0 为收刃状态。
+- 因画布尺寸被迫做的微调（已列入汇报）：
+  - B 的 V 形推进翼翼尖向内收 4px：原翼展 y4–43 超出背包画布 24×32 能容纳的 y8–39。
+  - B 头的 V 角尖向内收 1px：原 y15–32 超出头画布 16×16。
+  - A 增加一层颈座（z13，x22–25，被头颈遮住）：原稿头与胸甲之间有 1 层空隙，不加的话其他头会悬空。
+  - 3 小块体素（A 炮臂 x17 列、B/C 背包 x17–18 列）超出部件画布，已归给身体，像素不变。
+
+### 9.3 零件清单（实际交付值；粗体 = 与 catalog 不同）
+| id | 部位 | 风格 | 画布 | 层数（catalog→实际） | pivotLayer（catalog→实际） | 帧 | 关键点（局部 px） |
+|---|---|---|---|---|---|---|---|
+| `torso_bulwark_frame` | torso | A | 48×48 | 14→**18** |  | 1 | sockets=标准 |
+| `head_bulwark_emp` | head | A | 16×16 | 7→**8** |  | 1 | [15.5, 7.5, 3.5] |
+| `pack_bulwark_jet` | backpack | A | 24×32 | 14→**18** | 2 | 1 | [[10.5, 10.5, 2.5], [10.5, 20.5, 2.5]] |
+| `arm_riot_shield` | arm | A | 32×24 | 14→**13** | 7→**8** | 2 | [17.5, 16.0, 6.0] |
+| `arm_gatling` | arm | A | 32×24 | 12→**10** | 6 | 2 | [28.5, 16.0, 3.5] |
+| `legs_bulwark_stabilizer` | legs | A | 48×48 | 20 | mountLayer 20 | 1 | [[12.5, 12, 7.5], [12.5, 35, 7.5]] |
+| `torso_vanguard_core` | torso | B | 48×48 | 16 |  | 1 | sockets=标准 |
+| `head_vanguard_scanner` | head | B | 16×16 | 9→**11** |  | 1 | [12.5, 7.5, 2.5] |
+| `pack_vanguard_vector` | backpack | B | 24×32 | 13→**16** | 3 | 1 | [[13.5, 12.0, 4.0], [13.5, 20.0, 4.0], [8.5, 0.5, 11.5], [8.5, 31.5, 11.5]] |
+| `arm_micro_missile` | arm | B | 32×24 | 12→**9** | 6 | 1 | [17.5, 19.5, 4.5] |
+| `arm_pulse_rifle` | arm | B | 32×24 | 11→**10** | 6→**8** | 1 | [29.0, 15.5, 5.5] |
+| `legs_vanguard_biped` | legs | B | 48×48 | 23 | mountLayer 23 | 1 | [[14.5, 13, 8.0], [14.5, 35, 8.0]] |
+| `torso_wraith_shell` | torso | C | 48×48 | 14→**17** |  | 1 | sockets=标准 |
+| `head_wraith_phantom` | head | C | 16×16 | 9→**10** |  | 1 | [13.5, 7.5, 3.0] |
+| `pack_wraith_drones` | backpack | C | 24×32 | 12→**14** | 3 | 2 | [[10.5, 15.5, 6.5]] |
+| `arm_hf_blade` | arm | C | 32×24 | 10→**8** | 5→**6** | 2 | [29.5, 14.5, 2.0] |
+| `arm_lance_beam` | arm | C | 32×24 | 11→**8** | 6 | 1 | [26.0, 14.5, 2.5] |
+| `legs_wraith_digitigrade` | legs | C | 48×48 | 23 | mountLayer 23 | 1 | [[9.5, 12, 13.0], [9.5, 35, 13.0]] |
+| `legs_skimmer_hover` | legs | N | 48×48 | 18 | mountLayer 18 · hoverZ 3 | 1 | [[16, 16, 0], [16, 32, 0], [32, 16, 0], [32, 32, 0]] |
+| `torso_reactor_core` | torso | N | 48×48 | 15 |  | 2 | sockets=标准 |
+| `head_tactical_salvo` | head | N | 16×16 | 8 |  | 2 | [13.5, 8, 2.5] |
+| `head_chrono_core` | head | N | 16×16 | 10 |  | 1 | [11.5, 8, 4.5] |
+| `arm_scatter_cannon` | arm | A | 32×24 | 13→**9** | 6 | 1 | [24.5, 16.5, 3] |
+| `pack_missile_nest` | backpack | N | 24×32 | 16 | 2 | 2 | [[8, 10, 3.5], [8, 21, 3.5]] |
+
+- N 系列（6 件，仅掉落）：主色军工灰 `#4A5260` / `#2A2D33`，点缀色和发光色严格取自 catalog `visual.colors`（如 `#F6C431`、`#3EF2FF`、`#FF7A28`、`#7AF5FF`）。没有使用锈红、军绿主色，也没有使用 `#9BFF3A`。
+  - 例外：`pack_missile_nest` 的副色按 catalog 使用 `#5F6B3A`，只用在侧板。
+  - 7 把武器的俯视剪影互不相同：长细（步枪）、短粗方口（霰弹）、线圈（光束）、圆柱弹鼓加多管（加特林）、方盾带红点（导弹）、无枪口光刃、宽条纹盾。
+- **拼装校验**（`parts/parts_standard.json → validation`）：4 身体 × 全部头、背包，以及 7 把武器左右手、所有帧，共 1088 组。
+  - **悬空 0**：每个子部件都至少有 1 个面与身体接触。腿与身体的腰盘配合不受旋转影响。每个零件每帧都是单一 26 连通体。
+  - 交叠：47 组有体素交叠，最多 130 体素（A 加特林装在 B 身体上时，弹鼓伸进 B 的肩甲）。按烘焙顺序由后画者覆盖，不会出现悬空或撕裂。
+
+### 9.4 与策划规格的工程冲突与处理（需同步 机甲-策划 / 机甲-开发）
+1. **头部 z_base**：A/B/C 原稿的头都从 z14 开始，但身体的肩甲、V 翼根部会高出头底，需要 16–18 层。所以头的 z_base 改为取 `torso.sockets.head[2]`（统一为 14），不再用 `torso.layers`。
+2. **层数 / pivotLayer 超出 catalog**：见 9.3 表中粗体项。
+   - 防爆盾、脉冲步枪原稿最低到 z0，pivotLayer 7/6 改为 8。光刃 5 改为 6，否则会出现负层。
+   - A/C 背包的排气烟囱、无人机，以及 B 头的 V 角，使层数超出 §6.1 给出的上限。
+3. **A 肩宽 override 37/11 没有采用**：A 原稿的手臂紧贴 y34/y13，肩关节面在 y35/y12。如果按 37/11，标准手臂装到 A 身体上会离开肩关节，形成 2px 悬空；按标准挂点才和原稿逐像素一致。
+4. catalog 里的 muzzle、thruster 估值和实际美术有 1–8px 的偏差，以 manifest 中的 `muzzlePx`、`thrustersPx`、`eyePx` 为准。
+5. legs 只交付 1 帧（静止），4 帧迈步属于 §6.1 的可选项，没有做。要做的话需要另排工期。
+6. 补给舱 catalog 定为 24×24×18 / scale 0.75，按此交付；开发占位的 `loot.chest` 是 32×24，已改为 24×24。
+
+## 10. v0.2 · 空投补给舱 / 品质特效 / HUD
+- **空投补给舱** `props/crate/`：24×24×18，scale 0.75，pivot (12,12)。
+  - 配色：枪灰 `#4A5260`，白色条纹 `#E8ECF2`，琥珀信标 `#FFC24A`（顶部和 +X 状态灯，属发光材质）。
+  - 4 个状态：`intact`、`crack66`、`crack33`（裂纹加缺块）、`open`（空壳：顶盖炸飞、前板倒地、信标熄灭）。每个状态都附 `*_emissive_mask.png`。
+  - `debris_palette.json` 为破碎碎片色板。减速伞（可选项）没有做。
+- **品质掉落模块** `props/drop_module/<rarity>/`：16×16×12，scale 0.5。`qualities.json` 中的颜色直接取 catalog rarityTiers（common `#C9CED6`、rare `#3EA8FF`、epic `#B04BFF`、legendary `#FFB020`）。
+- **品质光柱、地面光圈、悬浮光环** `vfx/rarity/`：每个条都是 4 行（品质）× 8 帧，1px = 1 世界单位。
+  - `beam_strip.png`：12×104 每帧。2px 芯线，两侧用抖动像素模拟 alpha 0.3 的柔边。高度分别为 0 / 40 / 64 / 96，common 只有小火花，legendary 带上升粒子。
+  - `ground_ring_strip.png`：44×44 每帧，半径 r12 / 14 / 16 / 18，1.2Hz 呼吸。
+  - `hover_halo_strip.png`：28×28 每帧，旋转虚线。参数写在 `rarity_fx.json`。
+- **HUD** `hud/`：
+  - 6 个部位图标 `slot_*`（左右手互为镜像）、7 个武器图标 `weapon_*`，均为 24px 单色白剪影加 1px 深色描边，运行时着色。
+  - 其他图标：`edge_arrow_18`、`overheat_16`、`lock_16`、`swap_24`（扳手 + 箭头）、`detached_12`、键位角标 `key_LMB` / `key_RMB` / `key_E` / `key_SHIFT`（3×5 像素字）。
+  - `cd_sweep_36.png`：12 帧顺时针扇形遮罩。
+  - 全部索引在 `hud_icons.json`。2px 品质描边由 HUD 代码绘制。
+
+## 11. v0.2 · manifest.json 变更（v0.1 键全部保留，version 改为 2）
+- `parts`：key 就是 catalog id，`_standard` 为 9.1 的标准、校验结果和偏差记录（loader 会跳过 `_` 开头的 key）。每项包含：
+  - 切片：`src`、`emissiveMask`、`spec`、`sliceWidth/Height/Count`、`frames`、`pivot`、`pivotLayer`。
+  - 腿：`mountLayer`、`hoverZ`、`mountZ`。
+  - 身体：`sockets`，以及世界单位的 `attach`。
+  - 手臂：`muzzlePx`、`muzzle`（世界单位，相对肩关节）、`leftCheckSrc`。
+  - 背包：`thrustersPx`、`nozzles`；无人机舱另有 `droneStack`。
+  - 头：`eyePx`。
+- `partLoadouts`：A/B/C（catalog defaultLoadouts），以及 mix_1 到 mix_4。
+- `loot`：
+  - `chest` 改为补给舱 `intact`（24×24×18，0.75），新增 `chest_crack66`、`chest_crack33`、`chest_open`、`drop_<rarity>`、`_debrisPalette`。
+  - 开发已有的 `core_<rarity>`、`qualities` 改为指向 `props/drop_module/*`，因为旧的 `props/loot/*` 已不存在。
+- `vfx`：新增 `rarityFx`、`rarityBeam`、`groundRing`、`hoverHalo`。
+- `hud`：新增，内容同 `hud/hud_icons.json`。

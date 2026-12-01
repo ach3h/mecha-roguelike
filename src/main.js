@@ -5,16 +5,23 @@ import { Renderer } from './renderer.js';
 import { Input } from './input.js';
 import { Sfx } from './audio.js';
 import { Hud } from './hud.js';
+import { loadCatalog, catalog } from './parts.js';
 
 const qs = new URLSearchParams(location.search);
 const canvas = document.getElementById('view');
 
 async function boot() {
   let savedSkin = null; try { savedSkin = localStorage.getItem('mecha.skin'); } catch (e) { /* ignore */ }
-  await loadAssets(qs.get('manifest') || 'assets/manifest.json', { forceProcedural: qs.get('procedural') === '1', skin: qs.get('skin') || savedSkin });
+  // 策划零件表（docs/parts_catalog.json，失败时内置兜底）与美术资产并行加载
+  await Promise.all([
+    loadCatalog(qs.get('catalog') || 'docs/parts_catalog.json'),
+    loadAssets(qs.get('manifest') || 'assets/manifest.json', { forceProcedural: qs.get('procedural') === '1', skin: qs.get('skin') || savedSkin }),
+  ]);
+  let savedLoadout = null; try { savedLoadout = localStorage.getItem('mecha.loadout'); } catch (e) { /* ignore */ }
+  const loadout = (qs.get('loadout') || savedLoadout || 'B').toUpperCase();
   const sfx = new Sfx(), input = new Input(canvas), hud = new Hud({ sfx, input });
   input.onAnyInput = () => sfx.unlock();
-  const game = new Game({ input, sfx, hud, seed: +(qs.get('seed') || 7) });
+  const game = new Game({ input, sfx, hud, seed: +(qs.get('seed') || 7), loadout, debug: qs.get('debug') === '1', crateFirst: qs.get('crateFirst') ? +qs.get('crateFirst') : null });
   const renderer = new Renderer(canvas, game.world);
   game.renderer = renderer; hud.game = game;
   const touchCapable = 'ontouchstart' in window || matchMedia('(pointer: coarse)').matches;
@@ -39,14 +46,15 @@ async function boot() {
   const fpsEl = document.getElementById('fps');
   const frame = (now) => {
     const dt = Math.max(0, Math.min(1 / 30, (now - last) / 1000)); last = now; // rAF 时间戳可能早于 boot 时刻 → 防负 dt
-    game.update(dt);
+    if (input.take('p')) { game.paused = !game.paused; hud.pause?.(game.paused); }
+    if (!game.paused) game.update(dt); else input.endFrame();
     renderer.render(game, dt);
-    hud.update(game);
+    hud.update(game, dt);
     frames++; fpsT += dt; if (fpsT > 0.5) { fps = frames / fpsT; frames = 0; fpsT = 0; fpsEl.textContent = `${fps.toFixed(0)} fps · ${canvas.width}×${canvas.height}`; }
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
   // 调试 / 自动化接口
-  window.MECHA = { game, renderer, assets, exportProcedural, obstacleStack, setView: (i) => game.cam.setView(i), get fps() { return fps; } };
+  window.MECHA = { game, renderer, assets, catalog, exportProcedural, obstacleStack, setView: (i) => game.cam.setView(i), get fps() { return fps; } };
 }
 boot().catch((e) => { console.error(e); document.getElementById('loading').textContent = '加载失败：' + e.message; });

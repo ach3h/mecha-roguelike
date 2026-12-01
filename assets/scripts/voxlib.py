@@ -60,6 +60,8 @@ class Vol:
             Z = int(self.zs[-1])
         self.W, self.H, self.Z = W, H, Z
         self.m = np.zeros((Z, H, W), np.uint8)
+        self.t = np.zeros((Z, H, W), np.uint8)   # optional part tag per voxel (v0.2 --split-parts)
+        self.tag = 0
 
     def zr(self, z0, z1):
         """design layer range -> real layer range (inclusive)."""
@@ -94,6 +96,7 @@ class Vol:
                 sl[sl > 0] = mat
             else:
                 sl[...] = mat
+                self.t[za:zb, ya:yb, xa:xb] = self.tag
 
     def paint(self, *a, **k):
         k['only_filled'] = True
@@ -106,6 +109,8 @@ class Vol:
             mask = ((xx - cx) / rx) ** 2 + ((yy - c) / ry) ** 2 + ((zz - cz) / rz) ** 2 <= 1.0
             if only_filled:
                 mask &= self.m > 0
+            else:
+                self.t[mask] = self.tag
             self.m[mask] = mat
 
     def cyl(self, cx, cy, r, z0, z1, mat, mirror=False):
@@ -115,6 +120,7 @@ class Vol:
             mask = (xx + 0.5 - cx) ** 2 + (yy + 0.5 - c) ** 2 <= r * r
             for z in range(max(0, z0), min(self.Z, z1 + 1)):
                 self.m[z][mask] = mat
+                self.t[z][mask] = self.tag
 
     def line(self, p0, p1, mat, thick=0, mirror=False):
         """3-D voxel line (inclusive), optional cubic thickness."""

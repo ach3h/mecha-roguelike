@@ -1,0 +1,277 @@
+{
+ "canvases": {
+  "legs": {
+   "size": [
+    48,
+    48
+   ],
+   "pivot": [
+    24,
+    24
+   ]
+  },
+  "torso": {
+   "size": [
+    48,
+    48
+   ],
+   "pivot": [
+    24,
+    24
+   ]
+  },
+  "head": {
+   "size": [
+    16,
+    16
+   ],
+   "pivot": [
+    8,
+    8
+   ]
+  },
+  "backpack": {
+   "size": [
+    24,
+    32
+   ],
+   "pivot": [
+    20,
+    16
+   ]
+  },
+  "arm": {
+   "size": [
+    32,
+    24
+   ],
+   "pivot": [
+    8,
+    12
+   ]
+  }
+ },
+ "sockets": {
+  "shoulderR": [
+   26,
+   35,
+   8
+  ],
+  "shoulderL": [
+   26,
+   13,
+   8
+  ],
+  "head": [
+   27,
+   24,
+   14
+  ],
+  "back": [
+   13,
+   24,
+   5
+  ]
+ },
+ "compose": {
+  "canvas": [
+   64,
+   64
+  ],
+  "pivot": [
+   32,
+   32
+  ],
+  "scale": 0.5,
+  "mountZ": "legs.mountLayer × 0.5 (+hoverZ×0.5)",
+  "torso": "(x+8, y+8, z)",
+  "head": "(x−8+hx+8, y−8+hy+8, z+hz)  hx,hy,hz = sockets.head",
+  "backpack": "(x−20+bx+8, y−16+by+8, z+bz−pivotLayer)",
+  "rightArm": "(x−8+sx+8, y−12+sy+8, z+sz−pivotLayer)",
+  "leftArm": "same as right with y := 23−y, socket = shoulderL",
+  "bakeOrder": [
+   "backpack",
+   "torso",
+   "leftArm",
+   "rightArm",
+   "head"
+  ],
+  "muzzleWorld": "[(sx+ax−8−24)·0.5, (sy+ay2−12−24)·0.5, (sz−pivotLayer+az)·0.5]; ay2 = ay (right hand) or 23−ay (left hand)"
+ },
+ "validation": {
+  "checked": 1088,
+  "floating": [],
+  "legsSeatFail": [],
+  "overlapPairs": 47,
+  "overlapVoxelsMax": 130,
+  "overlapTop": [
+   [
+    "torso_vanguard_core+rightArm:arm_gatling#0",
+    130
+   ],
+   [
+    "torso_vanguard_core+rightArm:arm_gatling#1",
+    130
+   ],
+   [
+    "torso_vanguard_core+leftArm:arm_gatling#0",
+    109
+   ],
+   [
+    "torso_vanguard_core+leftArm:arm_gatling#1",
+    109
+   ],
+   [
+    "torso_bulwark_frame+rightArm:arm_riot_shield#0",
+    104
+   ],
+   [
+    "torso_vanguard_core+rightArm:arm_riot_shield#0",
+    77
+   ],
+   [
+    "torso_reactor_core+rightArm:arm_gatling#0",
+    76
+   ],
+   [
+    "torso_reactor_core+rightArm:arm_gatling#1",
+    76
+   ],
+   [
+    "torso_reactor_core+leftArm:arm_gatling#0",
+    76
+   ],
+   [
+    "torso_reactor_core+leftArm:arm_gatling#1",
+    76
+   ],
+   [
+    "torso_vanguard_core+leftArm:arm_riot_shield#0",
+    62
+   ],
+   [
+    "torso_bulwark_frame+leftArm:arm_gatling#0",
+    54
+   ],
+   [
+    "torso_bulwark_frame+leftArm:arm_gatling#1",
+    54
+   ],
+   [
+    "torso_vanguard_core+rightArm:arm_riot_shield#1",
+    54
+   ],
+   [
+    "torso_vanguard_core+rightArm:arm_scatter_cannon#0",
+    50
+   ]
+  ],
+  "components": {
+   "torso_bulwark_frame": [
+    1
+   ],
+   "head_bulwark_emp": [
+    1
+   ],
+   "pack_bulwark_jet": [
+    1
+   ],
+   "arm_riot_shield": [
+    1,
+    1
+   ],
+   "arm_gatling": [
+    1,
+    1
+   ],
+   "legs_bulwark_stabilizer": [
+    1
+   ],
+   "torso_vanguard_core": [
+    1
+   ],
+   "head_vanguard_scanner": [
+    1
+   ],
+   "pack_vanguard_vector": [
+    1
+   ],
+   "arm_micro_missile": [
+    1
+   ],
+   "arm_pulse_rifle": [
+    1
+   ],
+   "legs_vanguard_biped": [
+    1
+   ],
+   "torso_wraith_shell": [
+    1
+   ],
+   "head_wraith_phantom": [
+    1
+   ],
+   "pack_wraith_drones": [
+    1,
+    1
+   ],
+   "arm_hf_blade": [
+    1,
+    1
+   ],
+   "arm_lance_beam": [
+    1
+   ],
+   "legs_wraith_digitigrade": [
+    1
+   ],
+   "legs_skimmer_hover": [
+    1
+   ],
+   "torso_reactor_core": [
+    1,
+    1
+   ],
+   "head_tactical_salvo": [
+    1,
+    1
+   ],
+   "head_chrono_core": [
+    1
+   ],
+   "arm_scatter_cannon": [
+    1
+   ],
+   "pack_missile_nest": [
+    1,
+    1
+   ]
+  },
+  "identity": {
+   "A": {
+    "vs_v02_variant": 0,
+    "vs_v01_upper": 536,
+    "upperLayers": 22,
+    "outside48": 0
+   },
+   "B": {
+    "vs_v02_variant": 0,
+    "vs_v01_upper": 1192,
+    "upperLayers": 25,
+    "outside48": 0
+   },
+   "C": {
+    "vs_v02_variant": 0,
+    "vs_v01_upper": 576,
+    "upperLayers": 24,
+    "outside48": 0
+   }
+  },
+  "note": "重叠体素按 bakeOrder 后者覆盖（策划 §1.3 同层绘制顺序），不产生悬空；所有子部件与身体至少 1 个面接触"
+ },
+ "deviations": [
+  "arm_gatling: 88 voxels outside its (32, 24) canvas (upper x17–17 y34–44) kept on torso_bulwark_frame (same pixels, no visual change)",
+  "pack_vanguard_vector: 48 voxels outside its (24, 32) canvas (upper x17–17 y18–29) kept on torso_vanguard_core (same pixels, no visual change)",
+  "pack_wraith_drones: 40 voxels outside its (24, 32) canvas (upper x17–18 y19–28) kept on torso_wraith_shell (same pixels, no visual change)"
+ ]
+}

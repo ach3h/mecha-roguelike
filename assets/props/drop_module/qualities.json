@@ -1,0 +1,37 @@
+{
+ "_doc": "品质色 = parts_catalog.json rarityTiers（运行时品质描边 / 发光调色 / 光柱 / 地面光圈共用）",
+ "qualities": {
+  "common": {
+   "name": "普通",
+   "color": "#C9CED6",
+   "glow": "#E8ECF2",
+   "beamHeight": 0,
+   "groundRingRadius": 12,
+   "src": "props/drop_module/common/slices.png"
+  },
+  "rare": {
+   "name": "精良",
+   "color": "#3EA8FF",
+   "glow": "#9FD8FF",
+   "beamHeight": 40,
+   "groundRingRadius": 14,
+   "src": "props/drop_module/rare/slices.png"
+  },
+  "epic": {
+   "name": "史诗",
+   "color": "#B04BFF",
+   "glow": "#E0B3FF",
+   "beamHeight": 64,
+   "groundRingRadius": 16,
+   "src": "props/drop_module/epic/slices.png"
+  },
+  "legendary": {
+   "name": "传说",
+   "color": "#FFB020",
+   "glow": "#FFE08A",
+   "beamHeight": 96,
+   "groundRingRadius": 18,
+   "src": "props/drop_module/legendary/slices.png"
+  }
+ }
+}

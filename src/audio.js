@@ -24,7 +24,7 @@ export class Sfx {
     const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + attack); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g); g.connect(this.master); o.start(t); o.stop(t + dur + 0.05);
   }
-  gun() { if (!this.ok('gun', 0.04)) return; const t = this.ctx.currentTime; this.noise(t, 0.09, { type: 'bandpass', f0: 3200, f1: 600, q: 0.9, gain: 0.35 }); this.tone(t, 0.07, { type: 'square', f0: 210 + Math.random() * 30, f1: 60, gain: 0.18 }); }
+  gun(vol = 1) { if (!this.ok('gun', 0.04)) return; const t = this.ctx.currentTime; this.noise(t, 0.09, { type: 'bandpass', f0: 3200, f1: 600, q: 0.9, gain: 0.35 * vol }); this.tone(t, 0.07, { type: 'square', f0: 210 + Math.random() * 30, f1: 60, gain: 0.18 }); }
   enemyGun(heavy) { if (!this.ok('egun', 0.05)) return; const t = this.ctx.currentTime; this.noise(t, heavy ? 0.22 : 0.14, { f0: heavy ? 900 : 2400, f1: 120, gain: 0.22 }); this.tone(t, 0.12, { type: 'sawtooth', f0: heavy ? 140 : 520, f1: 50, gain: 0.1 }); }
   charge() { if (!this.ok('charge', 0.3)) return; const t = this.ctx.currentTime; this.tone(t, 0.9, { type: 'sine', f0: 300, f1: 1400, gain: 0.06, attack: 0.3 }); }
   jet() { if (!this.ok('jet', 0.15)) return; const t = this.ctx.currentTime; this.noise(t, 0.45, { type: 'bandpass', f0: 600, f1: 2600, q: 0.7, gain: 0.4, attack: 0.02 }); this.tone(t, 0.3, { type: 'sawtooth', f0: 90, f1: 220, gain: 0.08 }); }
@@ -41,4 +41,26 @@ export class Sfx {
   pounce() { if (!this.ok('pounce', 0.1)) return; const t = this.ctx.currentTime; this.tone(t, 0.15, { type: 'sawtooth', f0: 300, f1: 900, gain: 0.08 }); }
   hurt() { if (!this.ok('hurt', 0.08)) return; const t = this.ctx.currentTime; this.tone(t, 0.25, { type: 'sawtooth', f0: 320, f1: 70, gain: 0.25 }); this.noise(t, 0.18, { f0: 1200, f1: 200, gain: 0.3 }); }
   wave() { if (!this.ok('wave', 0.5)) return; const t = this.ctx.currentTime; [0, 0.12, 0.24].forEach((d, i) => this.tone(t + d, 0.18, { type: 'square', f0: 330 * (1 + i * 0.26), f1: 330 * (1 + i * 0.26), gain: 0.08 })); }
+  // ---- v0.2 武器 / 技能 / 背包 / 空投 ----
+  shotgun() { if (!this.ok('shotgun', 0.08)) return; const t = this.ctx.currentTime; this.noise(t, 0.28, { f0: 3000, f1: 120, gain: 0.6, attack: 0.002 }); this.tone(t, 0.18, { type: 'square', f0: 120, f1: 40, gain: 0.3 }); }
+  laser(k = 1) { if (!this.ok('laser', 0.12)) return; const t = this.ctx.currentTime; this.tone(t, 0.14, { type: 'sawtooth', f0: 900 + 600 * k, f1: 1300 + 500 * k, gain: 0.05 + 0.04 * k }); }
+  missile() { if (!this.ok('missile', 0.05)) return; const t = this.ctx.currentTime; this.noise(t, 0.35, { type: 'bandpass', f0: 900, f1: 2800, q: 0.7, gain: 0.22, attack: 0.01 }); this.tone(t, 0.2, { type: 'sawtooth', f0: 200, f1: 520, gain: 0.06 }); }
+  boom() { this.explode(false); }
+  lock(n = 1) { if (!this.ok('lock', 0.06)) return; const t = this.ctx.currentTime; this.tone(t, 0.06, { type: 'square', f0: 1200 + n * 160, f1: 1200 + n * 160, gain: 0.07 }); }
+  slash(stage = 0) { if (!this.ok('slash', 0.05)) return; const t = this.ctx.currentTime; this.noise(t, 0.16 + stage * 0.04, { type: 'bandpass', f0: 5200 - stage * 900, f1: 1500, q: 1.2, gain: 0.32 }); this.tone(t, 0.12, { type: 'sine', f0: 1600 + stage * 300, f1: 500, gain: 0.06 }); }
+  bash() { if (!this.ok('bash', 0.1)) return; const t = this.ctx.currentTime; this.tone(t, 0.18, { type: 'square', f0: 160, f1: 50, gain: 0.35 }); this.noise(t, 0.15, { f0: 1800, f1: 200, gain: 0.35 }); }
+  shieldUp() { if (!this.ok('shUp', 0.15)) return; const t = this.ctx.currentTime; this.tone(t, 0.2, { type: 'sine', f0: 400, f1: 900, gain: 0.1 }); }
+  shieldHit() { if (!this.ok('shHit', 0.05)) return; const t = this.ctx.currentTime; this.tone(t, 0.1, { type: 'triangle', f0: 2200, f1: 1500, gain: 0.12 }); this.noise(t, 0.06, { type: 'highpass', f0: 6000, f1: 3500, gain: 0.12 }); }
+  shieldBreak() { if (!this.ok('shBrk', 0.2)) return; const t = this.ctx.currentTime; [0, 0.04, 0.09].forEach((d, i) => this.tone(t + d, 0.2, { type: 'triangle', f0: 1800 - i * 400, f1: 300, gain: 0.12 })); this.noise(t, 0.3, { type: 'highpass', f0: 4000, f1: 900, gain: 0.25 }); }
+  overheat() { if (!this.ok('ovh', 0.5)) return; const t = this.ctx.currentTime; this.noise(t, 0.5, { type: 'highpass', f0: 3000, f1: 6000, gain: 0.18, attack: 0.05 }); this.tone(t, 0.3, { type: 'square', f0: 220, f1: 180, gain: 0.06 }); }
+  scan() { if (!this.ok('scan', 0.3)) return; const t = this.ctx.currentTime; this.tone(t, 0.5, { type: 'sine', f0: 600, f1: 2400, gain: 0.08, attack: 0.02 }); }
+  emp() { if (!this.ok('emp', 0.3)) return; const t = this.ctx.currentTime; this.tone(t, 0.6, { type: 'sawtooth', f0: 2000, f1: 60, gain: 0.2 }); this.noise(t, 0.6, { type: 'bandpass', f0: 4000, f1: 300, q: 0.5, gain: 0.35 }); }
+  decoy() { if (!this.ok('decoy', 0.3)) return; const t = this.ctx.currentTime; [0, 0.07, 0.14].forEach((d, i) => this.tone(t + d, 0.12, { type: 'sine', f0: 880 + i * 220, f1: 880 + i * 220, gain: 0.07 })); }
+  chrono() { if (!this.ok('chrono', 0.3)) return; const t = this.ctx.currentTime; this.tone(t, 0.9, { type: 'sine', f0: 900, f1: 120, gain: 0.14, attack: 0.03 }); }
+  dash() { if (!this.ok('dash', 0.1)) return; const t = this.ctx.currentTime; this.noise(t, 0.22, { type: 'bandpass', f0: 2400, f1: 700, q: 0.8, gain: 0.35, attack: 0.005 }); }
+  drone() { if (!this.ok('drone', 0.2)) return; const t = this.ctx.currentTime; this.tone(t, 0.25, { type: 'square', f0: 700, f1: 1400, gain: 0.05 }); }
+  equip() { if (!this.ok('equip', 0.1)) return; const t = this.ctx.currentTime; this.tone(t, 0.07, { type: 'square', f0: 300, f1: 200, gain: 0.15 }); this.tone(t + 0.06, 0.12, { type: 'triangle', f0: 1200, f1: 1800, gain: 0.12 }); this.noise(t, 0.06, { type: 'highpass', f0: 5000, f1: 3000, gain: 0.12 }); }
+  chestIncoming() { if (!this.ok('cInc', 1)) return; const t = this.ctx.currentTime; [0, 0.3, 0.6].forEach((d) => this.tone(t + d, 0.18, { type: 'square', f0: 990, f1: 990, gain: 0.06 })); }
+  chestLand() { if (!this.ok('cLand', 0.3)) return; this.slam(0.8); }
+  chestOpen() { if (!this.ok('cOpen', 0.3)) return; const t = this.ctx.currentTime; this.noise(t, 0.3, { f0: 2400, f1: 300, gain: 0.35 }); [0, 0.08, 0.16, 0.24].forEach((d, i) => this.tone(t + d, 0.16, { type: 'triangle', f0: 660 * (1 + i * 0.25), f1: 660 * (1 + i * 0.25), gain: 0.08 })); }
 }

@@ -1,0 +1,70 @@
+{
+ "_doc": "4 行 = common / rare / epic / legendary（catalog rarityTiers 颜色），8 列 = 帧。1 px = 1 世界单位，按世界尺寸绘制；地面圈为俯视正圆，运行时按视角压扁。",
+ "rows": [
+  "common",
+  "rare",
+  "epic",
+  "legendary"
+ ],
+ "frames": 8,
+ "beam": {
+  "src": "vfx/rarity/beam_strip.png",
+  "frameW": 12,
+  "frameH": 104,
+  "anchor": [
+   6,
+   103
+  ],
+  "fps": 10,
+  "heights": {
+   "common": 0,
+   "rare": 40,
+   "epic": 64,
+   "legendary": 96
+  }
+ },
+ "groundRing": {
+  "src": "vfx/rarity/ground_ring_strip.png",
+  "frameW": 44,
+  "frameH": 44,
+  "anchor": [
+   22,
+   22
+  ],
+  "fps": 9.6,
+  "radius": {
+   "common": 12,
+   "rare": 14,
+   "epic": 16,
+   "legendary": 18
+  }
+ },
+ "hoverHalo": {
+  "src": "vfx/rarity/hover_halo_strip.png",
+  "frameW": 28,
+  "frameH": 28,
+  "anchor": [
+   14,
+   14
+  ],
+  "fps": 8
+ },
+ "colors": {
+  "common": {
+   "color": "#C9CED6",
+   "glow": "#E8ECF2"
+  },
+  "rare": {
+   "color": "#3EA8FF",
+   "glow": "#9FD8FF"
+  },
+  "epic": {
+   "color": "#B04BFF",
+   "glow": "#E0B3FF"
+  },
+  "legendary": {
+   "color": "#FFB020",
+   "glow": "#FFE08A"
+  }
+ }
+}
