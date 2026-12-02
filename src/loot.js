@@ -11,8 +11,9 @@ const RARE_PLUS = (r) => catalog.tierList.indexOf(r) >= 1;
 export const LootMixin = {
   resetLoot() {
     const C = catalog.data.crate;
-    this.chests = []; this.loot = []; this.nearLoot = null; this.nearChest = null; this.lootPick = 0;
+    this.chests = []; this.loot = []; this.nearLoot = null; this.nearChest = null; this.lootPick = 0; this.chestSelect = null;
     this.chestTimer = this.crateFirstAt ?? C.firstSpawnAt; this.swapCd = 0; this.chestsSpawned = 0; this.chestsOpened = 0; this.swaps = 0; this.pity = 0; this.waveCrateGiven = 0;
+    this.hud?.hideChestPick?.();
   },
   /** 落点：距玩家 120–520u，距场地边 ≥ 64，离 h>16 障碍 ≥ 28，不与其他宝箱重叠 */
   findChestSpot() {
@@ -84,14 +85,76 @@ export const LootMixin = {
     this.p({ type: 'ring', x: c.x, y: c.y, z: 0.5, r0: 4, r1: 46, life: 0.4, col: '255,194,74' });
     this.sparks(c.x, c.y, 8, 22, null, 240, 240);
     let rarePlus = false;
+    const parts = [];
     for (let i = 0; i < n; i++) {
       const pity = !rarePlus && i === n - 1 && this.pity >= D.pity.cratesWithoutRarePlus;
       const part = this.forcedDrops?.shift() || rollDrop(w, { equip: this.player.equip, minRarity: pity ? D.pity.guarantee : null });
       if (RARE_PLUS(part.rarity)) rarePlus = true;
-      const a = Math.atan2(this.player.y - c.y, this.player.x - c.x) + (i - (n - 1) / 2) * 1.0 + rand(-0.3, 0.3);
-      this.dropPart(part, c.x, c.y, 10, a, rand(45, 70));
+      parts.push(part);
     }
     this.pity = rarePlus ? 0 : this.pity + 1;
+    this.beginChestSelect(c, parts);
+  },
+  /** 开箱选择：弹出零件面板并冻结战斗，选完 / 丢弃 / 关闭后恢复 */
+  beginChestSelect(c, parts) {
+    if (!parts?.length) return;
+    if (this.chestSelect) { this.chestSelect.items.push(...parts); this.hud?.refreshChestPick?.(this); return; }
+    this.chestSelect = { chestId: c?.id, x: c?.x ?? this.player.x, y: c?.y ?? this.player.y, items: parts.slice(), pick: 0 };
+    this.hitstop = 0;
+    if (this.cam) { this.cam.trauma = 0; this.cam.shakeX = this.cam.shakeY = this.cam.shVX = this.cam.shVY = 0; }
+    this.input.clearGameplay?.();
+    this.hud?.showChestPick?.(this);
+  },
+  cycleChestPick(d = 1) {
+    const S = this.chestSelect; if (!S?.items.length) return;
+    S.pick = (S.pick + d + S.items.length) % S.items.length;
+    this.hud?.refreshChestPick?.(this);
+  },
+  chestPickPart() { return this.chestSelect?.items[this.chestSelect.pick] || null; },
+  updateChestSelect() {
+    const S = this.chestSelect, inp = this.input; if (!S) return;
+    const wh = inp.takeWheel(); if (wh) this.cycleChestPick(wh);
+    if (inp.take('tab') || inp.take('arrowright') || inp.take('arrowdown')) this.cycleChestPick(1);
+    if (inp.take('arrowleft') || inp.take('arrowup')) this.cycleChestPick(-1);
+    const part = this.chestPickPart();
+    if ((inp.take('f') || inp.take('enter')) && part) this.chooseChestPart(isWeapon(part) ? 'right_arm' : part.slot);
+    if (inp.take('g') && part && isWeapon(part)) this.chooseChestPart('left_arm');
+    if (inp.take('q') || inp.take('delete')) this.discardChestPart();
+    if (inp.take('escape') || inp.take('backspace')) this.closeChestSelect();
+  },
+  chooseChestPart(hand = 'right_arm') {
+    const S = this.chestSelect, part = this.chestPickPart();
+    if (!S || !part || this.player.dead) return false;
+    const ok = this.equipPart(part, hand, { ignoreSwapCd: true });
+    if (!ok) return false;
+    S.items.splice(S.pick, 1);
+    if (S.pick >= S.items.length) S.pick = Math.max(0, S.items.length - 1);
+    if (!S.items.length) this.closeChestSelect();
+    else this.hud?.refreshChestPick?.(this);
+    return true;
+  },
+  discardChestPart() {
+    const S = this.chestSelect, part = this.chestPickPart();
+    if (!S || !part) return false;
+    this.ejectChestPart(part, S);
+    S.items.splice(S.pick, 1);
+    if (S.pick >= S.items.length) S.pick = Math.max(0, S.items.length - 1);
+    if (!S.items.length) this.closeChestSelect();
+    else this.hud?.refreshChestPick?.(this);
+    return true;
+  },
+  ejectChestPart(part, S) {
+    const i = S.items.indexOf(part), n = Math.max(1, S.items.length);
+    const a = Math.atan2(this.player.y - S.y, this.player.x - S.x) + (i - (n - 1) / 2) * 1.0 + rand(-0.3, 0.3);
+    this.dropPart(part, S.x, S.y, 10, a, rand(45, 70));
+  },
+  closeChestSelect() {
+    const S = this.chestSelect; if (!S) return;
+    for (const part of S.items) this.ejectChestPart(part, S);
+    this.chestSelect = null;
+    this._resumeClock = true;
+    this.input.clearGameplay?.();
+    this.hud?.hideChestPick?.();
   },
   /** 地面零件：抛物线弹跳落地 → 悬浮自转 + 品质光柱/地环（寿命 45s，最后 5s 闪烁） */
   dropPart(part, x, y, z = 6, ang = Math.random() * TAU, sp = 60, vz = 220, removed = false) {
@@ -131,12 +194,11 @@ export const LootMixin = {
   cycleLootTarget(d = 1) { if (this.nearList?.length > 1) this.lootPick = (this.lootPick + d + this.nearList.length) % this.nearList.length; },
   /** 武器装哪只手：F = 右手 / G = 左手；触屏推荐较弱的一只 */
   weakerHand() { const E = this.player.equip; return weaponDps(E.left_arm) <= weaponDps(E.right_arm) ? 'left_arm' : 'right_arm'; },
-  /** 一键换装：新零件立即生效，旧零件以“已拆下”留在地面（60s，可换回） */
-  swapLoot(l = this.nearLoot, hand = 'right_arm') {
-    if (!l || this.swapCd > 0 || this.player.dead) return false;
-    const p = this.player, part = l.part, slot = isWeapon(part) ? hand : part.slot, old = p.equip[slot];
+  /** 把零件装到对应槽（武器按 hand）；旧件以“已拆下”弹到身后。ignoreSwapCd 用于开箱面板一次选多件。 */
+  equipPart(part, hand = 'right_arm', { ignoreSwapCd = false } = {}) {
+    if (!part || this.player.dead || (!ignoreSwapCd && this.swapCd > 0)) return false;
+    const p = this.player, slot = isWeapon(part) ? hand : part.slot, old = p.equip[slot];
     p.equip[slot] = part;
-    this.loot = this.loot.filter((x) => x !== l);
     if (old) { const back = p.aim + Math.PI + rand(-0.5, 0.5); this.dropPart(old, p.x, p.y, p.z + 8, back, 50, 150, true); }
     this.applyLoadout('swap');
     p.partFlash[slot] = 0.35; p.flash = 0.033; p.flashWhite = 0.033;
@@ -147,6 +209,13 @@ export const LootMixin = {
     this.sfx.equip?.(); this.swapCd = catalog.data.crate.groundDrops.swapCooldown; this.swaps++;
     this.hud?.bounceSlot?.(slot);
     this.lastSwap = { slot, id: part.id, rarity: part.rarity, old: old?.id, t: this.time };
+    return true;
+  },
+  swapLoot(l = this.nearLoot, hand = 'right_arm') {
+    if (!l || this.swapCd > 0 || this.player.dead) return false;
+    const ok = this.equipPart(l.part, hand);
+    if (!ok) return false;
+    this.loot = this.loot.filter((x) => x !== l);
     this.nearLoot = null;
     return true;
   },

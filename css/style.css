@@ -159,3 +159,31 @@ body.touch canvas#view { cursor: default; }
   #banner { font-size: 24px; top: 30%; }
   #fps { display: none; }
 }
+
+
+/* ============ 开箱零件选择（暂停战斗） ============ */
+#chestPick { position: fixed; inset: 0; z-index: 7; display: flex; align-items: center; justify-content: center; background: rgba(8,9,12,.38); padding: 16px; }
+#chestPick .cp-panel { width: min(440px, 94vw); max-height: min(86vh, 640px); overflow: auto; padding: 12px 14px; background: rgba(10,14,22,.84); pointer-events: auto; }
+.cp-head { display: flex; align-items: center; gap: 8px; }
+.cp-head b { font-size: 13px; letter-spacing: .16em; color: #FFC24A; }
+.cp-pause { margin-left: auto; font-size: 10px; font-weight: 800; letter-spacing: .18em; color: rgba(232,238,245,.58); border: 1px solid rgba(160,200,230,.28); border-radius: 999px; padding: 2px 8px; }
+.cp-pause::before { content: '⏸ '; }
+#cpClose { margin-left: 2px; width: 28px; height: 28px; padding: 0; font-size: 16px; line-height: 1; color: var(--muted); }
+#cpList { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.cp-item { flex: 1 1 140px; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; cursor: pointer; background: rgba(6,9,14,.45); min-height: 52px; display: flex; gap: 8px; align-items: center; }
+.cp-item canvas { width: 36px; height: 36px; image-rendering: pixelated; flex: none; }
+.cp-item .nm { font-weight: 800; font-size: 12px; } .cp-item .sub { color: var(--muted); font-size: 10px; }
+.cp-item.on { border-color: #FFC24A; box-shadow: 0 0 0 1px #FFC24A inset; }
+#cpCompare { margin-top: 8px; font-size: 11px; }
+#cpCompare .cmp-grid { margin-top: 4px; }
+#cpActions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+#cpActions button { flex: 1 1 110px; min-height: 36px; font-weight: 800; }
+#cpEquipL, #cpEquipR, #cpEquip { border-color: rgba(255,194,74,.85); color: #ffe2a6; background: rgba(255,194,74,.12); }
+#cpDiscard, #cpLeave { color: var(--muted); }
+body.chest-pick #touch .stick, body.chest-pick #touch .tbtn { pointer-events: none; opacity: .28; }
+body.touch #chestPick .cp-panel { width: min(460px, 96vw); }
+@media (max-height: 500px) and (orientation: landscape) {
+  #chestPick { align-items: stretch; padding: 8px; }
+  #chestPick .cp-panel { max-height: 96vh; padding: 8px 10px; }
+  #cpActions button { min-height: 32px; }
+}

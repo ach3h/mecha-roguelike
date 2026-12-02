@@ -103,6 +103,13 @@ export class Game {
   // ---------------- 主更新 ----------------
   update(dt) {
     const inp = this.input;
+    // 开箱选择面板：冻结全部战斗模拟，只处理选择输入（F/G/Q/Esc）
+    if (this.chestSelect) {
+      if (inp.take('m')) this.hud?.toggleMute();
+      this.updateChestSelect();
+      inp.endFrame();
+      return;
+    }
     if (!(dt > 0)) return;
     // 全局按键（spec §4.1）：V / 1–3 视角 · Z/X 旋转 45°（Chase 下按住连续）· M 静音 · P 暂停（main.js）· R 重开（存活时长按 1s）· N 换套装（?debug=1）
     if (inp.take('v')) this.cam.cycle();
@@ -155,10 +162,12 @@ export class Game {
     else { this.deadT += dt; if (this.deadT > 1.1 && !this.gameOver) { this.gameOver = true; this.hud?.gameOver(true, this); } }
     this.updateWaves(dt);
     this.updateChests(dt);
+    if (this.chestSelect) { inp.endFrame(); return; }
     this.updateLoot(dt);
     const wh = inp.takeWheel(); if (wh) this.cycleLootTarget(wh);
     if (inp.take('f') && !p.dead) this.interact('right_arm');
     if (inp.take('g') && !p.dead) this.interact('left_arm');
+    if (this.chestSelect) { inp.endFrame(); return; }
     for (const e of this.enemies) this.updateEnemy(e, edt);
     this.separate();
     this.enemies = this.enemies.filter((e) => !e.removed);

@@ -48,7 +48,7 @@
 <div id="help" class="glass hidden">
   <b>桌面</b> WASD 移动 · 鼠标瞄准 · <b>LMB</b> 左手 / <b>RMB</b> 右手（<b>L</b> 切换联动：LMB 同时开两手远程）· <b>Space</b> 腿部跳跃（喷射背包空中按住 = 推力，z≤72）· <b>Shift</b> 背包技能 · <b>E</b>/Q 头部技能（导弹齐射头：按住锁定、松开发射）· <b>C</b> 空中俯冲重击 · <b>F</b> 拾取 / 换装（武器 → 右手）· <b>G</b> 武器 → 左手 · 滚轮 切换拾取目标 · <b>Z/X</b> 旋转镜头 · V / 1 / 2 / 3 视角 · M 静音 · P 暂停 · 长按 R 重开<br>
   <b>手机</b> 左摇杆移动 · 右摇杆瞄准（推过半自动开火 / 自动锁定 / 近身自动挥刀）· JUMP · PACK 背包 · SKILL 技能（按住锁定）· L-ARM / R-ARM 按住使用（举盾）· SLAM 俯冲 · 靠近零件：装左手 / 装右手 / 换装<br>
-  <b>空投</b> 宝箱首投 25s、之后 35–45s；射击打爆或靠近停留 0.8s 开启；零件按品质发光（普通 / 精良 / 史诗 / 传说）。
+  <b>空投</b> 宝箱首投 25s、之后 35–45s；射击打爆或靠近停留 0.8s 开启；开箱后游戏暂停并弹出零件选择（<b>F</b> 换装 / 换右手，<b>G</b> 换左手，<b>Q</b> 丢到地上，<b>Esc</b> 关闭），选完后继续；未选择的零件会留在地面，按品质发光（普通 / 精良 / 史诗 / 传说）。
 </div>
 
 <!-- 对比浮卡：当前 vs 地面（↑ 绿 / ↓ 红）；武器同时对比左右手 -->
@@ -57,6 +57,26 @@
   <div id="cmpAff"></div>
   <div id="cmpBody"></div>
   <div id="cmpHint"></div>
+</div>
+
+<!-- 开箱零件选择：打开时暂停战斗，换装 / 丢弃 / 关闭后继续 -->
+<div id="chestPick" class="hidden">
+  <div class="cp-panel glass">
+    <div class="cp-head">
+      <b>补给零件</b>
+      <span class="cp-pause">已暂停</span>
+      <button id="cpClose" type="button" title="关闭并留下 (Esc)">×</button>
+    </div>
+    <div id="cpList"></div>
+    <div id="cpCompare"></div>
+    <div id="cpActions">
+      <button id="cpEquipL" type="button">装左手 · G</button>
+      <button id="cpEquipR" type="button">装右手 · F</button>
+      <button id="cpEquip" type="button">换装 · F</button>
+      <button id="cpDiscard" type="button">丢弃 · Q</button>
+      <button id="cpLeave" type="button">留下并继续 · Esc</button>
+    </div>
+  </div>
 </div>
 
 <div id="touch">

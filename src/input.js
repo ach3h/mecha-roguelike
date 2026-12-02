@@ -34,6 +34,22 @@ export class Input {
   takeUp(k) { if (this.released.has(k)) { this.released.delete(k); return true; } return false; }
   takeWheel() { const w = this.wheel; this.wheel = 0; return w; }
   endFrame() { this.pressed.clear(); this.released.clear(); this.mouse.lp = this.mouse.rp = false; }
+  /** 开箱暂停进出时清掉滞留的移动 / 开火 / 触屏状态，避免恢复首帧继续冲或开枪 */
+  clearGameplay() {
+    const keep = new Set(['m', 'p']);
+    for (const k of [...this.keys]) { if (!keep.has(k)) { this.keys.delete(k); this.released.add(k); } }
+    for (const k of [...this.pressed]) if (!keep.has(k)) this.pressed.delete(k);
+    this.mouse.down = this.mouse.l = this.mouse.r = this.mouse.lp = this.mouse.rp = false;
+    this.touch = { move: [0, 0], aim: [0, 0], aimOn: false, aimMag: 0, jump: false, larm: false, rarm: false, skill: false };
+    this.wheel = 0;
+    for (const id of ['stickL', 'stickR']) {
+      const el = document.getElementById(id); if (!el) continue;
+      el.classList.remove('active', 'firing'); el.style.setProperty('--mag', '0');
+      const knob = el.querySelector('.knob'), dir = el.querySelector('.dir');
+      if (knob) knob.style.transform = ''; if (dir) dir.style.opacity = '0';
+    }
+    for (const id of ['btnJump', 'btnSlam', 'btnPack', 'btnSkill', 'btnLArm', 'btnRArm']) document.getElementById(id)?.classList.remove('on');
+  }
   moveVec() {
     let x = 0, y = 0;
     if (this.keys.has('a') || this.keys.has('arrowleft')) x -= 1;

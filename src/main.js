@@ -45,8 +45,9 @@ async function boot() {
   let last = performance.now(), fpsT = 0, frames = 0, fps = 60;
   const fpsEl = document.getElementById('fps');
   const frame = (now) => {
+    if (game._resumeClock) { last = now; game._resumeClock = false; } // 从开箱选择 / P 暂停恢复时丢掉这一帧的跨度，避免 dt 跳变
     const dt = Math.max(0, Math.min(1 / 30, (now - last) / 1000)); last = now; // rAF 时间戳可能早于 boot 时刻 → 防负 dt
-    if (input.take('p')) { game.paused = !game.paused; hud.pause?.(game.paused); }
+    if (input.take('p') && !game.chestSelect) { game.paused = !game.paused; hud.pause?.(game.paused); if (!game.paused) game._resumeClock = true; }
     if (!game.paused) game.update(dt); else input.endFrame();
     renderer.render(game, dt);
     hud.update(game, dt);

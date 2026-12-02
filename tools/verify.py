@@ -198,33 +198,33 @@ def main():
             R['hud'] = ev(pg, HUD_JS)
             pg.screenshot(path=f'{OUT}/v02-01-hud-combat.png'); pg.mouse.up(button='left'); pg.mouse.up(button='right')
 
-            # ---- 02 空投：裂纹 4 态 + 品质光柱掉落 + 对比卡 + 换装 ----
+            # ---- 02 空投：裂纹 4 态 + 开箱选择暂停 + 换装后恢复 ----
             clear(pg); ev(pg, 'MECHA.game.applyPreset("A", true); MECHA.game.chests = []; MECHA.game.loot = []')
-            flow = ev(pg, '''async () => { const P = await import('/src/parts.js'); const g = MECHA.game, p = g.player; p.x = HOME[0]; p.y = HOME[1]; p.aim = -0.5;
+            flow = ev(pg, """async () => { const P = await import('/src/parts.js'); const g = MECHA.game, p = g.player; p.x = HOME[0]; p.y = HOME[1]; p.aim = -0.5;
               const c0 = g.spawnChest([p.x + 50, p.y - 40]); const out = { incoming: c0.state, warnT: c0.T };
               await new Promise(r => setTimeout(r, (c0.T + 0.4) * 1000)); out.landed = c0.state; out.zAfterLand = c0.z;
-              const mk = (dx, dy, hp) => { const c = g.spawnChest([p.x + dx, p.y + dy]); c.t = c.T; c.z = 0; return c; };
+              const mk = (dx, dy) => { const c = g.spawnChest([p.x + dx, p.y + dy]); c.t = c.T; c.z = 0; return c; };
               const c1 = mk(-60, -55), c2 = mk(-20, -75), c3 = mk(25, -85);
               await new Promise(r => setTimeout(r, 300));
               g.damageChest(c1, c1.maxHp * 0.4); g.damageChest(c2, c2.maxHp * 0.75);
               out.hpStates = [c0, c1, c2].map(c => Math.round(c.hp / c.maxHp * 100) + '%');
+              const e = g.spawnEnemy('ripper', [p.x + 80, p.y - 60]); e.state = 'live'; e.z = 0; e.vz = 0;
               g.forcedDrops = [P.makePart('arm_lance_beam', 'legendary'), P.makePart('torso_wraith_shell', 'epic')];
               g.openChest(c3, 'test'); out.opened = c3.opened;
-              const c4 = mk(70, 10); g.forcedDrops = [P.makePart('head_chrono_core', 'rare'), P.makePart('legs_skimmer_hover', 'common')]; g.openChest(c4, 'test');
-              await new Promise(r => setTimeout(r, 1600));
-              out.loot = g.loot.map(l => l.part.id + ':' + l.part.rarity + (l.rest ? ':rest' : ''));
-              const L = g.loot.find(l => l.part.id === 'arm_lance_beam'); p.x = L.x - 10; p.y = L.y + 6; p.aim = -1.2;
-              return out; }''')
-            ev(pg, 'MECHA.setView(2)'); pg.mouse.move(640, 200); pg.wait_for_timeout(500)
-            flow['compareVisible'] = ev(pg, "!document.getElementById('compare').classList.contains('hidden')")
-            flow['compareRows'] = ev(pg, "[...document.querySelectorAll('#cmpBody .up')].length + ' up / ' + [...document.querySelectorAll('#cmpBody .dn')].length + ' down'")
-            flow['compareHint'] = ev(pg, "document.getElementById('cmpHint').textContent")
+              out.snap = { time: g.time, chestTimer: g.chestTimer, waveBreak: g.waveBreak, px: p.x, py: p.y, ex: e.x, ey: e.y };
+              return out; }""")
+            ev(pg, 'MECHA.setView(2)'); pg.mouse.move(640, 200); pg.wait_for_timeout(800)
+            flow['chestPickVisible'] = ev(pg, "!document.getElementById('chestPick').classList.contains('hidden')")
+            flow['pausedFreeze'] = ev(pg, "(b) => { const g = MECHA.game, p = g.player, e = g.enemies[0]; return { time: g.time, chestTimer: g.chestTimer, ex: e && e.x, ey: e && e.y, px: p.x, py: p.y, selecting: !!g.chestSelect, frozen: !!b && g.time === b.time && g.chestTimer === b.chestTimer && e && e.x === b.ex && e.y === b.ey && !!g.chestSelect }; }", flow.get('snap'))
+            flow['compareRows'] = ev(pg, "[...document.querySelectorAll('#cpCompare .up')].length + ' up / ' + [...document.querySelectorAll('#cpCompare .dn')].length + ' down'")
+            flow['chestPickPause'] = ev(pg, "document.querySelector('#chestPick .cp-pause')?.textContent || ''")
             pg.screenshot(path=f'{OUT}/v02-02-chest-loot-compare.png')
-            ev(pg, 'MECHA.setView(1)'); pg.keyboard.press('g'); pg.wait_for_timeout(500)
-            flow['swapG_left'] = ev(pg, '(() => { const g = MECHA.game; return { lastSwap: g.lastSwap, leftNow: g.player.equip.left_arm.id + ":" + g.player.equip.left_arm.rarity, leftArt: g.player.parts.left_arm.st.partId, tinted: g.player.parts.left_arm.st.rarity || "common", oldOnGround: g.loot.filter(l => l.removed).map(l => l.part.id) }; })()')
-            ev(pg, 'const g = MECHA.game, L = g.loot.find(l => l.part.id === "torso_wraith_shell"); g.player.x = L.x - 8; g.player.y = L.y')
-            pg.wait_for_timeout(350); pg.keyboard.press('f'); pg.wait_for_timeout(400)
-            flow['swapF_torso'] = ev(pg, '(() => { const g = MECHA.game; return { torso: g.player.equip.torso.id, art: g.player.parts.torso.st.partId, headPlacement: [g.player.parts.head.dx, g.player.parts.head.dy, g.player.parts.head.L0] }; })()')
+            ev(pg, 'MECHA.setView(1)'); pg.keyboard.press('g'); pg.wait_for_timeout(300)
+            flow['swapG_left'] = ev(pg, '(() => { const g = MECHA.game; return { lastSwap: g.lastSwap, leftNow: g.player.equip.left_arm.id + ":" + g.player.equip.left_arm.rarity, leftArt: g.player.parts.left_arm.st.partId, tinted: g.player.parts.left_arm.st.rarity || "common", stillPaused: !!g.chestSelect, remaining: (g.chestSelect && g.chestSelect.items || []).map(p => p.id) }; })()')
+            pg.keyboard.press('f'); pg.wait_for_timeout(400)
+            flow['swapF_torso'] = ev(pg, '(() => { const g = MECHA.game; return { torso: g.player.equip.torso.id, art: g.player.parts.torso.st.partId, headPlacement: [g.player.parts.head.dx, g.player.parts.head.dy, g.player.parts.head.L0], chestSelect: !!g.chestSelect, modalHidden: document.getElementById("chestPick").classList.contains("hidden") }; })()')
+            pg.wait_for_timeout(400)
+            flow['resumed'] = ev(pg, '(() => { const g = MECHA.game; return { time: g.time, chestSelect: !!g.chestSelect }; })()')
             R['chest_flow'] = flow
 
             # ---- 03 武器 / 技能特效：光束 + 导弹 + EMP ----
@@ -333,7 +333,7 @@ def main():
       'split_hands': R['split_hands_ok'] and M.get('LMB', {}).get('right') == 0 and M.get('RMB', {}).get('left') == 0 and M.get('LMB_linked', {}).get('right', 0) > 0,
       'five_skills': all(v['used'] == v['skill'] and v['cd'] > 0 for v in R['skills'].values()),
       'packs_3plus_modes': len({v['type'] + v['label'] for v in R['packs'].values()}) >= 3 and all(v['packTelemetry'] for v in R['packs'].values()),
-      'chest_crack_open_loot_swap': F.get('landed') == 'idle' and F.get('opened') and F.get('compareVisible') and F.get('swapG_left', {}).get('lastSwap', {}).get('slot') == 'left_arm' and F.get('swapF_torso', {}).get('art') == 'torso_wraith_shell',
+      'chest_crack_open_loot_swap': F.get('landed') == 'idle' and F.get('opened') and F.get('chestPickVisible') and (F.get('pausedFreeze') or {}).get('frozen') and F.get('swapG_left', {}).get('lastSwap', {}).get('slot') == 'left_arm' and F.get('swapF_torso', {}).get('art') == 'torso_wraith_shell' and F.get('swapF_torso', {}).get('modalHidden') and F.get('resumed', {}).get('time', 0) > F.get('snap', {}).get('time', 0),
       'mobile_no_overlap': all(not R[m][k]['overlaps'] and not R[m][k]['offscreen'] for m in ('mobile_portrait', 'mobile_landscape') for k in ('layout_idle', 'layout_weaponLoot', 'layout_partLoot')),
       'mobile_multitouch': all(R[m]['twoFingers_moveAndAim']['aimOn'] and R[m]['threeFingers_withJump']['jumpHeld'] and R[m]['threeFingers_withJump']['stillMoving'] and R[m]['pack3rdFinger']['dashes'] == 1 and R[m]['skill3rdFinger']['used'] and R[m]['swapButtons']['after'] == 'arm_scatter_cannon' and R[m]['swapButtons']['torsoAfter'] == 'torso_reactor_core' for m in ('mobile_portrait', 'mobile_landscape')),
     }

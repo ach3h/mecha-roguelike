@@ -38,6 +38,7 @@ export class Hud {
     $('btnRotL2').addEventListener('click', () => this.input.pressed.add('z'));
     $('btnRotR2').addEventListener('click', () => this.input.pressed.add('x'));
     $('btnHelp').addEventListener('click', () => { $('help').classList.toggle('hidden'); $('btnHelp').blur(); });
+    this.bindChestPick();
     this.slotEls = Object.fromEntries([...document.querySelectorAll('#slots .slot')].map((el) => [el.dataset.slot, el]));
     for (const [slot, el] of Object.entries(this.slotEls)) {
       el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') this.showTip(slot, el); });
@@ -202,7 +203,7 @@ export class Hud {
   // ---------------- 对比浮卡 ----------------
   updateCompare(g) {
     const l = g.nearLoot, el = $('compare'), touch = this.input.touchMode;
-    const show = !!l && !g.player.dead;
+    const show = !!l && !g.player.dead && !g.chestSelect;
     const key = show ? `${l.part.uid}:${g.loadoutVersion}:${touch}:${g.nearList?.length}` : '';
     for (const id of ['btnSwapL', 'btnSwapR', 'btnSwap']) $(id).classList.add('hidden');
     if (!show) { if (this.cmpKey) { el.classList.add('hidden'); this.cmpKey = ''; } return; }
@@ -239,6 +240,7 @@ export class Hud {
     this.drawBars(g, dt);
     this.updateSlots(g);
     this.updateCompare(g);
+    this.updateChestPick(g);
     this.set('wave', `${g.wave}`); this.set('kills', `${g.kills}`); this.set('score', `${g.score}`);
     this.set('combo', g.combo >= 2 ? `${g.combo}x` : '');
     const canSlam = g.canDive();
@@ -262,6 +264,66 @@ export class Hud {
   toast(t, col = '#FFC24A') { const b = $('toast'); b.textContent = t; b.style.color = col; b.classList.remove('show'); void b.offsetWidth; b.classList.add('show'); }
   flash(col = '#ffffff') { const v = $('flash'); v.style.background = col; v.classList.remove('go'); void v.offsetWidth; v.classList.add('go'); }
   slamFlash() { this.flash('#ffffff'); }
+  // ---------------- 开箱选择面板 ----------------
+  bindChestPick() {
+    const stop = (e) => { e.preventDefault(); e.stopPropagation(); };
+    const bind = (id, fn) => { const el = $(id); if (!el) return; el.addEventListener('pointerdown', (e) => { stop(e); fn(); this.input.onAnyInput?.(); }); el.addEventListener('click', stop); };
+    bind('cpEquipL', () => this.game?.chooseChestPart('left_arm'));
+    bind('cpEquipR', () => this.game?.chooseChestPart('right_arm'));
+    bind('cpEquip', () => { const p = this.game?.chestPickPart(); if (p) this.game.chooseChestPart(p.slot); });
+    bind('cpDiscard', () => this.game?.discardChestPart());
+    bind('cpLeave', () => this.game?.closeChestSelect());
+    bind('cpClose', () => this.game?.closeChestSelect());
+    $('chestPick')?.addEventListener('pointerdown', (e) => { if (e.target.id === 'chestPick') { stop(e); this.game?.closeChestSelect(); } });
+  }
+  showChestPick(g) { this.refreshChestPick(g || this.game); }
+  hideChestPick() {
+    const el = $('chestPick'); if (el) el.classList.add('hidden');
+    document.body.classList.remove('chest-pick');
+    this.cpKey = '';
+  }
+  updateChestPick(g) { if (g.chestSelect) this.refreshChestPick(g); else if (this.cpKey) this.hideChestPick(); }
+  refreshChestPick(g) {
+    const S = g?.chestSelect, el = $('chestPick'); if (!el) return;
+    if (!S?.items.length) { this.hideChestPick(); return; }
+    const touch = this.input.touchMode, part = S.items[S.pick], T = tierOf(part), wpn = isWeapon(part);
+    const key = S.items.map((p) => p.uid || p.id + p.rarity).join('|') + ':' + S.pick + ':' + g.loadoutVersion + ':' + touch;
+    document.body.classList.add('chest-pick');
+    el.classList.remove('hidden');
+    if (key === this.cpKey) return;
+    this.cpKey = key;
+    const list = $('cpList'); list.innerHTML = '';
+    S.items.forEach((p, i) => {
+      const it = document.createElement('button'); it.type = 'button'; it.className = 'cp-item' + (i === S.pick ? ' on' : ''); it.dataset.i = String(i);
+      const t = tierOf(p), cv = document.createElement('canvas'); cv.width = 32; cv.height = 32;
+      const st = partArt(p.id); if (st) cv.getContext('2d').drawImage(partIcon(st, false), 0, 0);
+      const meta = document.createElement('div');
+      meta.innerHTML = `<div class="nm" style="color:${t.color}">${p.name}</div><div class="sub">${t.name} · ${isWeapon(p) ? '武器' : (SLOT_INFO[p.slot]?.name || p.slot)} · ${partKind(p)}</div>`;
+      it.append(cv, meta);
+      it.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); if (g.chestSelect) { g.chestSelect.pick = i; this.cpKey = ''; this.refreshChestPick(g); } });
+      list.appendChild(it);
+    });
+    const E = g.player.equip, box = $('cpCompare');
+    const cell = (r) => `<span class="${r.better > 0 ? 'up' : r.better < 0 ? 'dn' : ''}">${r.cur}${r.diff ? ` ${r.better > 0 ? '↑' : '↓'}${r.diff}` : ''}</span>`;
+    if (wpn) {
+      const A = compareParts(E.left_arm, part), B = compareParts(E.right_arm, part);
+      box.innerHTML = `<div class="cmp-grid w"><span class="h"></span><span class="h">新</span><span class="h">左·${E.left_arm?.name || '—'}</span><span class="h">右·${E.right_arm?.name || '—'}</span>` +
+        A.map((r, i) => `<span>${r.label}</span><b>${r.next}</b>${cell(r)}${cell(B[i])}`).join('') + '</div>';
+    } else {
+      const R = compareParts(E[part.slot], part);
+      box.innerHTML = `<div class="cmp-grid"><span class="h"></span><span class="h">当前</span><span class="h">新</span><span class="h"></span>` +
+        R.map((r) => `<span>${r.label}</span><span>${r.cur}</span><b>${r.next}</b><span class="${r.better > 0 ? 'up' : r.better < 0 ? 'dn' : ''}">${r.diff ? (r.better > 0 ? '↑' : '↓') + r.diff : ''}</span>`).join('') + '</div>';
+    }
+    $('cpEquipL').classList.toggle('hidden', !wpn);
+    $('cpEquipR').classList.toggle('hidden', !wpn);
+    $('cpEquip').classList.toggle('hidden', wpn);
+    const ks = touch;
+    $('cpEquipL').textContent = ks ? '装左手' : '装左手 · G';
+    $('cpEquipR').textContent = ks ? '装右手' : '装右手 · F';
+    $('cpEquip').textContent = ks ? '换装' : '换装 · F';
+    $('cpDiscard').textContent = ks ? '丢弃' : '丢弃 · Q';
+    $('cpLeave').textContent = ks ? '留下并继续' : '留下并继续 · Esc';
+  }
   pause(on) { $('pause').classList.toggle('hidden', !on); }
   hurt() { const v = $('vignette'); v.classList.remove('hit'); void v.offsetWidth; v.classList.add('hit'); }
   gameOver(on, g) {
